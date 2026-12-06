@@ -23,7 +23,11 @@ test('trusted clients use SVG landscape logos (including Mendozer and Liger Tour
     )
   );
   assert.equal(CASE_STUDIES.some((c) => c.slug === 'petrocor'), false);
-  assert.ok(CASE_STUDIES.every((c) => c.imageUrl.startsWith('/src/assets/images/client_')));
+  assert.ok(
+    CASE_STUDIES.every(
+      (c) => c.imageUrl.startsWith('/src/assets/images/client_') && c.imageUrl.endsWith('.webp')
+    )
+  );
 });
 
 test('joint venture partners expose Tangison Technologies and Oryx Institute backlinks and SVG logos', () => {

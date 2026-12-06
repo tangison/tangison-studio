@@ -32,22 +32,17 @@ export const ArtsCultureView: React.FC<ArtsCultureViewProps> = ({
             <span>All Insights</span>
           </button>
 
-          <div className="flex items-center gap-2 text-xs text-[#5e5855] mb-4">
-            <span>{story.kicker}</span>
-            <span aria-hidden="true">·</span>
-            <span>{story.dateLabel}</span>
-            <span aria-hidden="true">·</span>
-            <span className="tabular-nums">{story.readTime}</span>
-          </div>
-
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: EXPO_OUT }}
+            transition={{ duration: 0.45, ease: EXPO_OUT }}
             className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium"
           >
             {story.title}
           </motion.h1>
+          <p className="text-[13px] text-[#5e5855] mt-3 tabular-nums">
+            {story.kicker} · {story.dateLabel} · {story.readTime}
+          </p>
           <p className="text-lg md:text-xl text-[#5e5855] mt-5 max-w-2xl leading-relaxed">
             {story.subtitle}
           </p>
@@ -90,7 +85,6 @@ export const ArtsCultureView: React.FC<ArtsCultureViewProps> = ({
     <section className="bg-[#f8f8f7] text-[#140700] pt-28 pb-16 md:pt-36 md:pb-24 px-6 md:px-12 min-h-[75vh]">
       <div className="max-w-[1160px] mx-auto">
         <div className="max-w-xl pb-12 border-b border-[#d0d0c8]">
-          <p className="text-xs font-medium text-[#5e5855] mb-3">Insights &amp; Journal</p>
           <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
             Notes from the studio.
           </h1>

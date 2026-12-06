@@ -47,9 +47,6 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
               transition={{ duration: 0.75, ease: EXPO_OUT }}
               className="lg:col-span-7"
             >
-              <p className="text-xs font-medium tabular-nums text-[#5e5855] mb-3">
-                {program.pillar} · Capability {program.index}
-              </p>
               <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
                 {program.title}
               </h1>
@@ -62,7 +59,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
               </p>
 
               <div className="mt-10 pt-8 border-t border-[#d0d0c8]">
-                <h2 className="text-xs uppercase tracking-[0.12em] text-[#5e5855] mb-3">
+                <h2 className="text-sm font-medium text-[#5e5855] mb-3">
                   When to deploy
                 </h2>
                 <p className="text-sm leading-relaxed text-[#140700]/85 max-w-xl">
@@ -71,8 +68,8 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
               </div>
 
               <div className="mt-10 pt-8 border-t border-[#d0d0c8]">
-                <h2 className="text-xs uppercase tracking-[0.12em] text-[#5e5855] mb-4">
-                  Core Deliverables
+                <h2 className="text-sm font-medium text-[#5e5855] mb-4">
+                  Core deliverables
                 </h2>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {program.deliverables.map((item) => (
@@ -90,7 +87,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenInquiry(program.slug)}
-                  className="collins-btn px-6 py-3 rounded-full bg-[#140700] text-white text-xs font-medium hover:bg-[#0d9488] cursor-pointer"
+                  className="collins-btn px-6 py-3 rounded-full bg-[#140700] text-white text-[13px] font-medium hover:bg-[#0d9488] cursor-pointer"
                 >
                   Start a {program.title} brief
                 </button>
@@ -98,9 +95,9 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 24, rotateX: 8 }}
-              animate={{ opacity: 1, y: 0, rotateX: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: EXPO_OUT }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.06, ease: EXPO_OUT }}
               className="lg:col-span-5 space-y-8"
             >
               {program.imageUrl && (
@@ -108,6 +105,8 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
                   <img
                     src={program.imageUrl}
                     alt={`${program.title} studio visual`}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -115,8 +114,8 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
               )}
 
               <div>
-                <p className="text-xs uppercase tracking-[0.12em] text-[#5e5855] mb-4">
-                  Applied in Client Work
+                <p className="text-sm font-medium text-[#5e5855] mb-4">
+                  Applied in client work
                 </p>
                 <button
                   type="button"
@@ -125,18 +124,18 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
                 >
                   <CaseArtwork
                     study={linkedCase}
-                    className="group-hover:scale-[1.04] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
+                    className="group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                   />
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
                   />
                   <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                    <p className="text-xs text-white/75 mb-1">
+                    <p className="text-[13px] text-white/80 mb-1 tabular-nums">
                       {linkedCase.discipline} · {linkedCase.year}
                     </p>
                     <p className="font-editorial text-2xl font-medium">{linkedCase.title}</p>
-                    <span className="inline-flex items-center gap-1.5 text-xs mt-3 text-white/90 group-hover:underline">
+                    <span className="inline-flex items-center gap-1.5 text-[13px] mt-3 text-white/90 group-hover:underline">
                       <span>Read Case Study</span>
                       <CollinsArrow direction="right" className="w-3.5 h-3.5" />
                     </span>
@@ -157,7 +156,6 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
       <div className="max-w-[1160px] mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-[#d0d0c8]">
           <div className="max-w-xl">
-            <p className="text-xs font-medium text-[#5e5855] mb-3">Studio &amp; Intelligence</p>
             <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
               Eleven ways we help brands clarify, build, and add intelligence.
             </h1>
@@ -184,7 +182,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
             <button
               type="button"
               onClick={() => setQuery('')}
-              className="mt-4 px-5 py-2 rounded-full border border-[#140700]/25 text-xs font-medium hover:bg-[#140700] hover:border-[#140700] hover:text-white transition-colors cursor-pointer"
+              className="mt-4 px-5 py-2 rounded-full border border-[#140700]/25 text-[13px] font-medium hover:bg-[#140700] hover:border-[#140700] hover:text-white transition-colors cursor-pointer"
             >
               Show all 11 capabilities
             </button>
@@ -199,18 +197,18 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
               return (
                 <motion.li
                   key={program.slug}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.55, delay: Math.min(idx * 0.035, 0.3), ease: EXPO_OUT }}
+                  transition={{ duration: 0.4, delay: Math.min(idx * 0.03, 0.25), ease: EXPO_OUT }}
                 >
                   <button
                     type="button"
                     onMouseEnter={() => setHoveredSlug(program.slug)}
                     onClick={() => onNavigate({ page: 'programs', slug: program.slug })}
                     style={{ opacity: dimmed ? 0.35 : 1 }}
-                    className="group w-full py-6 grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-6 text-left transition-opacity duration-300 cursor-pointer"
+                    className="group w-full py-6 grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-6 text-left transition-opacity duration-200 cursor-pointer"
                   >
-                    <span className="md:col-span-1 text-xs font-medium tabular-nums text-[#7a7a7a]">
+                    <span className="md:col-span-1 text-[13px] font-medium tabular-nums text-[#5e5855]">
                       {program.index}
                     </span>
                     <div className="hidden md:block md:col-span-2 h-14 rounded-lg overflow-hidden bg-[#eaeaea]">
@@ -218,8 +216,10 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
                         <img
                           src={program.imageUrl}
                           alt={program.title}
+                          loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       )}
                     </div>

@@ -128,21 +128,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
               Chat with us on WhatsApp ({TANGISON_CONTACT.whatsappDisplay})
             </label>
 
-            <div className="flex flex-wrap items-center gap-1.5 mb-3">
+            <div className="flex flex-wrap items-center gap-2 mb-3">
               {WHATSAPP_STARTERS.map((preset) => {
                 const selected = waMessage === preset.text;
                 return (
                   <button
                     key={preset.label}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => {
                       setWaMessage(preset.text);
                       if (waError) setWaError('');
                     }}
-                    className={`px-3 py-1 rounded-md text-[11px] font-medium transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                       selected
                         ? 'bg-[#f8f8f7] text-[#140700]'
-                        : 'bg-white/8 text-[#f8f8f7]/80 hover:bg-white/15 hover:text-white'
+                        : 'bg-white/10 text-[#f8f8f7]/85 hover:bg-white/18 hover:text-white'
                     }`}
                   >
                     {preset.label}
@@ -204,7 +205,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
 
           <div className="flex flex-col lg:items-end gap-3 text-xs text-[#f8f8f7]">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 collins-sibling-dim">
-              <span className="text-[#f8f8f7]/60">
+              <span className="text-[#f8f8f7]/75">
                 {TANGISON_CONTACT.location} · {TANGISON_CONTACT.hours}
               </span>
               <a
@@ -245,13 +246,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
                 Terms
               </a>
             </div>
-            <p className="text-[11px] text-[#f8f8f7]/60">
+            <p className="text-xs text-[#f8f8f7]/70">
               A joint venture of{' '}
               <a
                 href={TANGISON_CONTACT.parentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#f8f8f7]/85 underline underline-offset-2 hover:text-white"
+                className="text-[#f8f8f7]/90 underline underline-offset-2 hover:text-white"
               >
                 Tangison Technologies
               </a>{' '}
@@ -260,7 +261,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
                 href={TANGISON_CONTACT.oryxUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#f8f8f7]/85 underline underline-offset-2 hover:text-white"
+                className="text-[#f8f8f7]/90 underline underline-offset-2 hover:text-white"
               >
                 Oryx Institute
               </a>

@@ -192,18 +192,18 @@
 /* Button kinetic ease */
 .collins-btn {
   transition:
-    transform 0.8s var(--ease-expo-out),
-    background-color 0.2s var(--ease-sine-inout),
-    color 0.2s var(--ease-sine-inout),
-    border-color 0.25s var(--ease-sine-inout);
+    transform 0.22s var(--ease-expo-out),
+    background-color 0.18s var(--ease-sine-inout),
+    color 0.18s var(--ease-sine-inout),
+    border-color 0.2s var(--ease-sine-inout);
 }
 
 .collins-btn:hover {
-  transform: scale(1.03);
+  transform: scale(1.025);
 }
 
 .collins-btn:active {
-  transform: scale(0.97);
+  transform: scale(0.975);
 }
 
 @media (prefers-reduced-motion: reduce) {

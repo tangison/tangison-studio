@@ -54,16 +54,12 @@ export const CaseStudiesView: React.FC<CaseStudiesViewProps> = ({
               transition={{ duration: 0.75, ease: EXPO_OUT }}
               className="lg:col-span-7"
             >
-              <div className="flex items-center gap-2 text-xs text-[#f8f8f7]/65 mb-4">
-                <span>{study.client}</span>
-                <span aria-hidden="true">·</span>
-                <span>{study.discipline}</span>
-                <span aria-hidden="true">·</span>
-                <span className="tabular-nums">{study.year}</span>
-              </div>
               <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.03em] font-medium">
                 {study.title}
               </h1>
+              <p className="text-[13px] text-[#f8f8f7]/75 mt-3 tabular-nums">
+                {study.client} · {study.discipline} · {study.year}
+              </p>
               <p className="text-lg md:text-xl leading-relaxed text-[#f8f8f7]/85 mt-6">
                 {study.summary}
               </p>
@@ -142,6 +138,7 @@ export const CaseStudiesView: React.FC<CaseStudiesViewProps> = ({
             </span>
             <button
               type="button"
+              aria-label={`Next Client Project: ${nextStudy.title}`}
               onClick={() => onNavigate({ page: 'case-studies', slug: nextStudy.slug })}
               className="group inline-flex items-center gap-3 font-editorial text-2xl md:text-3xl font-medium text-white hover:opacity-75 transition-opacity cursor-pointer"
             >
@@ -161,22 +158,26 @@ export const CaseStudiesView: React.FC<CaseStudiesViewProps> = ({
       <div className="max-w-[1160px] mx-auto">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-12 border-b border-white/12">
           <div className="max-w-xl">
-            <p className="text-xs font-medium text-[#f8f8f7]/65 mb-3">Our Work</p>
             <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
               Selected client systems built to ship and scale.
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5 bg-white/5 p-1 rounded-full">
+          <div
+            role="group"
+            aria-label="Filter case studies by discipline"
+            className="inline-flex flex-wrap items-center gap-1 bg-white/8 p-1 rounded-full"
+          >
             {DISCIPLINES.map((item) => (
               <button
                 key={item}
                 type="button"
+                aria-pressed={discipline === item}
                 onClick={() => setDiscipline(item)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors duration-200 cursor-pointer ${
                   discipline === item
                     ? 'bg-[#f8f8f7] text-[#140700]'
-                    : 'text-[#f8f8f7]/75 hover:text-white'
+                    : 'text-[#f8f8f7]/80 hover:text-white'
                 }`}
               >
                 {item}
@@ -223,7 +224,7 @@ export const CaseStudiesView: React.FC<CaseStudiesViewProps> = ({
               />
               <div className="absolute inset-x-0 bottom-0 p-6 flex items-end justify-between gap-4">
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.12em] text-white/75 mb-1">
+                  <p className="text-xs uppercase tracking-[0.12em] text-white/80 mb-1">
                     {study.discipline} · {study.year}
                   </p>
                   <p className="font-editorial text-2xl font-medium text-white">{study.title}</p>

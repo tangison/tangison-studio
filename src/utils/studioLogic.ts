@@ -141,7 +141,7 @@ export function validateFunnelStep(step: 1 | 2 | 3, input: FunnelInput): FunnelV
 export function buildFunnelWhatsAppSummary(input: FunnelInput): string {
   const program = getProgramBySlug(input.programSlug);
   const lines = [
-    `Hello The Tangison Studio — new project inquiry:`,
+    `Hello The Tangison Studio, new project inquiry:`,
     `Track: ${input.pillar}`,
     `Capability: ${program ? program.title : input.programSlug}`,
     `Timeline: ${input.timeline} | Budget: ${input.budget}`,

@@ -264,6 +264,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                               <button
                                 key={pillarOption}
                                 type="button"
+                                aria-pressed={active}
                                 onClick={() => setForm({ ...form, pillar: pillarOption })}
                                 className={`py-3 px-4 rounded-xl border text-left text-xs font-medium transition-colors cursor-pointer ${
                                   active
@@ -320,6 +321,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                           <button
                             key={item}
                             type="button"
+                            aria-pressed={form.timeline === item}
                             onClick={() => setForm({ ...form, timeline: item })}
                             className={`py-3 px-4 rounded-xl border text-left text-xs font-medium transition-colors cursor-pointer ${
                               form.timeline === item
@@ -340,6 +342,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                           <button
                             key={tier}
                             type="button"
+                            aria-pressed={form.budget === tier}
                             onClick={() => setForm({ ...form, budget: tier })}
                             className={`py-3 px-4 rounded-xl border text-left text-xs font-medium transition-colors cursor-pointer ${
                               form.budget === tier
@@ -550,7 +553,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                   }}
                 >
                   <p className="text-xs font-medium">{swatch.name}</p>
-                  <p className="text-[11px] opacity-75 tabular-nums mt-1">{swatch.hex}</p>
+                  <p className="text-xs opacity-80 tabular-nums mt-1">{swatch.hex}</p>
                 </div>
               ))}
             </div>
@@ -558,7 +561,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
             <div className="p-5 rounded-xl bg-white border border-[#eaeaea] space-y-2">
               <p className="text-xs uppercase tracking-[0.12em] text-[#5e5855]">Typography</p>
               <p className="text-2xl font-medium tracking-[-0.03em]">
-                Inter Only — Weights 300 to 700, crisp display tracking (-0.03em).
+                Inter Only: weights 300 to 700, crisp display tracking (-0.03em).
               </p>
               <p className="text-xs text-[#5e5855]">
                 Every headline balances optical legibility across low-bandwidth mobile screens and
@@ -616,9 +619,9 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                         <p className="text-xs font-medium text-[#140700] truncate">
                           {partner.name}
                         </p>
-                        <p className="text-[11px] text-[#5e5855] truncate">{partner.role}</p>
+                        <p className="text-xs text-[#5e5855] truncate">{partner.role}</p>
                       </div>
-                      <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0d9488] shrink-0">
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0f766e] shrink-0">
                         <span>{partner.displayUrl}</span>
                         <ExternalLink className="w-3 h-3" />
                       </span>
@@ -774,7 +777,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                       alt={partner.name}
                       className="h-8 w-auto max-w-[140px] object-contain"
                     />
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#0d9488] shrink-0">
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0f766e] shrink-0">
                       <span>{partner.displayUrl}</span>
                       <ExternalLink className="w-3 h-3" />
                     </span>

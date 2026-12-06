@@ -23,7 +23,7 @@ interface MenuOverlayProps {
   onOpenModal: (modal: StudioModalType) => void;
 }
 
-const EXPO_OUT: [number, number, number, number] = [0.19, 1, 0.22, 1];
+const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   open,
@@ -54,16 +54,17 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
     <AnimatePresence>
       {open && (
         <motion.div
+          id="site-navigation-dialog"
           role="dialog"
           aria-modal="true"
           aria-label="Site navigation"
-          initial={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
-          animate={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
-          exit={{ opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' }}
-          transition={{ duration: 0.65, ease: EXPO_OUT }}
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.24, ease: EASE_OUT }}
           className="fixed inset-0 z-50 bg-[#140700] text-[#f8f8f7] overflow-y-auto"
         >
-          <div className="max-w-[1440px] mx-auto px-6 md:px-12 min-h-full flex flex-col justify-between py-5 md:py-6">
+          <div className="max-w-[1440px] mx-auto px-6 md:px-12 min-h-[100dvh] flex flex-col justify-between py-5 md:py-6">
             <div className="flex items-center justify-between">
               <button
                 type="button"
@@ -71,7 +72,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                   onNavigate({ page: 'home' });
                   onClose();
                 }}
-                className="text-[14px] font-semibold tracking-[-0.02em] text-[#f8f8f7] cursor-pointer"
+                className="text-[15px] sm:text-base font-semibold tracking-[-0.025em] text-[#f8f8f7] cursor-pointer py-1"
               >
                 The Tangison Studio
               </button>
@@ -79,46 +80,39 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                 type="button"
                 aria-label="Close menu"
                 onClick={onClose}
-                className="p-2.5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full text-[#f8f8f7] hover:bg-white/10 transition-colors cursor-pointer"
+                className="p-2.5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full text-[#f8f8f7] bg-white/10 hover:bg-white hover:text-[#140700] transition-colors duration-200 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 py-10 md:py-16 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 py-8 md:py-14 items-center">
               <div className="lg:col-span-7 flex flex-col items-start gap-4">
                 <nav
                   aria-label="Full navigation"
                   className="flex flex-col items-start gap-2 md:gap-3 collins-sibling-dim"
                 >
                   {[
+                    { label: 'Home', route: { page: 'home' } as AppRoute },
                     { label: 'Our Work', route: { page: 'case-studies' } as AppRoute },
                     { label: 'Capabilities', route: { page: 'programs' } as AppRoute },
                     { label: 'Insights', route: { page: 'arts-culture' } as AppRoute },
-                  ].map((item, idx) => (
-                    <motion.button
+                  ].map((item) => (
+                    <button
                       key={item.label}
                       type="button"
-                      initial={{ opacity: 0, y: 24 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.65, delay: 0.12 + idx * 0.06, ease: EXPO_OUT }}
                       onClick={() => {
                         onNavigate(item.route);
                         onClose();
                       }}
-                      className="font-editorial text-4xl sm:text-5xl md:text-[64px] leading-[1.06] tracking-[-0.03em] font-medium text-left text-[#f8f8f7] cursor-pointer"
+                      className="font-editorial text-4xl sm:text-5xl md:text-[60px] leading-[1.06] tracking-[-0.03em] font-medium text-left text-[#f8f8f7] hover:text-white cursor-pointer"
                     >
                       {item.label}
-                    </motion.button>
+                    </button>
                   ))}
                 </nav>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.65, delay: 0.3, ease: EXPO_OUT }}
-                  className="flex flex-wrap items-center gap-6 pt-6"
-                >
+                <div className="flex flex-wrap items-center gap-5 pt-6">
                   <button
                     type="button"
                     onClick={() => {
@@ -129,7 +123,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                   >
                     Work with us
                   </button>
-                  <div className="flex flex-wrap items-center gap-6 collins-sibling-dim">
+                  <div className="flex flex-wrap items-center gap-5 collins-sibling-dim">
                     <a
                       href={TANGISON_CONTACT.parentUrl}
                       target="_blank"
@@ -137,6 +131,14 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                       className="text-sm text-[#f8f8f7] py-2"
                     >
                       tangison.com
+                    </a>
+                    <a
+                      href={TANGISON_CONTACT.oryxUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-[#f8f8f7] py-2"
+                    >
+                      oryxinstitute.org
                     </a>
                     <button
                       type="button"
@@ -169,17 +171,14 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                       Brand System
                     </button>
                   </div>
-                </motion.div>
+                </div>
               </div>
 
-              <div className="lg:col-span-5 flex flex-col gap-5">
-                {featuredStories.map((story, idx) => (
-                  <motion.button
+              <div className="lg:col-span-5 flex flex-col gap-4">
+                {featuredStories.map((story) => (
+                  <button
                     key={story.slug}
                     type="button"
-                    initial={{ opacity: 0, x: 24 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.65, delay: 0.18 + idx * 0.08, ease: EXPO_OUT }}
                     onClick={() => {
                       onNavigate({ page: 'arts-culture', slug: story.slug });
                       onClose();
@@ -189,11 +188,11 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                     <div className="w-28 h-20 rounded-xl overflow-hidden shrink-0">
                       <StoryArtwork
                         story={story}
-                        className="group-hover:scale-105 transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]"
+                        className="group-hover:scale-105 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-xs text-[#f8f8f7]/60 mb-1">
+                      <p className="text-[13px] text-[#f8f8f7]/65 mb-1">
                         {story.kicker} · {story.readTime}
                       </p>
                       <p className="text-[15px] font-normal leading-snug text-[#f8f8f7] group-hover:text-white">
@@ -202,16 +201,16 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                     </div>
                     <CollinsArrow
                       direction="right"
-                      className="w-4 h-4 text-[#f8f8f7]/65 group-hover:text-white shrink-0"
+                      className="w-4 h-4 text-[#f8f8f7]/70 group-hover:text-white shrink-0"
                     />
-                  </motion.button>
+                  </button>
                 ))}
               </div>
             </div>
 
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pt-6 border-t border-white/10">
               <div>
-                <label htmlFor="menu-whatsapp" className="block text-xs text-[#f8f8f7]/75 mb-2.5">
+                <label htmlFor="menu-whatsapp" className="block text-[13px] text-[#f8f8f7]/80 mb-2.5">
                   Chat with us on WhatsApp
                 </label>
                 <div
@@ -258,17 +257,17 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                     )}
                   </div>
                 </div>
-                {waError && <p className="text-xs text-amber-300 mt-2">{waError}</p>}
+                {waError && <p className="text-[13px] text-amber-300 mt-2">{waError}</p>}
               </div>
 
-              <div className="flex flex-wrap items-center gap-6 text-xs text-[#f8f8f7] collins-sibling-dim">
+              <div className="flex flex-wrap items-center gap-6 text-[13px] text-[#f8f8f7] collins-sibling-dim">
                 <button
                   type="button"
                   onClick={() => {
                     onClose();
                     onOpenModal('audit');
                   }}
-                  className="cursor-pointer"
+                  className="cursor-pointer py-1"
                 >
                   Free Audit
                 </button>
@@ -278,7 +277,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                     onClose();
                     onOpenModal('privacy');
                   }}
-                  className="cursor-pointer"
+                  className="cursor-pointer py-1"
                 >
                   Privacy
                 </button>
@@ -288,7 +287,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                     onClose();
                     onOpenModal('terms');
                   }}
-                  className="cursor-pointer"
+                  className="cursor-pointer py-1"
                 >
                   Terms
                 </button>

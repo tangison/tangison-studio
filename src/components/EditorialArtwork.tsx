@@ -22,7 +22,7 @@ export const CaseArtwork: React.FC<CaseArtworkProps> = ({ study, className = '' 
           <span className="w-1.5 h-1.5 rounded-full bg-white/35" />
           <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
           <span className="w-1.5 h-1.5 rounded-full bg-white/20" />
-          <span className="ml-2 text-[10px] text-white/65 truncate">
+          <span className="ml-2 text-xs text-white/75 truncate">
             {study.liveUrl?.replace(/^https?:\/\/(www\.)?/, '')}
           </span>
         </div>
@@ -30,12 +30,13 @@ export const CaseArtwork: React.FC<CaseArtworkProps> = ({ study, className = '' 
           <img
             src={study.imageUrl}
             alt={`${study.title} live website preview`}
+            decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
             className="w-full h-full object-cover object-top"
           />
         </div>
-        <p className="mt-3 px-1 text-[11px] leading-snug text-white/60 line-clamp-2">
+        <p className="mt-3 px-1 text-[13px] leading-snug text-white/70 line-clamp-2">
           {study.posterTheme.sublabel}
         </p>
       </div>
@@ -68,6 +69,8 @@ export const StoryArtwork: React.FC<StoryArtworkProps> = ({ story, className = '
       <img
         src={story.imageUrl}
         alt={story.title}
+        loading="lazy"
+        decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
         className={`w-full h-full object-cover scale-[1.07] ${className}`}
@@ -95,7 +98,7 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({ logoUrl, name })
 
   if (failed) {
     return (
-      <span className="text-xs font-semibold tracking-[-0.01em] text-[#140700]">
+      <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#140700]">
         {name}
       </span>
     );
@@ -105,9 +108,10 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({ logoUrl, name })
     <img
       src={logoUrl}
       alt={`${name} logo`}
+      decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="h-8 sm:h-9 w-auto max-w-[160px] object-contain grayscale contrast-150 opacity-85 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-all duration-300"
+      className="h-8 sm:h-9 w-auto max-w-[160px] object-contain grayscale contrast-150 opacity-85 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-[filter,opacity] duration-200"
     />
   );
 };

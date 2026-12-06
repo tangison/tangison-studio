@@ -9,26 +9,38 @@ import { MenuOverlay, StudioModalType } from './components/MenuOverlay';
 import { ProgramsView } from './components/ProgramsView';
 import { StudioModal } from './components/StudioModal';
 
-function parseInitialModalFromHash(): StudioModalType {
+function getActivePathSegments(): string[] {
   const hash = window.location.hash.replace(/^#/, '');
-  const parts = hash.split('/').filter(Boolean);
+  if (hash && hash !== '/') {
+    return hash.split('/').filter(Boolean);
+  }
+  const pathname = window.location.pathname;
+  if (pathname && pathname !== '/') {
+    return pathname.split('/').filter(Boolean);
+  }
+  return [];
+}
+
+function parseInitialModalFromUrl(): StudioModalType {
+  const parts = getActivePathSegments();
   if (parts[0] === 'brand') return 'brand';
   if (parts[0] === 'privacy') return 'privacy';
   if (parts[0] === 'terms') return 'terms';
+  if (parts[0] === 'audit') return 'audit';
+  if (parts[0] === 'careers') return 'careers';
+  if (parts[0] === 'contact' || parts[0] === 'inquiry') return 'inquiry';
   return null;
 }
 
-function parseHashRoute(): AppRoute {
-  const hash = window.location.hash.replace(/^#/, '');
-  if (!hash || hash === '/') return { page: 'home' };
-  const parts = hash.split('/').filter(Boolean);
-  if (parts[0] === 'programs') {
+function parseRouteFromUrl(): AppRoute {
+  const parts = getActivePathSegments();
+  if (parts[0] === 'programs' || parts[0] === 'capabilities') {
     return { page: 'programs', slug: parts[1] };
   }
-  if (parts[0] === 'case-studies') {
+  if (parts[0] === 'case-studies' || parts[0] === 'cases') {
     return { page: 'case-studies', slug: parts[1] };
   }
-  if (parts[0] === 'arts-culture' || parts[0] === 'story') {
+  if (parts[0] === 'arts-culture' || parts[0] === 'story' || parts[0] === 'insights') {
     return { page: 'arts-culture', slug: parts[1] };
   }
   return { page: 'home' };
@@ -48,46 +60,63 @@ function serializeHashRoute(route: AppRoute): string {
 }
 
 export default function App() {
-  const [route, setRoute] = useState<AppRoute>(() => parseHashRoute());
+  const [route, setRoute] = useState<AppRoute>(() => parseRouteFromUrl());
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeModal, setActiveModal] = useState<StudioModalType>(() => parseInitialModalFromHash());
+  const [activeModal, setActiveModal] = useState<StudioModalType>(() => parseInitialModalFromUrl());
   const [inquiryProgramSlug, setInquiryProgramSlug] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setRoute(parseHashRoute());
-      const modalFromHash = parseInitialModalFromHash();
-      if (modalFromHash) {
-        setActiveModal(modalFromHash);
-      }
+    const syncFromUrl = () => {
+      const nextModal = parseInitialModalFromUrl();
+      setRoute(parseRouteFromUrl());
+      setActiveModal(nextModal);
+      setMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('hashchange', syncFromUrl);
+    window.addEventListener('popstate', syncFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncFromUrl);
+      window.removeEventListener('popstate', syncFromUrl);
+    };
   }, []);
 
   const navigate = (next: AppRoute) => {
+    setMenuOpen(false);
+    setActiveModal(null);
     setRoute(next);
-    window.location.hash = serializeHashRoute(next);
+    const targetHash = serializeHashRoute(next);
+    if (window.location.pathname !== '/') {
+      window.history.replaceState(null, '', `/${targetHash}`);
+    } else {
+      window.location.hash = targetHash;
+    }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const openModal = (modal: StudioModalType) => {
+    setMenuOpen(false);
     setActiveModal(modal);
-    if (modal === 'brand' || modal === 'privacy' || modal === 'terms') {
+    if (modal === 'brand' || modal === 'privacy' || modal === 'terms' || modal === 'audit') {
       window.location.hash = `#/${modal}`;
     }
   };
 
   const closeModal = () => {
     setActiveModal(null);
-    const modalHash = parseInitialModalFromHash();
+    const modalHash = parseInitialModalFromUrl();
     if (modalHash) {
-      window.location.hash = serializeHashRoute(route);
+      const fallback = serializeHashRoute(route);
+      if (window.location.pathname !== '/') {
+        window.history.replaceState(null, '', `/${fallback}`);
+      } else {
+        window.location.hash = fallback;
+      }
     }
   };
 
   const openInquiry = (programSlug?: string) => {
+    setMenuOpen(false);
     setInquiryProgramSlug(programSlug);
     setActiveModal('inquiry');
   };
@@ -102,7 +131,10 @@ export default function App() {
         darkSurface={darkHeader}
         menuOpen={menuOpen}
         onNavigate={navigate}
-        onOpenMenu={() => setMenuOpen(true)}
+        onOpenMenu={() => {
+          setActiveModal(null);
+          setMenuOpen((prev) => !prev);
+        }}
         onOpenInquiry={() => openInquiry()}
       />
 
@@ -110,10 +142,10 @@ export default function App() {
         <AnimatePresence mode="wait">
           <motion.div
             key={routeKey}
-            initial={{ opacity: 0.55, y: 36, clipPath: 'inset(10% 0% 0% 0% round 24px)' }}
-            animate={{ opacity: 1, y: 0, scale: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)' }}
-            exit={{ opacity: 0.4, scale: 0.96, clipPath: 'inset(0% 0% 0% 0% round 16px)' }}
-            transition={{ duration: 0.52, ease: [0.19, 1, 0.22, 1] }}
+            initial={{ opacity: 0.7, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0.7, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
             {route.page === 'home' && (
               <HomeView onNavigate={navigate} onOpenInquiry={openInquiry} />
