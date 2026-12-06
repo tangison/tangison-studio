@@ -1,10 +1,14 @@
 import React, { useEffect, useState } from 'react';
 
+export type LegalPolicySlug = 'privacy' | 'terms' | 'cookies' | 'refund-policy';
+
 export type AppRoute =
   | { page: 'home' }
   | { page: 'programs'; slug?: string }
   | { page: 'case-studies'; slug?: string }
-  | { page: 'arts-culture'; slug?: string };
+  | { page: 'arts-culture'; slug?: string }
+  | { page: 'legal'; slug: LegalPolicySlug }
+  | { page: 'not-found'; attemptedPath?: string };
 
 interface HeaderProps {
   route: AppRoute;

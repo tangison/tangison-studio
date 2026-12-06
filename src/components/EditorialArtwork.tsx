@@ -30,6 +30,8 @@ export const CaseArtwork: React.FC<CaseArtworkProps> = ({ study, className = '' 
           <img
             src={study.imageUrl}
             alt={`${study.title} live website screenshot`}
+            width={1200}
+            height={750}
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
@@ -66,6 +68,8 @@ export const StoryArtwork: React.FC<StoryArtworkProps> = ({ story, className = '
       <img
         src={story.imageUrl}
         alt={`${story.title} — ${story.subtitle}`}
+        width={1200}
+        height={900}
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
@@ -104,6 +108,8 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({ logoUrl, name })
     <img
       src={logoUrl}
       alt={`${name} logo`}
+      width={160}
+      height={36}
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}

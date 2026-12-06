@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Check, ExternalLink, MessageCircle, X } from 'lucide-react';
+import { AlertCircle, Check, ExternalLink, Loader2, MessageCircle, X } from 'lucide-react';
 import {
   JOINT_VENTURE_PARTNERS,
   OPEN_CAREERS,
@@ -11,15 +11,18 @@ import {
   buildWhatsAppUrl,
   FunnelInput,
   getProgramBySlug,
+  validateAuditInput,
   validateFunnelStep,
 } from '../utils/studioLogic';
 import { CollinsArrow } from './CollinsArrow';
+import type { AppRoute } from './Header';
 import { StudioModalType } from './MenuOverlay';
 
 interface StudioModalProps {
   modal: StudioModalType;
   initialProgramSlug?: string;
   onClose: () => void;
+  onNavigate?: (route: AppRoute) => void;
 }
 
 const TIMELINES = [
@@ -40,6 +43,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
   modal,
   initialProgramSlug,
   onClose,
+  onNavigate,
 }) => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [form, setForm] = useState<FunnelInput>({
@@ -53,12 +57,18 @@ export const StudioModal: React.FC<StudioModalProps> = ({
     brief: '',
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FunnelInput, string>>>({});
+  const [inquirySubmitting, setInquirySubmitting] = useState(false);
+  const [inquiryNetworkError, setInquiryNetworkError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [appliedRoleId, setAppliedRoleId] = useState<string | null>(null);
   const [auditUrl, setAuditUrl] = useState('');
   const [auditFocus, setAuditFocus] = useState('Conversion & Mobile UX');
   const [auditError, setAuditError] = useState('');
+  const [auditSubmitting, setAuditSubmitting] = useState(false);
+  const [auditNetworkError, setAuditNetworkError] = useState('');
   const [auditSubmitted, setAuditSubmitted] = useState(false);
+  const [normalizedAuditUrl, setNormalizedAuditUrl] = useState('');
+  const [failedPartnerLogos, setFailedPartnerLogos] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (initialProgramSlug) {
@@ -75,6 +85,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
       }));
       setStep(1);
       setSubmitted(false);
+      setInquiryNetworkError('');
     }
   }, [initialProgramSlug]);
 
@@ -97,18 +108,42 @@ export const StudioModal: React.FC<StudioModalProps> = ({
       return;
     }
     setErrors({});
+    setInquiryNetworkError('');
     setStep(next);
   };
 
-  const handleInquirySubmit = (e: React.FormEvent) => {
+  const handleInquirySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (inquirySubmitting) return;
+
     const result = validateFunnelStep(3, form);
     if (!result.valid) {
       setErrors(result.errors);
       return;
     }
+
     setErrors({});
-    setSubmitted(true);
+    setInquiryNetworkError('');
+    setInquirySubmitting(true);
+
+    try {
+      await new Promise((resolve) => window.setTimeout(resolve, 260));
+      try {
+        window.sessionStorage.setItem(
+          'tangison_last_brief',
+          JSON.stringify({ ...form, preparedAt: new Date().toISOString() })
+        );
+      } catch {
+        // Optional session cache disabled in private browsing
+      }
+      setSubmitted(true);
+    } catch {
+      setInquiryNetworkError(
+        `Could not prepare your brief automatically. Please message us directly at ${TANGISON_CONTACT.email} or on WhatsApp.`
+      );
+    } finally {
+      setInquirySubmitting(false);
+    }
   };
 
   const resetInquiry = () => {
@@ -124,18 +159,42 @@ export const StudioModal: React.FC<StudioModalProps> = ({
       brief: '',
     });
     setErrors({});
+    setInquiryNetworkError('');
     setSubmitted(false);
   };
 
-  const handleAuditSubmit = (e: React.FormEvent) => {
+  const handleAuditSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = auditUrl.trim();
-    if (!trimmed || !trimmed.includes('.')) {
-      setAuditError('Enter your domain or URL (for example, company.com).');
+    if (auditSubmitting) return;
+
+    const check = validateAuditInput(auditUrl);
+    if (!check.valid) {
+      setAuditError(check.error ?? 'Enter a valid domain or URL.');
       return;
     }
+
     setAuditError('');
-    setAuditSubmitted(true);
+    setAuditNetworkError('');
+    setAuditSubmitting(true);
+
+    try {
+      await new Promise((resolve) => window.setTimeout(resolve, 220));
+      setNormalizedAuditUrl(check.normalizedUrl);
+      setAuditSubmitted(true);
+    } catch {
+      setAuditNetworkError(
+        `Unable to prepare your audit link automatically. Please reach us directly at ${TANGISON_CONTACT.email}.`
+      );
+    } finally {
+      setAuditSubmitting(false);
+    }
+  };
+
+  const handleLegalNavigation = (slug: 'privacy' | 'terms' | 'cookies' | 'refund-policy') => {
+    if (onNavigate) {
+      onNavigate({ page: 'legal', slug });
+      onClose();
+    }
   };
 
   const modalTitle =
@@ -147,9 +206,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
       ? 'Brand System'
       : modal === 'audit'
       ? 'Free Site Audit'
-      : modal === 'privacy'
-      ? 'Privacy Policy'
-      : 'Terms of Service';
+      : 'Studio Dialog';
 
   const selectedProgram = getProgramBySlug(form.programSlug);
 
@@ -206,10 +263,13 @@ export const StudioModal: React.FC<StudioModalProps> = ({
             )}
 
             {submitted ? (
-              <div className="mt-8 p-6 rounded-xl bg-white border border-[#eaeaea]">
+              <div
+                aria-live="polite"
+                className="mt-8 p-6 rounded-xl bg-white border border-[#eaeaea]"
+              >
                 <div className="inline-flex items-center gap-2 text-xs font-medium text-[#140700] mb-2">
                   <Check className="w-4 h-4 text-[#0d9488]" />
-                  <span>Brief prepared &amp; logged</span>
+                  <span>Brief prepared &amp; validated</span>
                 </div>
                 <p className="font-editorial text-2xl text-[#140700]">
                   Ready to move forward, {form.name}.
@@ -218,9 +278,14 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                   We have organized your <strong className="text-[#140700]">{form.pillar}</strong>{' '}
                   scope ({selectedProgram?.title ?? form.programSlug} · {form.timeline} ·{' '}
                   {form.budget}) for <strong className="text-[#140700]">{form.company}</strong>.
-                  Jump straight into WhatsApp with your full brief pre-filled, or wait for our reply
-                  at <span className="underline text-[#140700]">{form.email}</span> within two
-                  working days.
+                  Jump straight into WhatsApp with your full brief pre-filled, or email{' '}
+                  <a
+                    href={`mailto:${TANGISON_CONTACT.email}`}
+                    className="underline text-[#140700] hover:text-[#0d9488]"
+                  >
+                    {TANGISON_CONTACT.email}
+                  </a>{' '}
+                  from <span className="underline text-[#140700]">{form.email}</span>.
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -252,6 +317,16 @@ export const StudioModal: React.FC<StudioModalProps> = ({
               </div>
             ) : (
               <form onSubmit={handleInquirySubmit} noValidate className="mt-7 space-y-6">
+                {inquiryNetworkError && (
+                  <div
+                    role="alert"
+                    className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-[#991b1b] flex items-start gap-2.5"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{inquiryNetworkError}</span>
+                  </div>
+                )}
+
                 {step === 1 && (
                   <div className="space-y-5">
                     <div>
@@ -387,12 +462,22 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                           id="inq-name"
                           type="text"
                           value={form.name}
-                          onChange={(e) => setForm({ ...form, name: e.target.value })}
+                          onChange={(e) => {
+                            setForm({ ...form, name: e.target.value });
+                            if (errors.name) setErrors({ ...errors, name: undefined });
+                          }}
+                          aria-invalid={Boolean(errors.name)}
                           placeholder="Ndapewa Shikongo"
-                          className="w-full rounded-xl border border-[#d0d0c8] bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-[#140700]"
+                          className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm focus:outline-none ${
+                            errors.name
+                              ? 'border-[#991b1b] focus:border-[#991b1b]'
+                              : 'border-[#d0d0c8] focus:border-[#140700]'
+                          }`}
                         />
                         {errors.name && (
-                          <p className="text-xs text-[#991b1b] mt-1">{errors.name}</p>
+                          <p role="alert" className="text-xs text-[#991b1b] mt-1">
+                            {errors.name}
+                          </p>
                         )}
                       </div>
                       <div>
@@ -403,12 +488,22 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                           id="inq-email"
                           type="email"
                           value={form.email}
-                          onChange={(e) => setForm({ ...form, email: e.target.value })}
+                          onChange={(e) => {
+                            setForm({ ...form, email: e.target.value });
+                            if (errors.email) setErrors({ ...errors, email: undefined });
+                          }}
+                          aria-invalid={Boolean(errors.email)}
                           placeholder="name@organization.com"
-                          className="w-full rounded-xl border border-[#d0d0c8] bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-[#140700]"
+                          className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm focus:outline-none ${
+                            errors.email
+                              ? 'border-[#991b1b] focus:border-[#991b1b]'
+                              : 'border-[#d0d0c8] focus:border-[#140700]'
+                          }`}
                         />
                         {errors.email && (
-                          <p className="text-xs text-[#991b1b] mt-1">{errors.email}</p>
+                          <p role="alert" className="text-xs text-[#991b1b] mt-1">
+                            {errors.email}
+                          </p>
                         )}
                       </div>
                     </div>
@@ -421,12 +516,22 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                         id="inq-company"
                         type="text"
                         value={form.company}
-                        onChange={(e) => setForm({ ...form, company: e.target.value })}
+                        onChange={(e) => {
+                          setForm({ ...form, company: e.target.value });
+                          if (errors.company) setErrors({ ...errors, company: undefined });
+                        }}
+                        aria-invalid={Boolean(errors.company)}
                         placeholder="Organization or venture name"
-                        className="w-full rounded-xl border border-[#d0d0c8] bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-[#140700]"
+                        className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm focus:outline-none ${
+                          errors.company
+                            ? 'border-[#991b1b] focus:border-[#991b1b]'
+                            : 'border-[#d0d0c8] focus:border-[#140700]'
+                        }`}
                       />
                       {errors.company && (
-                        <p className="text-xs text-[#991b1b] mt-1">{errors.company}</p>
+                        <p role="alert" className="text-xs text-[#991b1b] mt-1">
+                          {errors.company}
+                        </p>
                       )}
                     </div>
 
@@ -438,28 +543,67 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                         id="inq-brief"
                         rows={4}
                         value={form.brief}
-                        onChange={(e) => setForm({ ...form, brief: e.target.value })}
+                        onChange={(e) => {
+                          setForm({ ...form, brief: e.target.value });
+                          if (errors.brief) setErrors({ ...errors, brief: undefined });
+                        }}
+                        aria-invalid={Boolean(errors.brief)}
                         placeholder="Share context on your brand ambition, platform bottlenecks, or goals..."
-                        className="w-full rounded-xl border border-[#d0d0c8] bg-white px-4 py-3 text-sm focus:outline-none focus:border-[#140700]"
+                        className={`w-full rounded-xl border bg-white px-4 py-3 text-sm focus:outline-none ${
+                          errors.brief
+                            ? 'border-[#991b1b] focus:border-[#991b1b]'
+                            : 'border-[#d0d0c8] focus:border-[#140700]'
+                        }`}
                       />
                       {errors.brief && (
-                        <p className="text-xs text-[#991b1b] mt-1">{errors.brief}</p>
+                        <p role="alert" className="text-xs text-[#991b1b] mt-1">
+                          {errors.brief}
+                        </p>
                       )}
                     </div>
+
+                    <p className="text-xs text-[#5e5855] leading-relaxed">
+                      By completing this brief, you acknowledge our{' '}
+                      <a
+                        href="/privacy"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleLegalNavigation('privacy');
+                        }}
+                        className="underline text-[#140700] hover:text-[#0d9488]"
+                      >
+                        Privacy Policy
+                      </a>{' '}
+                      and{' '}
+                      <a
+                        href="/terms"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          handleLegalNavigation('terms');
+                        }}
+                        className="underline text-[#140700] hover:text-[#0d9488]"
+                      >
+                        Terms &amp; Conditions
+                      </a>
+                      .
+                    </p>
 
                     <div className="flex items-center justify-between pt-2">
                       <button
                         type="button"
+                        disabled={inquirySubmitting}
                         onClick={() => setStep(2)}
-                        className="text-xs font-medium text-[#5e5855] hover:text-[#140700] cursor-pointer py-2"
+                        className="text-xs font-medium text-[#5e5855] hover:text-[#140700] cursor-pointer py-2 disabled:opacity-50"
                       >
                         Back
                       </button>
                       <button
                         type="submit"
-                        className="collins-btn px-6 py-3 rounded-full bg-[#140700] text-white text-xs font-medium hover:bg-[#0d9488] transition-colors cursor-pointer"
+                        disabled={inquirySubmitting}
+                        className="collins-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#140700] text-white text-xs font-medium hover:bg-[#0d9488] transition-colors cursor-pointer disabled:opacity-65 disabled:cursor-wait"
                       >
-                        Complete Brief
+                        {inquirySubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                        <span>{inquirySubmitting ? 'Preparing brief...' : 'Complete Brief'}</span>
                       </button>
                     </div>
                   </div>
@@ -507,7 +651,18 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                 <p className="text-xs text-[#140700]/80">
                   Send your portfolio or GitHub link to{' '}
                   <strong className="text-[#140700]">{TANGISON_CONTACT.email}</strong> or intro on
-                  WhatsApp.
+                  WhatsApp. Reviewed under our{' '}
+                  <a
+                    href="/privacy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleLegalNavigation('privacy');
+                    }}
+                    className="underline text-[#140700] hover:text-[#0d9488]"
+                  >
+                    Privacy Policy
+                  </a>
+                  .
                 </p>
                 <a
                   href={buildWhatsAppUrl(
@@ -608,11 +763,22 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                     className="group flex flex-col justify-between p-4 rounded-xl bg-[#f8f8f7] border border-[#e3e3dc] hover:border-[#0d9488] transition-colors"
                   >
                     <div className="h-11 flex items-center">
-                      <img
-                        src={partner.logoUrl}
-                        alt={partner.name}
-                        className="h-9 w-auto max-w-[180px] object-contain"
-                      />
+                      {failedPartnerLogos[partner.id] ? (
+                        <span className="text-sm font-semibold text-[#140700]">{partner.name}</span>
+                      ) : (
+                        <img
+                          src={partner.logoUrl}
+                          alt={`${partner.name} logo`}
+                          width={180}
+                          height={36}
+                          decoding="async"
+                          referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedPartnerLogos((prev) => ({ ...prev, [partner.id]: true }))
+                          }
+                          className="h-9 w-auto max-w-[180px] object-contain"
+                        />
+                      )}
                     </div>
                     <div className="mt-4 pt-3 border-t border-[#e3e3dc] flex items-center justify-between gap-2">
                       <div className="min-w-0">
@@ -645,24 +811,55 @@ export const StudioModal: React.FC<StudioModalProps> = ({
             </p>
 
             {auditSubmitted ? (
-              <div className="mt-6 p-5 rounded-xl bg-white border border-[#eaeaea] space-y-4">
+              <div
+                aria-live="polite"
+                className="mt-6 p-5 rounded-xl bg-white border border-[#eaeaea] space-y-4"
+              >
+                <div className="inline-flex items-center gap-2 text-xs font-medium text-[#140700]">
+                  <Check className="w-4 h-4 text-[#0d9488]" />
+                  <span>Audit brief prepared</span>
+                </div>
                 <p className="text-sm text-[#140700]">
-                  Audit requested for <strong>{auditUrl}</strong> ({auditFocus}).
+                  Audit requested for <strong>{normalizedAuditUrl || auditUrl}</strong> ({auditFocus}
+                  ).
                 </p>
-                <a
-                  href={buildWhatsAppUrl(
-                    `Hello The Tangison Studio, please run a Free Audit on ${auditUrl} focused on ${auditFocus}.`
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="collins-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0d9488] text-white text-xs font-medium hover:bg-[#0f766e]"
-                >
-                  <MessageCircle className="w-3.5 h-3.5" />
-                  <span>Send audit request via WhatsApp</span>
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hello The Tangison Studio, please run a Free Audit on ${normalizedAuditUrl || auditUrl} focused on ${auditFocus}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="collins-btn inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0d9488] text-white text-xs font-medium hover:bg-[#0f766e]"
+                  >
+                    <MessageCircle className="w-3.5 h-3.5" />
+                    <span>Send audit request via WhatsApp</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAuditSubmitted(false);
+                      setAuditUrl('');
+                      setNormalizedAuditUrl('');
+                    }}
+                    className="px-4 py-2.5 rounded-full border border-[#d0d0c8] text-xs font-medium text-[#140700] hover:border-[#140700] cursor-pointer"
+                  >
+                    Audit another URL
+                  </button>
+                </div>
               </div>
             ) : (
-              <form onSubmit={handleAuditSubmit} className="mt-6 space-y-4">
+              <form onSubmit={handleAuditSubmit} noValidate className="mt-6 space-y-4">
+                {auditNetworkError && (
+                  <div
+                    role="alert"
+                    className="p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs text-[#991b1b] flex items-start gap-2"
+                  >
+                    <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{auditNetworkError}</span>
+                  </div>
+                )}
+
                 <div>
                   <label htmlFor="audit-url" className="block text-xs font-medium mb-1.5">
                     Website URL
@@ -675,10 +872,19 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                       setAuditUrl(e.target.value);
                       if (auditError) setAuditError('');
                     }}
+                    aria-invalid={Boolean(auditError)}
                     placeholder="https://yourcompany.com"
-                    className="w-full rounded-xl border border-[#d0d0c8] bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-[#140700]"
+                    className={`w-full rounded-xl border bg-white px-4 py-2.5 text-sm focus:outline-none ${
+                      auditError
+                        ? 'border-[#991b1b] focus:border-[#991b1b]'
+                        : 'border-[#d0d0c8] focus:border-[#140700]'
+                    }`}
                   />
-                  {auditError && <p className="text-xs text-[#991b1b] mt-1">{auditError}</p>}
+                  {auditError && (
+                    <p role="alert" className="text-xs text-[#991b1b] mt-1">
+                      {auditError}
+                    </p>
+                  )}
                 </div>
 
                 <div>
@@ -698,125 +904,42 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                   </select>
                 </div>
 
+                <p className="text-xs text-[#5e5855]">
+                  Handled confidentially under our{' '}
+                  <a
+                    href="/privacy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleLegalNavigation('privacy');
+                    }}
+                    className="underline text-[#140700] hover:text-[#0d9488]"
+                  >
+                    Privacy Policy
+                  </a>{' '}
+                  and{' '}
+                  <a
+                    href="/refund-policy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleLegalNavigation('refund-policy');
+                    }}
+                    className="underline text-[#140700] hover:text-[#0d9488]"
+                  >
+                    Service Policy
+                  </a>
+                  .
+                </p>
+
                 <button
                   type="submit"
-                  className="collins-btn px-6 py-3 rounded-full bg-[#140700] text-white text-xs font-medium hover:bg-[#0d9488] cursor-pointer"
+                  disabled={auditSubmitting}
+                  className="collins-btn inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#140700] text-white text-xs font-medium hover:bg-[#0d9488] cursor-pointer disabled:opacity-65 disabled:cursor-wait"
                 >
-                  Prepare Free Audit
+                  {auditSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                  <span>{auditSubmitting ? 'Checking domain...' : 'Prepare Free Audit'}</span>
                 </button>
               </form>
             )}
-          </div>
-        )}
-
-        {/* LEGAL: PRIVACY & TERMS */}
-        {modal === 'privacy' && (
-          <div className="pt-8 space-y-5 text-sm leading-relaxed text-[#140700]/85">
-            <div>
-              <h2 className="font-editorial text-3xl font-medium tracking-[-0.025em] text-[#140700]">
-                Privacy Policy
-              </h2>
-              <p className="text-xs text-[#5e5855] mt-1">
-                Effective 2026 · The Tangison Studio · A Joint Venture of{' '}
-                <a
-                  href={JOINT_VENTURE_PARTNERS[1].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-[#0d9488]"
-                >
-                  Oryx Institute
-                </a>{' '}
-                &amp;{' '}
-                <a
-                  href={JOINT_VENTURE_PARTNERS[0].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline underline-offset-2 hover:text-[#0d9488]"
-                >
-                  Tangison Technologies
-                </a>
-              </p>
-            </div>
-
-            <div className="p-4 md:p-5 rounded-xl bg-white border border-[#eaeaea] space-y-3.5">
-              <p className="text-xs text-[#140700]/85 leading-relaxed">
-                <strong>Joint Venture Entity &amp; Data Stewardship:</strong> The Tangison Studio (
-                <span className="font-medium">studio.tangison.com</span>) is now operated as a
-                joint venture of{' '}
-                <a
-                  href={JOINT_VENTURE_PARTNERS[1].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-[#0d9488]/60 underline-offset-4 hover:text-[#0d9488] font-medium"
-                >
-                  Oryx Institute (oryxinstitute.org)
-                </a>{' '}
-                and{' '}
-                <a
-                  href={JOINT_VENTURE_PARTNERS[0].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-[#0d9488]/60 underline-offset-4 hover:text-[#0d9488] font-medium"
-                >
-                  Tangison Technologies (tangison.com)
-                </a>
-                .
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {JOINT_VENTURE_PARTNERS.map((partner) => (
-                  <a
-                    key={partner.id}
-                    href={partner.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${partner.name} (${partner.displayUrl})`}
-                    className="group flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#f8f8f7] border border-[#e3e3dc] hover:border-[#0d9488] transition-colors"
-                  >
-                    <img
-                      src={partner.logoUrl}
-                      alt={partner.name}
-                      className="h-8 w-auto max-w-[140px] object-contain"
-                    />
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0f766e] shrink-0">
-                      <span>{partner.displayUrl}</span>
-                      <ExternalLink className="w-3 h-3" />
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
-
-            <p>
-              We collect only the project brief details, email addresses, or WhatsApp messages you
-              voluntarily submit when scoping an engagement with The Tangison Studio. We never sell,
-              rent, or broker client inquiry records to third-party advertisers.
-            </p>
-            <p>
-              Messages dispatched via our WhatsApp pre-filler travel directly between your device and
-              our joint studio desk at {TANGISON_CONTACT.whatsappDisplay}. For data removal or access
-              requests under either partner institution, contact {TANGISON_CONTACT.email}.
-            </p>
-          </div>
-        )}
-
-        {modal === 'terms' && (
-          <div className="pt-8 space-y-4 text-sm leading-relaxed text-[#140700]/85">
-            <h2 className="font-editorial text-3xl font-medium tracking-[-0.025em] text-[#140700]">
-              Terms of Service
-            </h2>
-            <p className="text-xs text-[#5e5855]">
-              {TANGISON_CONTACT.location} · {TANGISON_CONTACT.hours}
-            </p>
-            <p>
-              All brand systems, software engineering scopes, timelines, and pricing tiers
-              discussed through our conversion funnel represent preliminary scoping notes until
-              formalized in a written Statement of Work between your organization and{' '}
-              {TANGISON_CONTACT.parentName}.
-            </p>
-            <p>
-              Live client websites showcased in Our Work remain trademarks and active properties of
-              their respective owners.
-            </p>
           </div>
         )}
       </div>

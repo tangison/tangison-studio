@@ -10,10 +10,16 @@ import {
 import {
   buildFunnelWhatsAppSummary,
   buildWhatsAppUrl,
+  createCookieConsentRecord,
   filterCaseStudies,
   filterPrograms,
   getAdjacentCaseStudy,
+  getDocumentMetaForState,
   getNextSlideIndex,
+  parseCookieConsentRecord,
+  parseUrlState,
+  serializePathRoute,
+  validateAuditInput,
   validateFunnelStep,
   validateWhatsAppMessage,
 } from './studioLogic';
@@ -127,4 +133,49 @@ test('validateFunnelStep validates multi-step project conversion inputs and form
   const waUrl = buildFunnelWhatsAppSummary(validFull);
   assert.ok(waUrl.startsWith('https://wa.me/264853411522?text='));
   assert.ok(waUrl.includes('Oryx%20Institute'));
+});
+
+test('parseUrlState resolves compliance routes, aliases, and unknown paths to not-found', () => {
+  assert.deepEqual(parseUrlState(['privacy']), { route: { page: 'legal', slug: 'privacy' }, modal: null });
+  assert.deepEqual(parseUrlState(['privacy-policy']), { route: { page: 'legal', slug: 'privacy' }, modal: null });
+  assert.deepEqual(parseUrlState(['terms-of-service']), { route: { page: 'legal', slug: 'terms' }, modal: null });
+  assert.deepEqual(parseUrlState(['cookies']), { route: { page: 'legal', slug: 'cookies' }, modal: null });
+  assert.deepEqual(parseUrlState(['cookie-policy']), { route: { page: 'legal', slug: 'cookies' }, modal: null });
+  assert.deepEqual(parseUrlState(['refund-policy']), { route: { page: 'legal', slug: 'refund-policy' }, modal: null });
+  assert.deepEqual(parseUrlState(['policy']), { route: { page: 'legal', slug: 'refund-policy' }, modal: null });
+
+  assert.deepEqual(parseUrlState(['nonexistent-page']), {
+    route: { page: 'not-found', attemptedPath: '/nonexistent-page' },
+    modal: null,
+  });
+
+  assert.equal(serializePathRoute({ page: 'legal', slug: 'refund-policy' }), '/refund-policy');
+  assert.equal(serializePathRoute({ page: 'not-found', attemptedPath: '/missing' }), '/missing');
+});
+
+test('getDocumentMetaForState updates canonical path and title across compliance and 404 states', () => {
+  const cookiesMeta = getDocumentMetaForState({ page: 'legal', slug: 'cookies' }, null);
+  assert.equal(cookiesMeta.canonicalPath, '/cookies');
+  assert.ok(cookiesMeta.title.includes('Cookie Policy'));
+
+  const notFoundMeta = getDocumentMetaForState({ page: 'not-found', attemptedPath: '/missing' }, null);
+  assert.ok(notFoundMeta.title.includes('404'));
+});
+
+test('validateAuditInput normalizes domains cleanly and rejects malformed inputs', () => {
+  assert.equal(validateAuditInput('').valid, false);
+  assert.equal(validateAuditInput('localhost').valid, false);
+  const okBare = validateAuditInput('studio.tangison.com');
+  assert.equal(okBare.valid, true);
+  assert.equal(okBare.normalizedUrl, 'https://studio.tangison.com/');
+  const okHttps = validateAuditInput('https://oryxinstitute.org/programs');
+  assert.equal(okHttps.valid, true);
+});
+
+test('cookie consent record creation and parsing round-trips securely', () => {
+  const raw = createCookieConsentRecord('accepted', '2026-12-06T12:00:00.000Z');
+  const parsed = parseCookieConsentRecord(raw);
+  assert.deepEqual(parsed, { decision: 'accepted', updatedAt: '2026-12-06T12:00:00.000Z' });
+  assert.equal(parseCookieConsentRecord('not-json'), null);
+  assert.equal(parseCookieConsentRecord('{"decision":"unknown"}'), null);
 });

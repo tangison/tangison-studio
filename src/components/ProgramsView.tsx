@@ -22,6 +22,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
 }) => {
   const [query, setQuery] = useState('');
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   if (selectedSlug) {
     const program = getProgramBySlug(selectedSlug) ?? PROGRAMS[0];
@@ -102,15 +103,28 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
             >
               {program.imageUrl && (
                 <div className="h-[220px] sm:h-[240px] rounded-[16px] overflow-hidden border border-[#eaeaea] bg-white">
-                  <img
-                    src={program.imageUrl}
-                    alt={`${program.title} studio visual`}
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    className={`w-full h-full object-cover ${
-                      program.imageUrl.includes('client_') ? 'object-top' : 'object-center'
-                    }`}
-                  />
+                  {failedImages[program.slug] ? (
+                    <div className="w-full h-full flex items-center justify-center p-6 bg-[#eaeae4] text-[#140700]">
+                      <p className="font-editorial text-xl font-medium text-center">
+                        {program.title}
+                      </p>
+                    </div>
+                  ) : (
+                    <img
+                      src={program.imageUrl}
+                      alt={`${program.title} studio visual`}
+                      width={460}
+                      height={240}
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedImages((prev) => ({ ...prev, [program.slug]: true }))
+                      }
+                      className={`w-full h-full object-cover ${
+                        program.imageUrl.includes('client_') ? 'object-top' : 'object-center'
+                      }`}
+                    />
+                  )}
                 </div>
               )}
 
@@ -210,15 +224,24 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
                       {program.index}
                     </span>
                     <div className="hidden md:block md:col-span-2 h-14 rounded-lg overflow-hidden bg-[#eaeaea]">
-                      {program.imageUrl && (
+                      {program.imageUrl && !failedImages[program.slug] ? (
                         <img
                           src={program.imageUrl}
                           alt={program.title}
+                          width={160}
+                          height={56}
                           loading="lazy"
                           decoding="async"
                           referrerPolicy="no-referrer"
+                          onError={() =>
+                            setFailedImages((prev) => ({ ...prev, [program.slug]: true }))
+                          }
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-[11px] font-medium text-[#5e5855]">
+                          {program.index}
+                        </div>
                       )}
                     </div>
                     <span className="col-span-8 md:col-span-4 text-lg sm:text-xl md:text-2xl font-normal text-[#140700] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] md:group-hover:translate-x-2">

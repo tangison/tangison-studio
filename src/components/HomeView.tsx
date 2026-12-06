@@ -31,6 +31,8 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
   const [activeReelIdx, setActiveReelIdx] = useState(0);
   const [activeArtSlide, setActiveArtSlide] = useState(0);
   const [hoveredProgram, setHoveredProgram] = useState<string | null>(null);
+  const [failedReelIds, setFailedReelIds] = useState<Record<string, boolean>>({});
+  const [failedProgramSlugs, setFailedProgramSlugs] = useState<Record<string, boolean>>({});
 
   const caseTrackRef = useRef<HTMLDivElement>(null);
   const reelWrapperRef = useRef<HTMLDivElement>(null);
@@ -136,26 +138,40 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             className="mt-10 sm:mt-14 md:mt-16 w-full max-w-[1320px] will-change-transform"
           >
             <div
+              data-testid="hero-showcase"
               role="region"
               aria-label="The Tangison Studio visual showcase"
               className="rounded-[12px] sm:rounded-[16px] overflow-hidden bg-[#140700] shadow-[0px_21px_13px_0px_rgba(0,0,0,0.06),0px_9px_9px_0px_rgba(0,0,0,0.1)]"
             >
               <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={activeReel.id}
-                    src={activeReel.imageUrl}
-                    alt={`${activeReel.title} — ${activeReel.caption}`}
-                    fetchPriority={activeReelIdx === 0 ? 'high' : 'auto'}
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    initial={{ opacity: 0.35 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0.35 }}
-                    transition={{ duration: 0.65, ease: EXPO_OUT }}
-                    className="w-full h-full object-cover"
-                  />
-                </AnimatePresence>
+                {failedReelIds[activeReel.id] ? (
+                  <div className="w-full h-full flex items-center justify-center p-8 bg-[#140700] text-[#f8f8f7]">
+                    <p className="font-editorial text-2xl sm:text-3xl font-medium tracking-[-0.02em]">
+                      {activeReel.title}
+                    </p>
+                  </div>
+                ) : (
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={activeReel.id}
+                      src={activeReel.imageUrl}
+                      alt={`${activeReel.title} — ${activeReel.caption}`}
+                      width={1320}
+                      height={742}
+                      fetchPriority={activeReelIdx === 0 ? 'high' : 'auto'}
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedReelIds((prev) => ({ ...prev, [activeReel.id]: true }))
+                      }
+                      initial={{ opacity: 0.35 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0.35 }}
+                      transition={{ duration: 0.65, ease: EXPO_OUT }}
+                      className="w-full h-full object-cover"
+                    />
+                  </AnimatePresence>
+                )}
               </div>
             </div>
           </motion.div>
@@ -196,24 +212,40 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             {/* Studio Worktable Preview — clean image without overlay text or scrim */}
             <div className="hidden lg:block lg:col-span-6">
               <div className="ml-auto w-full max-w-[440px] h-[248px] rounded-[14px] overflow-hidden bg-[#140700]/5">
-                <AnimatePresence mode="wait">
-                  <motion.img
-                    key={activeProgramPreview.slug}
-                    src={activeProgramPreview.imageUrl}
-                    alt={`${activeProgramPreview.title}: ${activeProgramPreview.tagline}`}
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                    initial={{ opacity: 0.45 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0.45 }}
-                    transition={{ duration: 0.28, ease: EXPO_OUT }}
-                    className={`w-full h-full object-cover ${
-                      activeProgramPreview.imageUrl?.includes('client_')
-                        ? 'object-top'
-                        : 'object-center'
-                    }`}
-                  />
-                </AnimatePresence>
+                {failedProgramSlugs[activeProgramPreview.slug] ? (
+                  <div className="w-full h-full flex items-center justify-center p-6 bg-[#eaeae4] text-[#140700]">
+                    <p className="font-editorial text-xl font-medium">
+                      {activeProgramPreview.title}
+                    </p>
+                  </div>
+                ) : (
+                  <AnimatePresence mode="wait">
+                    <motion.img
+                      key={activeProgramPreview.slug}
+                      src={activeProgramPreview.imageUrl}
+                      alt={`${activeProgramPreview.title}: ${activeProgramPreview.tagline}`}
+                      width={440}
+                      height={248}
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                      onError={() =>
+                        setFailedProgramSlugs((prev) => ({
+                          ...prev,
+                          [activeProgramPreview.slug]: true,
+                        }))
+                      }
+                      initial={{ opacity: 0.45 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0.45 }}
+                      transition={{ duration: 0.28, ease: EXPO_OUT }}
+                      className={`w-full h-full object-cover ${
+                        activeProgramPreview.imageUrl?.includes('client_')
+                          ? 'object-top'
+                          : 'object-center'
+                      }`}
+                    />
+                  </AnimatePresence>
+                )}
               </div>
             </div>
           </div>

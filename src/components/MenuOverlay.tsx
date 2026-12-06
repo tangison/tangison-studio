@@ -14,6 +14,8 @@ export type StudioModalType =
   | 'audit'
   | 'privacy'
   | 'terms'
+  | 'cookies'
+  | 'refund-policy'
   | null;
 
 interface MenuOverlayProps {
@@ -274,8 +276,8 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                 <button
                   type="button"
                   onClick={() => {
+                    onNavigate({ page: 'legal', slug: 'privacy' });
                     onClose();
-                    onOpenModal('privacy');
                   }}
                   className="cursor-pointer py-1"
                 >
@@ -284,12 +286,32 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                 <button
                   type="button"
                   onClick={() => {
+                    onNavigate({ page: 'legal', slug: 'terms' });
                     onClose();
-                    onOpenModal('terms');
                   }}
                   className="cursor-pointer py-1"
                 >
                   Terms
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate({ page: 'legal', slug: 'cookies' });
+                    onClose();
+                  }}
+                  className="cursor-pointer py-1"
+                >
+                  Cookies
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onNavigate({ page: 'legal', slug: 'refund-policy' });
+                    onClose();
+                  }}
+                  className="cursor-pointer py-1"
+                >
+                  Refund Policy
                 </button>
               </div>
             </div>

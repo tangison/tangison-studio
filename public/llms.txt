@@ -16,7 +16,9 @@
 - [Brand System](https://studio.tangison.com/brand): Warm Paper, Espresso Ink, Studio Teal, and Inter Variable typographic tokens.
 - [Work With Us / Contact](https://studio.tangison.com/contact): Direct project scoping and WhatsApp consultation desk.
 - [Privacy Policy](https://studio.tangison.com/privacy): Joint data stewardship commitments.
-- [Terms of Service](https://studio.tangison.com/terms): Engagement scoping terms and trademark notices.
+- [Terms & Conditions](https://studio.tangison.com/terms): Engagement scoping terms and trademark notices.
+- [Cookie Policy](https://studio.tangison.com/cookies): Transparent breakdown of essential browser storage and consent choices.
+- [Refund & Cancellation Policy](https://studio.tangison.com/refund-policy): Milestone billing, scope modifications, and refund timelines.
 
 ## Direct Contact
 - Website: https://studio.tangison.com

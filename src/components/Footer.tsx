@@ -9,6 +9,7 @@ import { StudioModalType } from './MenuOverlay';
 interface FooterProps {
   onNavigate: (route: AppRoute) => void;
   onOpenModal: (modal: StudioModalType) => void;
+  onOpenCookieSettings: () => void;
 }
 
 const WHATSAPP_STARTERS = [
@@ -30,7 +31,11 @@ const WHATSAPP_STARTERS = [
   },
 ];
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onNavigate,
+  onOpenModal,
+  onOpenCookieSettings,
+}) => {
   const [waMessage, setWaMessage] = useState(
     'Hello The Tangison Studio, I would like to discuss a project.'
   );
@@ -101,7 +106,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
                 tangison.com
               </a>
               <a
-                href="/about"
+                href="/careers"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenModal('careers');
@@ -178,6 +183,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
                     setWaMessage(e.target.value);
                     if (waError) setWaError('');
                   }}
+                  aria-invalid={Boolean(waError)}
                   placeholder="Write your message for WhatsApp..."
                   className={`bg-transparent border rounded-full pl-11 pr-32 py-2.5 text-sm text-[#f8f8f7] placeholder:text-[#f8f8f7]/45 focus:outline-none w-full transition-colors ${
                     waError ? 'border-amber-400' : 'border-white/25 focus:border-white'
@@ -244,7 +250,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
                 href="/privacy"
                 onClick={(e) => {
                   e.preventDefault();
-                  onOpenModal('privacy');
+                  onNavigate({ page: 'legal', slug: 'privacy' });
                 }}
                 className="cursor-pointer"
               >
@@ -254,12 +260,39 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
                 href="/terms"
                 onClick={(e) => {
                   e.preventDefault();
-                  onOpenModal('terms');
+                  onNavigate({ page: 'legal', slug: 'terms' });
                 }}
                 className="cursor-pointer"
               >
                 Terms
               </a>
+              <a
+                href="/cookies"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate({ page: 'legal', slug: 'cookies' });
+                }}
+                className="cursor-pointer"
+              >
+                Cookies
+              </a>
+              <a
+                href="/refund-policy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate({ page: 'legal', slug: 'refund-policy' });
+                }}
+                className="cursor-pointer"
+              >
+                Refund Policy
+              </a>
+              <button
+                type="button"
+                onClick={onOpenCookieSettings}
+                className="cursor-pointer text-left hover:text-white"
+              >
+                Cookie Settings
+              </button>
             </div>
             <p className="text-xs text-[#f8f8f7]/70">
               A joint venture of{' '}
