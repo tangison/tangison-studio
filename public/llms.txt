@@ -1,22 +1,22 @@
 # The Tangison Studio
 
-> Brand systems, fast digital platforms, and applied intelligence built in Windhoek, Namibia. A joint venture of Tangison Technologies (https://tangison.com) and Oryx Institute (https://oryxinstitute.org).
+> Brand systems, fast digital platforms, and applied intelligence built in Windhoek, Namibia. A joint venture of [Tangison Technologies](https://tangison.com) and [Oryx Institute](https://oryxinstitute.org).
 
 ## Core Practice Areas
-- Brand Identity & Positioning: Clarifying market positioning, typography systems, and commercial trust for ambitious companies.
-- Digital Platforms & Products: Fast, mobile-first websites, operational portals, booking flows, and direct WhatsApp lead capture.
-- Applied & Self-Hosted Intelligence: Practical domain assistants, retrieval pipelines, and private open-weight infrastructure.
+- **Brand Identity & Positioning**: Clarifying market positioning, typography systems, and commercial trust for ambitious organizations.
+- **Digital Platforms & Products**: Fast, mobile-first websites, operational portals, booking flows, and direct WhatsApp lead capture.
+- **Applied & Self-Hosted Intelligence**: Practical domain assistants, retrieval pipelines, and private open-weight infrastructure.
 
 ## Primary Pages
-- Home: https://studio.tangison.com/
-- Selected Client Work (10 Case Studies): https://studio.tangison.com/case-studies
-- Studio & Intelligence Capabilities (11 Services): https://studio.tangison.com/programs
-- Notes & Insights: https://studio.tangison.com/arts-culture
-- About & Joint Venture Governance: https://studio.tangison.com/about
-- Brand System: https://studio.tangison.com/brand
-- Work With Us / Contact: https://studio.tangison.com/contact
-- Privacy Policy: https://studio.tangison.com/privacy
-- Terms of Service: https://studio.tangison.com/terms
+- [Home](https://studio.tangison.com/): Flagship overview, trusted clients, and studio pillars.
+- [Selected Client Work](https://studio.tangison.com/case-studies): Ten case studies across hospitality, fintech, polytechnic research, supply chain, and engineering.
+- [Studio & Intelligence Capabilities](https://studio.tangison.com/programs): Eleven modular capabilities spanning brand positioning through self-hosted AI systems.
+- [Notes & Insights](https://studio.tangison.com/arts-culture): Essays on design craft, training cohorts, and engineering systems in Namibia.
+- [About & Joint Venture Governance](https://studio.tangison.com/about): Windhoek studio operations backed by Tangison Technologies and Oryx Institute.
+- [Brand System](https://studio.tangison.com/brand): Warm Paper, Espresso Ink, Studio Teal, and Inter Variable typographic tokens.
+- [Work With Us / Contact](https://studio.tangison.com/contact): Direct project scoping and WhatsApp consultation desk.
+- [Privacy Policy](https://studio.tangison.com/privacy): Joint data stewardship commitments.
+- [Terms of Service](https://studio.tangison.com/terms): Engagement scoping terms and trademark notices.
 
 ## Direct Contact
 - Website: https://studio.tangison.com
