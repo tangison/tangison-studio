@@ -1,0 +1,6 @@
+{
+  "name": "The Tangison Studio",
+  "description": "The Tangison Studio — Brand systems, digital products, and applied intelligence built in Windhoek for Africa and beyond.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
