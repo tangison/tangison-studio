@@ -84,9 +84,9 @@ export const Header: React.FC<HeaderProps> = ({
       }}
       className={`fixed top-0 left-0 right-0 z-40 w-full ${surfaceClass}`}
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 h-16 md:h-[74px] flex items-center justify-between gap-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 h-16 md:h-[74px] flex items-center justify-between gap-4 sm:gap-6">
         <a
-          href="#/"
+          href="/"
           aria-label="The Tangison Studio home"
           onClick={(e) => {
             e.preventDefault();
@@ -99,7 +99,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         <nav aria-label="Primary" className="hidden md:flex items-center gap-9 collins-nav-dim">
           <a
-            href="#/case-studies"
+            href="/case-studies"
             onClick={(e) => {
               e.preventDefault();
               onNavigate({ page: 'case-studies' });
@@ -109,7 +109,7 @@ export const Header: React.FC<HeaderProps> = ({
             Our Work
           </a>
           <a
-            href="#/programs"
+            href="/programs"
             onClick={(e) => {
               e.preventDefault();
               onNavigate({ page: 'programs' });
@@ -119,7 +119,7 @@ export const Header: React.FC<HeaderProps> = ({
             Capabilities
           </a>
           <a
-            href="#/arts-culture"
+            href="/arts-culture"
             onClick={(e) => {
               e.preventDefault();
               onNavigate({ page: 'arts-culture' });
@@ -128,13 +128,16 @@ export const Header: React.FC<HeaderProps> = ({
           >
             Insights
           </a>
-          <button
-            type="button"
-            onClick={onOpenInquiry}
+          <a
+            href="/contact"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenInquiry();
+            }}
             className={`${navLinkClass(false)} cursor-pointer`}
           >
             Work with us
-          </button>
+          </a>
         </nav>
 
         <div className="flex items-center shrink-0">

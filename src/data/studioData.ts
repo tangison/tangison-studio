@@ -139,19 +139,27 @@ export const HERO_HEADLINE = 'REBUILD YOUR WORTH.';
 export const SHOWREEL_CHAPTERS: ShowreelChapter[] = [
   {
     id: 'tangison-practice',
-    title: 'Studio & Intelligence',
+    title: 'Studio & Intelligence Collage',
     subtitle: 'The Tangison Studio · Windhoek',
     duration: '01:32',
     imageUrl: '/src/assets/images/oryx_studio_showreel_1796483711978.webp',
-    caption: 'Brand identity, digital products, and practical AI automation shipped from one senior team.',
+    caption: 'Editorial brand collage featuring Oryx mascot studies, typography grids, and senior product craft.',
+  },
+  {
+    id: 'namibian-architecture-staff',
+    title: 'Namibian Architecture & Builders',
+    subtitle: 'Windhoek Studio Craft',
+    duration: '01:15',
+    imageUrl: '/src/assets/images/namibian_architecture_staff_1796560410333.webp',
+    caption: 'Windhoek desert modernism paired with our senior design and engineering team.',
   },
   {
     id: 'identity-craft',
-    title: 'Clarity Before Decoration',
-    subtitle: 'Namibian Architecture, Heritage & Identity',
+    title: 'Skeleton Coast Heritage & Systems',
+    subtitle: 'Shipwrecks, Landscape & Structure',
     duration: '01:08',
     imageUrl: '/src/assets/images/skeleton_coast_shipwreck_1796560411236.webp',
-    caption: 'Systems built on tactile typography, deliberate structure, and measurable commercial trust.',
+    caption: 'Atlantic Skeleton Coast shipwreck textures harmonized with crisp architectural grid systems.',
   },
   {
     id: 'applied-intelligence',
@@ -159,7 +167,7 @@ export const SHOWREEL_CHAPTERS: ShowreelChapter[] = [
     subtitle: 'Private AI Compute & Custom Systems',
     duration: '00:56',
     imageUrl: '/src/assets/images/intelligence_compute_collage_1796483712439.webp',
-    caption: 'On-premise AI infrastructure and custom integrations tailored to African enterprises.',
+    caption: 'On-premise AI infrastructure, hardware compute studies, and practical automation systems.',
   },
 ];
 

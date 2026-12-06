@@ -29,36 +29,36 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
       CASE_STUDIES.find((c) => c.slug === program.featuredCaseStudySlug) ?? CASE_STUDIES[0];
 
     return (
-      <section className="bg-[#f8f8f7] text-[#140700] pt-28 pb-16 md:pt-36 md:pb-24 px-6 md:px-12 min-h-[75vh]">
+      <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-14 sm:pt-28 sm:pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
         <div className="max-w-[1160px] mx-auto">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'programs' })}
-            className="group inline-flex items-center gap-2 text-xs font-medium text-[#5e5855] hover:text-[#140700] transition-colors cursor-pointer mb-10"
+            className="group inline-flex items-center gap-2 text-xs font-medium text-[#5e5855] hover:text-[#140700] transition-colors cursor-pointer mb-8 sm:mb-10"
           >
             <CollinsArrow direction="left" className="w-3.5 h-3.5" />
             <span>All Capabilities (11)</span>
           </button>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, ease: EXPO_OUT }}
               className="lg:col-span-7"
             >
-              <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
+              <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
                 {program.title}
               </h1>
-              <p className="font-editorial text-xl md:text-2xl font-normal tracking-[-0.015em] text-[#5e5855] mt-4">
+              <p className="font-editorial text-lg sm:text-xl md:text-2xl font-normal tracking-[-0.015em] text-[#5e5855] mt-3 sm:mt-4">
                 {program.tagline}
               </p>
 
-              <p className="text-base leading-relaxed text-[#140700]/85 mt-8 max-w-2xl">
+              <p className="text-base leading-relaxed text-[#140700]/85 mt-6 sm:mt-8 max-w-2xl">
                 {program.summary}
               </p>
 
-              <div className="mt-10 pt-8 border-t border-[#d0d0c8]">
+              <div className="mt-8 sm:mt-10 pt-7 sm:pt-8 border-t border-[#d0d0c8]">
                 <h2 className="text-sm font-medium text-[#5e5855] mb-3">
                   When to deploy
                 </h2>
@@ -67,7 +67,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
                 </p>
               </div>
 
-              <div className="mt-10 pt-8 border-t border-[#d0d0c8]">
+              <div className="mt-8 sm:mt-10 pt-7 sm:pt-8 border-t border-[#d0d0c8]">
                 <h2 className="text-sm font-medium text-[#5e5855] mb-4">
                   Core deliverables
                 </h2>
@@ -83,7 +83,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
                 </ul>
               </div>
 
-              <div className="mt-10 flex flex-wrap items-center gap-4">
+              <div className="mt-8 sm:mt-10 flex flex-wrap items-center gap-4">
                 <button
                   type="button"
                   onClick={() => onOpenInquiry(program.slug)}
@@ -101,44 +101,42 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
               className="lg:col-span-5 space-y-8"
             >
               {program.imageUrl && (
-                <div className="h-[240px] rounded-[16px] overflow-hidden border border-[#eaeaea] bg-white">
+                <div className="h-[220px] sm:h-[240px] rounded-[16px] overflow-hidden border border-[#eaeaea] bg-white">
                   <img
                     src={program.imageUrl}
                     alt={`${program.title} studio visual`}
-                    loading="lazy"
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
+                    className={`w-full h-full object-cover ${
+                      program.imageUrl.includes('client_') ? 'object-top' : 'object-center'
+                    }`}
                   />
                 </div>
               )}
 
               <div>
-                <p className="text-sm font-medium text-[#5e5855] mb-4">
+                <p className="text-sm font-medium text-[#5e5855] mb-3.5">
                   Applied in client work
                 </p>
                 <button
                   type="button"
                   onClick={() => onNavigate({ page: 'case-studies', slug: linkedCase.slug })}
-                  className="group relative w-full h-[320px] rounded-[16px] overflow-hidden text-left cursor-pointer"
+                  className="group w-full rounded-[16px] overflow-hidden bg-[#140700] text-white text-left cursor-pointer border border-[#d0d0c8]"
                 >
-                  <CaseArtwork
-                    study={linkedCase}
-                    className="group-hover:scale-[1.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-6 text-white">
-                    <p className="text-[13px] text-white/80 mb-1 tabular-nums">
-                      {linkedCase.discipline} · {linkedCase.year}
-                    </p>
-                    <p className="font-editorial text-2xl font-medium">{linkedCase.title}</p>
-                    <span className="inline-flex items-center gap-1.5 text-[13px] mt-3 text-white/90 group-hover:underline">
-                      <span>Read Case Study</span>
-                      <CollinsArrow direction="right" className="w-3.5 h-3.5" />
-                    </span>
+                  <div className="h-[220px] sm:h-[240px] overflow-hidden">
+                    <CaseArtwork
+                      study={linkedCase}
+                      className="group-hover:scale-[1.03] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    />
+                  </div>
+                  <div className="p-5 flex items-end justify-between gap-4 bg-[#140700]">
+                    <div>
+                      <p className="text-xs text-white/75 mb-1 tabular-nums">
+                        {linkedCase.discipline} · {linkedCase.year}
+                      </p>
+                      <p className="font-editorial text-xl sm:text-2xl font-medium">{linkedCase.title}</p>
+                    </div>
+                    <CollinsArrow direction="right" className="w-4 h-4 text-white/85 shrink-0" />
                   </div>
                 </button>
               </div>
@@ -152,11 +150,11 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
   const filtered = filterPrograms(PROGRAMS, query);
 
   return (
-    <section className="bg-[#f8f8f7] text-[#140700] pt-28 pb-16 md:pt-36 md:pb-24 px-6 md:px-12 min-h-[75vh]">
+    <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-14 sm:pt-28 sm:pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
       <div className="max-w-[1160px] mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-12 border-b border-[#d0d0c8]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 pb-10 sm:pb-12 border-b border-[#d0d0c8]">
           <div className="max-w-xl">
-            <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
+            <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
               Eleven ways we help brands clarify, build, and add intelligence.
             </h1>
           </div>
@@ -206,9 +204,9 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
                     onMouseEnter={() => setHoveredSlug(program.slug)}
                     onClick={() => onNavigate({ page: 'programs', slug: program.slug })}
                     style={{ opacity: dimmed ? 0.35 : 1 }}
-                    className="group w-full py-6 grid grid-cols-1 md:grid-cols-12 items-center gap-4 md:gap-6 text-left transition-opacity duration-200 cursor-pointer"
+                    className="group w-full py-5 sm:py-6 grid grid-cols-12 items-center gap-2 sm:gap-4 md:gap-6 text-left transition-opacity duration-200 cursor-pointer"
                   >
-                    <span className="md:col-span-1 text-[13px] font-medium tabular-nums text-[#5e5855]">
+                    <span className="col-span-2 md:col-span-1 text-[13px] font-medium tabular-nums text-[#5e5855]">
                       {program.index}
                     </span>
                     <div className="hidden md:block md:col-span-2 h-14 rounded-lg overflow-hidden bg-[#eaeaea]">
@@ -223,13 +221,13 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
                         />
                       )}
                     </div>
-                    <span className="md:col-span-4 text-xl md:text-2xl font-normal text-[#140700] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:translate-x-2">
+                    <span className="col-span-8 md:col-span-4 text-lg sm:text-xl md:text-2xl font-normal text-[#140700] transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] md:group-hover:translate-x-2">
                       {program.title}
                     </span>
-                    <span className="md:col-span-4 text-sm text-[#5e5855]">
+                    <span className="col-span-11 col-start-3 md:col-span-4 md:col-start-auto order-last md:order-none text-[13px] sm:text-sm text-[#5e5855]">
                       {program.tagline}
                     </span>
-                    <span className="hidden md:flex md:col-span-1 justify-end text-[#5e5855] group-hover:text-[#140700] transition-colors">
+                    <span className="col-span-2 md:col-span-1 flex justify-end text-[#5e5855] group-hover:text-[#140700] transition-colors">
                       <CollinsArrow direction="right" className="w-4 h-4" />
                     </span>
                   </button>

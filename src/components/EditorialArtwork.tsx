@@ -26,19 +26,16 @@ export const CaseArtwork: React.FC<CaseArtworkProps> = ({ study, className = '' 
             {study.liveUrl?.replace(/^https?:\/\/(www\.)?/, '')}
           </span>
         </div>
-        <div className="w-full aspect-[16/10] shrink-0 rounded-b-[10px] overflow-hidden border border-white/10 shadow-xl bg-[#140700]">
+        <div className="w-full flex-1 min-h-0 rounded-b-[10px] overflow-hidden border border-white/10 shadow-xl bg-[#140700]">
           <img
             src={study.imageUrl}
-            alt={`${study.title} live website preview`}
+            alt={`${study.title} live website screenshot`}
             decoding="async"
             referrerPolicy="no-referrer"
             onError={() => setImgError(true)}
             className="w-full h-full object-cover object-top"
           />
         </div>
-        <p className="mt-3 px-1 text-[13px] leading-snug text-white/70 line-clamp-2">
-          {study.posterTheme.sublabel}
-        </p>
       </div>
     );
   }
@@ -68,12 +65,11 @@ export const StoryArtwork: React.FC<StoryArtworkProps> = ({ story, className = '
     return (
       <img
         src={story.imageUrl}
-        alt={story.title}
-        loading="lazy"
+        alt={`${story.title} — ${story.subtitle}`}
         decoding="async"
         referrerPolicy="no-referrer"
         onError={() => setImgError(true)}
-        className={`w-full h-full object-cover scale-[1.07] ${className}`}
+        className={`w-full h-full object-cover ${className}`}
       />
     );
   }
@@ -111,7 +107,7 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({ logoUrl, name })
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="h-8 sm:h-9 w-auto max-w-[160px] object-contain grayscale contrast-150 opacity-85 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-[filter,opacity] duration-200"
+      className="h-7 sm:h-9 w-auto max-w-[140px] sm:max-w-[160px] object-contain grayscale contrast-150 opacity-85 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-[filter,opacity] duration-200"
     />
   );
 };

@@ -6,7 +6,6 @@ import {
   useSpring,
   useTransform,
 } from 'motion/react';
-import { Pause, Play } from 'lucide-react';
 import {
   CASE_STUDIES,
   HERO_HEADLINE,
@@ -30,10 +29,7 @@ const QUAD_OUT: [number, number, number, number] = [0.215, 0.61, 0.355, 1];
 
 export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
   const [activeReelIdx, setActiveReelIdx] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [reelProgress, setReelProgress] = useState(28);
   const [activeArtSlide, setActiveArtSlide] = useState(0);
-  const [artProgress, setArtProgress] = useState(0);
   const [hoveredProgram, setHoveredProgram] = useState<string | null>(null);
 
   const caseTrackRef = useRef<HTMLDivElement>(null);
@@ -45,14 +41,15 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
     PROGRAMS.find((p) => p.slug === hoveredProgram) ?? featuredPrograms[0];
   const activeReel = SHOWREEL_CHAPTERS[activeReelIdx];
   const currentStory = INSIGHT_STORIES[activeArtSlide];
+  const mobileFeaturedCases = CASE_STUDIES.slice(0, 5);
 
-  // Showreel scroll expansion (0.86 -> 1.0)
+  // Subtle scroll expansion (0.94 -> 1.0) on desktop; zero cramped shrinkage on phones
   const { scrollYProgress: reelScroll } = useScroll({
     target: reelWrapperRef,
-    offset: ['start 96%', 'center 52%'],
+    offset: ['start 96%', 'center 55%'],
   });
   const smoothReelScroll = useSpring(reelScroll, { stiffness: 120, damping: 24 });
-  const reelScale = useTransform(smoothReelScroll, [0, 1], [0.86, 1]);
+  const reelScale = useTransform(smoothReelScroll, [0, 1], [0.94, 1]);
 
   // Continuous live scroll background morph (#f8f8f7 -> #140700)
   const { scrollYProgress: bandScroll } = useScroll({
@@ -64,37 +61,18 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
   const programsTextColor = useTransform(bandScroll, [0, 0.35, 0.72], ['#140700', '#f8f8f7', '#f8f8f7']);
   const darkBandText = useTransform(bandScroll, [0, 0.35, 0.72], ['#140700', '#f8f8f7', '#f8f8f7']);
 
+  // Pure image slide rotation (no visible buttons, progress sliders, or overlaid captions)
   useEffect(() => {
-    if (!isPlaying) return;
-    const timer = window.setInterval(() => {
-      setReelProgress((prev) => {
-        if (prev >= 100) {
-          setActiveReelIdx((idx) => (idx + 1) % SHOWREEL_CHAPTERS.length);
-          return 0;
-        }
-        return prev + 1.5;
-      });
-    }, 180);
-    return () => window.clearInterval(timer);
-  }, [isPlaying]);
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
 
-  useEffect(() => {
     const timer = window.setInterval(() => {
-      setArtProgress((prev) => {
-        if (prev >= 100) {
-          setActiveArtSlide((i) => getNextSlideIndex(i, INSIGHT_STORIES.length, 'next'));
-          return 0;
-        }
-        return prev + 1.25;
-      });
-    }, 100);
+      setActiveReelIdx((idx) => (idx + 1) % SHOWREEL_CHAPTERS.length);
+    }, 5500);
     return () => window.clearInterval(timer);
   }, []);
-
-  const selectArtSlide = (idx: number) => {
-    setActiveArtSlide(idx);
-    setArtProgress(0);
-  };
 
   const scrollCases = (direction: 'left' | 'right') => {
     const el = caseTrackRef.current;
@@ -105,26 +83,26 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
 
   return (
     <motion.div style={{ backgroundColor: pageMorphBg }}>
-      {/* Hero Section: Single-Line Uppercase Lockup + Landscape Client Logos */}
-      <section className="text-[#140700] pt-36 md:pt-44 pb-10 md:pb-16 px-6 md:px-12 overflow-x-clip">
+      {/* Hero Section: Single-Line Uppercase Lockup + Landscape Client Logos + Clean Image Slider */}
+      <section className="text-[#140700] pt-24 sm:pt-32 md:pt-44 pb-8 sm:pb-12 md:pb-16 px-4 sm:px-6 md:px-12 overflow-x-clip">
         <div className="max-w-[1440px] mx-auto flex flex-col items-center text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, ease: EXPO_OUT }}
-            className="font-editorial text-[clamp(24px,6.1vw,88px)] leading-[1.02] tracking-[-0.04em] font-medium uppercase whitespace-nowrap text-[#140700] select-none"
+            transition={{ duration: 0.7, ease: EXPO_OUT }}
+            className="font-editorial text-[clamp(22px,6.4vw,88px)] leading-[1.02] tracking-[-0.04em] font-medium uppercase whitespace-nowrap text-[#140700] select-none"
           >
             {HERO_HEADLINE}
           </motion.h1>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.16, ease: EXPO_OUT }}
-            className="mt-14 md:mt-20 w-full max-w-4xl"
+            transition={{ duration: 0.7, delay: 0.14, ease: EXPO_OUT }}
+            className="mt-10 sm:mt-14 md:mt-20 w-full max-w-4xl"
           >
-            <p className="text-[13px] font-medium text-[#5e5855] mb-6">Trusted by</p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-6 gap-x-8 items-center">
+            <p className="text-[13px] font-medium text-[#5e5855] mb-5 sm:mb-6">Trusted by</p>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 sm:gap-y-6 gap-x-6 sm:gap-x-8 items-center">
               {TRUSTED_CLIENTS.map((client, idx) => (
                 <motion.a
                   key={client.id}
@@ -133,14 +111,14 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                   rel="noopener noreferrer"
                   aria-label={client.name}
                   title={client.name}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{
-                    duration: 0.55,
-                    delay: 0.2 + idx * 0.035,
+                    duration: 0.5,
+                    delay: 0.18 + idx * 0.03,
                     ease: EXPO_OUT,
                   }}
-                  className="group flex items-center justify-center py-2.5"
+                  className="group flex items-center justify-center py-2"
                 >
                   <ClientLogoMark logoUrl={client.logoUrl} name={client.name} />
                 </motion.a>
@@ -148,158 +126,36 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             </div>
           </motion.div>
 
-          {/* Scroll-Expanding Studio Reel */}
+          {/* Pure Sliding Image Showcase — zero visible buttons, sliders, or captions */}
           <motion.div
             ref={reelWrapperRef}
             style={{ scale: reelScale }}
-            initial={{ opacity: 0, y: 28 }}
+            initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.28, ease: EXPO_OUT }}
-            className="mt-12 md:mt-16 w-full max-w-[1320px] will-change-transform"
+            transition={{ duration: 0.8, delay: 0.24, ease: EXPO_OUT }}
+            className="mt-10 sm:mt-14 md:mt-16 w-full max-w-[1320px] will-change-transform"
           >
             <div
               role="region"
-              aria-label="Studio showreel player"
-              className="rounded-[16px] overflow-hidden bg-[#140700] shadow-[0px_21px_13px_0px_rgba(0,0,0,0.06),0px_9px_9px_0px_rgba(0,0,0,0.1)] group relative"
+              aria-label="The Tangison Studio visual showcase"
+              className="rounded-[12px] sm:rounded-[16px] overflow-hidden bg-[#140700] shadow-[0px_21px_13px_0px_rgba(0,0,0,0.06),0px_9px_9px_0px_rgba(0,0,0,0.1)]"
             >
-              <div className="relative aspect-[16/9] overflow-hidden">
+              <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeReel.id}
                     src={activeReel.imageUrl}
-                    alt={activeReel.title}
-                    fetchPriority="high"
+                    alt={`${activeReel.title} — ${activeReel.caption}`}
+                    fetchPriority={activeReelIdx === 0 ? 'high' : 'auto'}
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    initial={{ opacity: 0.45, scale: 1.03 }}
-                    animate={{
-                      opacity: 1,
-                      scale: isPlaying ? [1.01, 1.045] : 1.0,
-                      x: isPlaying ? [0, -6] : 0,
-                    }}
-                    exit={{ opacity: 0.45 }}
-                    transition={{
-                      opacity: { duration: 0.5, ease: EXPO_OUT },
-                      scale: { duration: 11, ease: 'linear' },
-                      x: { duration: 11, ease: 'linear' },
-                    }}
+                    initial={{ opacity: 0.35 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0.35 }}
+                    transition={{ duration: 0.65, ease: EXPO_OUT }}
                     className="w-full h-full object-cover"
                   />
                 </AnimatePresence>
-                <div
-                  aria-hidden="true"
-                  className="hidden sm:block absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity duration-300"
-                />
-              </div>
-
-              <div className="sm:hidden p-4 flex flex-col gap-3 text-left text-white bg-[#140700]">
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="text-[13px] text-white/75">{activeReel.subtitle}</p>
-                    <p className="font-editorial text-lg font-medium leading-tight text-white">
-                      {activeReel.title}
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setIsPlaying((p) => !p)}
-                    aria-label={isPlaying ? 'Pause showreel' : 'Play showreel'}
-                    className="collins-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white text-[#140700] text-[13px] font-medium shrink-0 cursor-pointer"
-                  >
-                    {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                    <span>{isPlaying ? 'Pause' : 'Play'}</span>
-                  </button>
-                </div>
-                <div className="flex items-center gap-3">
-                  <div className="flex-1 h-[2px] bg-white/25 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-white transition-[width] duration-150"
-                      style={{ width: `${Math.min(100, reelProgress)}%` }}
-                    />
-                  </div>
-                  <div
-                    role="tablist"
-                    aria-label="Showreel chapters"
-                    className="inline-flex items-center bg-white/15 rounded-full p-0.5"
-                  >
-                    {SHOWREEL_CHAPTERS.map((chap, idx) => (
-                      <button
-                        key={chap.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={idx === activeReelIdx}
-                        onClick={() => {
-                          setActiveReelIdx(idx);
-                          setReelProgress(0);
-                        }}
-                        aria-label={`Select chapter ${chap.title}`}
-                        className={`px-2.5 py-0.5 rounded-full text-[13px] font-medium tabular-nums cursor-pointer transition-colors duration-200 ${
-                          idx === activeReelIdx
-                            ? 'bg-white text-[#140700]'
-                            : 'text-white/85 hover:text-white'
-                        }`}
-                      >
-                        {idx + 1}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-
-              <div className="hidden sm:flex absolute inset-x-0 bottom-0 z-10 p-6 md:p-7 flex-col gap-3 text-left text-white opacity-95 md:opacity-0 md:group-hover:opacity-100 md:group-focus-within:opacity-100 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]">
-                <div className="flex items-end justify-between gap-4">
-                  <div>
-                    <p className="text-[13px] text-white/80 mb-1">{activeReel.subtitle}</p>
-                    <p className="font-editorial text-xl md:text-2xl font-medium leading-tight">
-                      {activeReel.title}
-                    </p>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => setIsPlaying((p) => !p)}
-                    aria-label={isPlaying ? 'Pause showreel' : 'Play showreel'}
-                    className="collins-btn inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#140700] text-[13px] font-medium hover:bg-white/90 cursor-pointer shrink-0"
-                  >
-                    {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                    <span>{isPlaying ? 'Pause reel' : 'Play reel'}</span>
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <div className="flex-1 h-[2px] bg-white/25 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-white transition-[width] duration-150"
-                      style={{ width: `${Math.min(100, reelProgress)}%` }}
-                    />
-                  </div>
-                  <div
-                    role="tablist"
-                    aria-label="Showreel chapters"
-                    className="inline-flex items-center bg-white/15 rounded-full p-0.5"
-                  >
-                    {SHOWREEL_CHAPTERS.map((chap, idx) => (
-                      <button
-                        key={chap.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={idx === activeReelIdx}
-                        onClick={() => {
-                          setActiveReelIdx(idx);
-                          setReelProgress(0);
-                        }}
-                        aria-label={`Play reel chapter ${chap.title}`}
-                        className={`px-3 py-1 rounded-full text-[13px] font-medium tabular-nums transition-colors duration-200 cursor-pointer ${
-                          idx === activeReelIdx
-                            ? 'bg-white text-[#140700]'
-                            : 'text-white/85 hover:text-white'
-                        }`}
-                      >
-                        {idx + 1}
-                      </button>
-                    ))}
-                  </div>
-                </div>
               </div>
             </div>
           </motion.div>
@@ -307,9 +163,9 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
       </section>
 
       {/* Capabilities Section: 11 Ways We Help */}
-      <section className="py-24 md:py-32 px-6 md:px-12">
+      <section className="py-16 sm:py-24 md:py-32 px-4 sm:px-6 md:px-12">
         <div className="max-w-[1280px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -319,36 +175,38 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             >
               <motion.h2
                 style={{ color: programsTextColor }}
-                className="font-editorial text-[32px] md:text-[42px] leading-[1.06] tracking-[-0.025em] font-medium"
+                className="font-editorial text-[28px] sm:text-[34px] md:text-[42px] leading-[1.08] tracking-[-0.025em] font-medium"
               >
                 Eleven ways we help brands clarify, build, and add intelligence.
               </motion.h2>
-              <div className="mt-7">
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'programs' })}
-                  className="collins-btn px-6 py-2.5 rounded-full bg-[#140700] text-white text-[13px] font-medium hover:bg-[#0d9488] cursor-pointer"
+              <div className="mt-6 sm:mt-7">
+                <a
+                  href="/programs"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate({ page: 'programs' });
+                  }}
+                  className="collins-btn inline-flex items-center px-6 py-2.5 rounded-full bg-[#140700] text-white text-[13px] font-medium hover:bg-[#0d9488] cursor-pointer"
                 >
                   Explore Capabilities
-                </button>
+                </a>
               </div>
             </motion.div>
 
-            {/* Studio Worktable / Client Capability Preview */}
+            {/* Studio Worktable Preview — clean image without overlay text or scrim */}
             <div className="hidden lg:block lg:col-span-6">
-              <div className="ml-auto w-full max-w-[440px] h-[240px] rounded-[14px] overflow-hidden bg-[#140700]/5 relative">
+              <div className="ml-auto w-full max-w-[440px] h-[248px] rounded-[14px] overflow-hidden bg-[#140700]/5">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={activeProgramPreview.slug}
                     src={activeProgramPreview.imageUrl}
-                    alt={activeProgramPreview.title}
-                    loading="lazy"
+                    alt={`${activeProgramPreview.title}: ${activeProgramPreview.tagline}`}
                     decoding="async"
                     referrerPolicy="no-referrer"
-                    initial={{ opacity: 0.4, scale: 1.03 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0.4 }}
-                    transition={{ duration: 0.3, ease: EXPO_OUT }}
+                    initial={{ opacity: 0.45 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0.45 }}
+                    transition={{ duration: 0.28, ease: EXPO_OUT }}
                     className={`w-full h-full object-cover ${
                       activeProgramPreview.imageUrl?.includes('client_')
                         ? 'object-top'
@@ -356,33 +214,25 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                     }`}
                   />
                 </AnimatePresence>
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"
-                />
-                <div className="absolute inset-x-0 bottom-0 p-4 flex items-center justify-between text-white">
-                  <span className="text-[13px] font-medium">{activeProgramPreview.title}</span>
-                  <span className="text-[13px] text-white/80">{activeProgramPreview.pillar}</span>
-                </div>
               </div>
             </div>
           </div>
 
           <ul
             onMouseLeave={() => setHoveredProgram(null)}
-            className="mt-16 md:mt-20 border-b border-[#d0d0c8]/60"
+            className="mt-12 sm:mt-16 md:mt-20 border-b border-[#d0d0c8]/60"
           >
             {featuredPrograms.map((program, idx) => {
               const dimmed = hoveredProgram !== null && hoveredProgram !== program.slug;
               return (
                 <motion.li
                   key={program.slug}
-                  initial={{ opacity: 0, y: 16 }}
+                  initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{
-                    duration: 0.55,
-                    delay: idx * 0.05,
+                    duration: 0.5,
+                    delay: idx * 0.04,
                     ease: EXPO_OUT,
                   }}
                   className="border-t border-[#d0d0c8]/60"
@@ -395,23 +245,23 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                       opacity: dimmed ? 0.35 : 1,
                       transition: `opacity 0.24s ${QUAD_OUT.join(',')}`,
                     }}
-                    className="group w-full py-6 md:py-7 grid grid-cols-1 md:grid-cols-12 items-baseline gap-2 md:gap-6 text-left cursor-pointer"
+                    className="group w-full py-5 sm:py-6 md:py-7 grid grid-cols-12 items-center gap-2 md:gap-6 text-left cursor-pointer"
                   >
                     <motion.span
                       style={{ color: programsTextColor }}
-                      className="md:col-span-5 text-xl md:text-2xl font-normal transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2"
+                      className="col-span-10 md:col-span-5 text-lg sm:text-xl md:text-2xl font-normal transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-x-2"
                     >
                       {program.title}
                     </motion.span>
                     <motion.span
                       style={{ color: programsMutedColor }}
-                      className="md:col-span-6 text-sm transition-colors duration-200"
+                      className="col-span-11 md:col-span-6 order-last md:order-none text-[13px] sm:text-sm leading-snug transition-colors duration-200"
                     >
                       {program.tagline}
                     </motion.span>
                     <motion.span
                       style={{ color: programsMutedColor }}
-                      className="hidden md:flex md:col-span-1 justify-end transition-colors group-hover:text-[#140700]"
+                      className="col-span-2 md:col-span-1 flex justify-end transition-colors group-hover:text-[#140700]"
                     >
                       <CollinsArrow direction="right" className="w-4 h-4" />
                     </motion.span>
@@ -421,16 +271,19 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             })}
           </ul>
 
-          <div className="mt-6">
-            <motion.button
-              type="button"
+          <div className="mt-5 sm:mt-6">
+            <motion.a
+              href="/programs"
               style={{ color: programsTextColor }}
-              onClick={() => onNavigate({ page: 'programs' })}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate({ page: 'programs' });
+              }}
               className="group inline-flex items-center gap-2 text-[13px] font-medium hover:opacity-70 transition-opacity cursor-pointer py-2"
             >
               <span>All Capabilities (11)</span>
               <CollinsArrow direction="right" className="w-3.5 h-3.5" />
-            </motion.button>
+            </motion.a>
           </div>
         </div>
       </section>
@@ -442,30 +295,34 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
         style={{ color: darkBandText }}
       >
         {/* Our Work Section */}
-        <section className="py-24 md:py-32">
-          <div className="max-w-[1280px] mx-auto px-6 md:px-12 flex flex-col md:flex-row md:items-end justify-between gap-8">
+        <section className="py-16 sm:py-24 md:py-32">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 md:px-12 flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.65, ease: EXPO_OUT }}
               className="max-w-md"
             >
-              <h2 className="font-editorial text-[32px] md:text-[42px] leading-[1.06] tracking-[-0.025em] font-medium">
+              <h2 className="font-editorial text-[28px] sm:text-[34px] md:text-[42px] leading-[1.08] tracking-[-0.025em] font-medium">
                 Digital systems and brands built for organizations across Africa and beyond.
               </h2>
-              <div className="mt-7">
-                <button
-                  type="button"
-                  onClick={() => onNavigate({ page: 'case-studies' })}
-                  className="collins-btn px-6 py-2.5 rounded-full bg-[#f8f8f7] text-[#140700] text-[13px] font-medium hover:bg-white cursor-pointer"
+              <div className="mt-6 sm:mt-7">
+                <a
+                  href="/case-studies"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate({ page: 'case-studies' });
+                  }}
+                  className="collins-btn inline-flex items-center px-6 py-2.5 rounded-full bg-[#f8f8f7] text-[#140700] text-[13px] font-medium hover:bg-white cursor-pointer"
                 >
                   Explore All Work
-                </button>
+                </a>
               </div>
             </motion.div>
 
-            <div className="flex items-center gap-2.5">
+            {/* Desktop/tablet carousel arrows only — mobile uses a clean vertical feed */}
+            <div className="hidden sm:flex items-center gap-2.5">
               <button
                 type="button"
                 aria-label="Scroll case studies left"
@@ -485,19 +342,53 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
             </div>
           </div>
 
-          {/* Horizontal Editorial Showcase Track with Live Website Screenshots in Order */}
+          {/* Mobile Stacked Vertical Case Cards (zero horizontal slider slop, zero overlaid scrims) */}
+          <div className="sm:hidden mt-10 px-4 flex flex-col gap-5">
+            {mobileFeaturedCases.map((study) => (
+              <button
+                key={study.slug}
+                type="button"
+                onClick={() => onNavigate({ page: 'case-studies', slug: study.slug })}
+                className="group rounded-[14px] overflow-hidden bg-[#1e120b] border border-white/10 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
+              >
+                <div className="h-[210px] w-full overflow-hidden">
+                  <CaseArtwork study={study} />
+                </div>
+                <div className="p-4 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-xs text-white/70 tabular-nums">
+                      {study.discipline} · {study.year}
+                    </p>
+                    <p className="text-[17px] font-medium text-white mt-0.5 truncate">
+                      {study.title}
+                    </p>
+                  </div>
+                  <CollinsArrow direction="up-right" className="w-4 h-4 text-white/85 shrink-0" />
+                </div>
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={() => onNavigate({ page: 'case-studies' })}
+              className="w-full py-3 rounded-full border border-white/25 text-[13px] font-medium text-white hover:bg-white hover:text-[#140700] transition-colors cursor-pointer"
+            >
+              View All Client Work ({CASE_STUDIES.length})
+            </button>
+          </div>
+
+          {/* Desktop Horizontal Editorial Showcase Track — screenshots stay crisp above clean card footers */}
           <div
             ref={caseTrackRef}
             style={{ perspective: '1200px' }}
-            className="mt-14 md:mt-16 flex items-end gap-5 overflow-x-auto no-scrollbar px-6 md:px-12 lg:pl-[max(3rem,calc((100vw-1280px)/2+3rem))]"
+            className="hidden sm:flex mt-14 md:mt-16 items-end gap-5 overflow-x-auto no-scrollbar px-6 md:px-12 lg:pl-[max(3rem,calc((100vw-1280px)/2+3rem))]"
           >
             {CASE_STUDIES.map((study, idx) => {
               const heightClass =
                 study.heightVariant === 'tall'
-                  ? 'h-[390px] md:h-[460px]'
+                  ? 'h-[320px] md:h-[360px]'
                   : study.heightVariant === 'medium'
-                  ? 'h-[350px] md:h-[390px]'
-                  : 'h-[310px] md:h-[340px]';
+                  ? 'h-[280px] md:h-[310px]'
+                  : 'h-[250px] md:h-[275px]';
 
               return (
                 <motion.button
@@ -505,39 +396,35 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                   type="button"
                   initial={{
                     opacity: 0,
-                    y: 30,
-                    clipPath: 'inset(10% 0% 0% 0% round 16px)',
+                    y: 26,
                   }}
                   whileInView={{
                     opacity: 1,
                     y: 0,
-                    clipPath: 'inset(0% 0% 0% 0% round 16px)',
                   }}
                   viewport={{ once: true, amount: 0.12 }}
                   transition={{
-                    duration: 0.65,
+                    duration: 0.6,
                     delay: Math.min(idx * 0.05, 0.25),
                     ease: EXPO_OUT,
                   }}
                   onClick={() => onNavigate({ page: 'case-studies', slug: study.slug })}
-                  className={`group relative shrink-0 w-[260px] sm:w-[290px] md:w-[320px] ${heightClass} rounded-[16px] overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-white will-change-transform`}
+                  className="group shrink-0 w-[290px] md:w-[320px] rounded-[16px] overflow-hidden bg-[#1b1008] border border-white/10 text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-white will-change-transform"
                 >
-                  <CaseArtwork
-                    study={study}
-                    className="group-hover:scale-[1.03] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/45 to-transparent"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-5 flex items-end justify-between gap-3">
-                    <div>
-                      <p className="text-[13px] text-white/80 mb-0.5 tabular-nums">
+                  <div className={`w-full ${heightClass} overflow-hidden`}>
+                    <CaseArtwork
+                      study={study}
+                      className="group-hover:scale-[1.03] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    />
+                  </div>
+                  <div className="p-4 sm:p-5 flex items-end justify-between gap-3 bg-[#1b1008]">
+                    <div className="min-w-0">
+                      <p className="text-[13px] text-white/75 mb-0.5 tabular-nums truncate">
                         {study.discipline} · {study.year}
                       </p>
-                      <p className="text-base font-medium text-white">{study.title}</p>
+                      <p className="text-base font-medium text-white truncate">{study.title}</p>
                     </div>
-                    <CollinsArrow direction="up-right" className="w-4 h-4 text-white/90" />
+                    <CollinsArrow direction="up-right" className="w-4 h-4 text-white/90 shrink-0" />
                   </div>
                 </motion.button>
               );
@@ -545,76 +432,75 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
           </div>
         </section>
 
-        {/* Insights Carousel Section */}
-        <section className="px-6 md:px-12 pb-20 md:pb-24">
+        {/* Insights Section — Clean Artwork without overlaid buttons/gradients */}
+        <section className="px-4 sm:px-6 md:px-12 pb-16 sm:pb-24">
           <div
             style={{ backgroundColor: currentStory.bannerBg }}
-            className="max-w-[1360px] mx-auto rounded-[16px] overflow-hidden text-[#f8f8f7] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border border-white/10"
+            className="max-w-[1360px] mx-auto rounded-[14px] sm:rounded-[16px] overflow-hidden text-[#f8f8f7] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border border-white/10"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[580px]">
-              <div className="lg:col-span-5 p-8 md:p-12 flex flex-col justify-between">
-                <div aria-hidden="true" className="hidden lg:block" />
-
-                <div className="py-8">
-                  <h2 className="font-editorial text-[36px] md:text-[44px] leading-[1.06] tracking-[-0.025em] font-medium text-white">
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[540px]">
+              <div className="lg:col-span-5 p-6 sm:p-8 md:p-12 flex flex-col justify-between">
+                <div>
+                  <h2 className="font-editorial text-[28px] sm:text-[36px] md:text-[44px] leading-[1.08] tracking-[-0.025em] font-medium text-white">
                     Notes from the studio.
                   </h2>
-                  <p className="text-sm text-white/85 mt-4 leading-relaxed max-w-sm">
+                  <p className="text-base sm:text-lg font-medium text-white mt-5 leading-snug">
+                    {currentStory.title}
+                  </p>
+                  <p className="text-sm text-white/80 mt-2.5 leading-relaxed max-w-sm">
                     {currentStory.excerpt}
                   </p>
-                  <div className="mt-7">
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
                     <button
                       type="button"
-                      onClick={() => onNavigate({ page: 'arts-culture' })}
-                      className="collins-btn px-6 py-2.5 rounded-full bg-[#f8f8f7] text-[#140700] text-[13px] font-medium hover:bg-white cursor-pointer"
+                      onClick={() =>
+                        onNavigate({ page: 'arts-culture', slug: currentStory.slug })
+                      }
+                      className="collins-btn px-5 py-2.5 rounded-full bg-[#f8f8f7] text-[#140700] text-[13px] font-medium hover:bg-white cursor-pointer"
                     >
-                      Explore Insights
+                      Read Note
                     </button>
+                    <a
+                      href="/arts-culture"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate({ page: 'arts-culture' });
+                      }}
+                      className="group inline-flex items-center gap-1.5 text-[13px] font-medium text-white/85 hover:text-white transition-colors"
+                    >
+                      <span>All Insights</span>
+                      <CollinsArrow direction="right" className="w-3.5 h-3.5" />
+                    </a>
                   </div>
                 </div>
 
-                <div className="pt-8 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 flex-1 max-w-[260px]">
-                    {INSIGHT_STORIES.map((story, idx) => (
-                      <button
-                        key={story.slug}
-                        type="button"
-                        aria-label={`View insight ${story.title}`}
-                        onClick={() => selectArtSlide(idx)}
-                        className="relative h-[3px] flex-1 rounded-full bg-white/30 overflow-hidden cursor-pointer hover:h-[4px] transition-[height,background-color] duration-200"
-                      >
-                        {idx === activeArtSlide && (
-                          <span
-                            className="absolute inset-y-0 left-0 bg-white rounded-full transition-[width] duration-100"
-                            style={{ width: `${Math.max(10, Math.min(100, artProgress))}%` }}
-                          />
-                        )}
-                      </button>
-                    ))}
-                  </div>
+                <div className="pt-8 mt-6 border-t border-white/12 flex items-center justify-between gap-4">
+                  <span className="text-xs font-medium tabular-nums text-white/75">
+                    0{activeArtSlide + 1} / 0{INSIGHT_STORIES.length}
+                  </span>
 
                   <div className="flex items-center gap-2 shrink-0">
                     <button
                       type="button"
-                      aria-label="previous insight slide"
+                      aria-label="Previous insight"
                       onClick={() =>
-                        selectArtSlide(
+                        setActiveArtSlide(
                           getNextSlideIndex(activeArtSlide, INSIGHT_STORIES.length, 'prev')
                         )
                       }
-                      className="group w-9 h-9 rounded-full border border-white/30 inline-flex items-center justify-center text-white/85 hover:bg-white hover:text-[#140700] transition-colors duration-200 cursor-pointer"
+                      className="group w-10 h-10 rounded-full border border-white/30 inline-flex items-center justify-center text-white/85 hover:bg-white hover:text-[#140700] transition-colors duration-200 cursor-pointer"
                     >
                       <CollinsArrow direction="left" className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
-                      aria-label="next insight slide"
+                      aria-label="Next insight"
                       onClick={() =>
-                        selectArtSlide(
+                        setActiveArtSlide(
                           getNextSlideIndex(activeArtSlide, INSIGHT_STORIES.length, 'next')
                         )
                       }
-                      className="group w-9 h-9 rounded-full border border-white/30 inline-flex items-center justify-center text-white/85 hover:bg-white hover:text-[#140700] transition-colors duration-200 cursor-pointer"
+                      className="group w-10 h-10 rounded-full border border-white/30 inline-flex items-center justify-center text-white/85 hover:bg-white hover:text-[#140700] transition-colors duration-200 cursor-pointer"
                     >
                       <CollinsArrow direction="right" className="w-3.5 h-3.5" />
                     </button>
@@ -622,37 +508,28 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 </div>
               </div>
 
-              <div className="lg:col-span-7 p-4 md:p-6 lg:py-5 lg:pr-5 flex">
-                <div className="relative w-full min-h-[380px] lg:min-h-full rounded-[14px] overflow-hidden bg-[#140700]/20">
+              <div className="lg:col-span-7 p-4 sm:p-6 lg:py-5 lg:pr-5 flex">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onNavigate({ page: 'arts-culture', slug: currentStory.slug })
+                  }
+                  aria-label={`Read note: ${currentStory.title}`}
+                  className="relative w-full aspect-[16/10] lg:aspect-auto lg:min-h-full rounded-[12px] sm:rounded-[14px] overflow-hidden bg-[#140700]/20 cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
+                >
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={currentStory.slug}
-                      initial={{ opacity: 0.35, scale: 1.03, y: 10 }}
-                      animate={{ opacity: 1, scale: 1, y: 0 }}
-                      exit={{ opacity: 0.35, scale: 0.98, y: -10 }}
-                      transition={{ duration: 0.45, ease: EXPO_OUT }}
+                      initial={{ opacity: 0.4 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0.4 }}
+                      transition={{ duration: 0.4, ease: EXPO_OUT }}
                       className="w-full h-full"
                     >
                       <StoryArtwork story={currentStory} className="w-full h-full" />
                     </motion.div>
                   </AnimatePresence>
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent pointer-events-none"
-                  />
-                  <div className="absolute left-5 bottom-5 right-5 flex items-center justify-between gap-4">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onNavigate({ page: 'arts-culture', slug: currentStory.slug })
-                      }
-                      className="group collins-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-full backdrop-blur-md bg-white/22 border border-white/20 text-white text-[13px] font-medium hover:bg-white hover:text-[#140700] cursor-pointer text-left"
-                    >
-                      <span className="truncate max-w-[320px] sm:max-w-none">{currentStory.title}</span>
-                      <CollinsArrow direction="up-right" className="w-3.5 h-3.5 shrink-0" />
-                    </button>
-                  </div>
-                </div>
+                </button>
               </div>
             </div>
           </div>

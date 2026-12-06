@@ -21,12 +21,12 @@ export const ArtsCultureView: React.FC<ArtsCultureViewProps> = ({
       INSIGHT_STORIES.find((s) => s.slug === selectedSlug) ?? INSIGHT_STORIES[0];
 
     return (
-      <article className="bg-[#f8f8f7] text-[#140700] pt-28 pb-16 md:pt-36 md:pb-24 px-6 md:px-12 min-h-[75vh]">
+      <article className="bg-[#f8f8f7] text-[#140700] pt-24 pb-14 sm:pt-28 sm:pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
         <div className="max-w-[960px] mx-auto">
           <button
             type="button"
             onClick={() => onNavigate({ page: 'arts-culture' })}
-            className="group inline-flex items-center gap-2 text-xs font-medium text-[#5e5855] hover:text-[#140700] transition-colors cursor-pointer mb-10"
+            className="group inline-flex items-center gap-2 text-xs font-medium text-[#5e5855] hover:text-[#140700] transition-colors cursor-pointer mb-8 sm:mb-10"
           >
             <CollinsArrow direction="left" className="w-3.5 h-3.5" />
             <span>All Insights</span>
@@ -36,28 +36,28 @@ export const ArtsCultureView: React.FC<ArtsCultureViewProps> = ({
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EXPO_OUT }}
-            className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium"
+            className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.06] tracking-[-0.03em] font-medium"
           >
             {story.title}
           </motion.h1>
           <p className="text-[13px] text-[#5e5855] mt-3 tabular-nums">
-            {story.kicker} · {story.dateLabel} · {story.readTime}
+            {story.kicker} · <time dateTime={story.year}>{story.dateLabel}</time> · {story.readTime}
           </p>
-          <p className="text-lg md:text-xl text-[#5e5855] mt-5 max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg md:text-xl text-[#5e5855] mt-4 sm:mt-5 max-w-2xl leading-relaxed">
             {story.subtitle}
           </p>
 
           <motion.div
-            initial={{ opacity: 0, y: 24, clipPath: 'inset(6% 0% 0% 0% round 16px)' }}
-            animate={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 16px)' }}
-            transition={{ duration: 0.8, delay: 0.1, ease: EXPO_OUT }}
-            className="mt-10 h-[360px] md:h-[520px] rounded-[16px] overflow-hidden bg-[#d0d0c8]"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.08, ease: EXPO_OUT }}
+            className="mt-8 sm:mt-10 aspect-[16/10] sm:h-[380px] md:h-[500px] sm:aspect-auto rounded-[14px] sm:rounded-[16px] overflow-hidden bg-[#d0d0c8]"
           >
             <StoryArtwork story={story} />
           </motion.div>
 
-          <div className="mt-12 grid grid-cols-1 md:grid-cols-12 gap-10">
-            <div className="md:col-span-8 space-y-6">
+          <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10">
+            <div className="md:col-span-8 space-y-5 sm:space-y-6">
               {story.essay.map((paragraph, idx) => (
                 <p key={idx} className="text-base leading-[1.75] text-[#140700]/85">
                   {paragraph}
@@ -65,7 +65,7 @@ export const ArtsCultureView: React.FC<ArtsCultureViewProps> = ({
               ))}
             </div>
 
-            <aside className="md:col-span-4 md:border-l md:border-[#d0d0c8] md:pl-8">
+            <aside className="md:col-span-4 border-t border-[#d0d0c8] pt-6 md:pt-0 md:border-t-0 md:border-l md:border-[#d0d0c8] md:pl-8">
               <h2 className="text-xs uppercase tracking-[0.12em] text-[#5e5855] mb-4">
                 Note Details
               </h2>
@@ -82,10 +82,10 @@ export const ArtsCultureView: React.FC<ArtsCultureViewProps> = ({
   }
 
   return (
-    <section className="bg-[#f8f8f7] text-[#140700] pt-28 pb-16 md:pt-36 md:pb-24 px-6 md:px-12 min-h-[75vh]">
+    <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-14 sm:pt-28 sm:pb-16 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
       <div className="max-w-[1160px] mx-auto">
-        <div className="max-w-xl pb-12 border-b border-[#d0d0c8]">
-          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
+        <div className="max-w-xl pb-10 sm:pb-12 border-b border-[#d0d0c8]">
+          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
             Notes from the studio.
           </h1>
           <p className="text-base text-[#5e5855] mt-4 leading-relaxed">
@@ -94,29 +94,29 @@ export const ArtsCultureView: React.FC<ArtsCultureViewProps> = ({
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
           {INSIGHT_STORIES.map((story, idx) => (
             <motion.button
               key={story.slug}
               type="button"
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: idx * 0.08, ease: EXPO_OUT }}
+              transition={{ duration: 0.6, delay: idx * 0.06, ease: EXPO_OUT }}
               onClick={() => onNavigate({ page: 'arts-culture', slug: story.slug })}
               className="group text-left flex flex-col cursor-pointer focus-visible:outline-2 focus-visible:outline-[#140700]"
             >
-              <div className="w-full h-[320px] rounded-[16px] overflow-hidden bg-[#d0d0c8]">
+              <div className="w-full h-[220px] sm:h-[300px] rounded-[14px] sm:rounded-[16px] overflow-hidden bg-[#d0d0c8]">
                 <StoryArtwork
                   story={story}
-                  className="group-hover:scale-[1.04] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
+                  className="group-hover:scale-[1.03] transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)]"
                 />
               </div>
-              <div className="pt-5 flex items-start justify-between gap-4">
+              <div className="pt-4 sm:pt-5 flex items-start justify-between gap-4">
                 <div>
                   <p className="text-xs text-[#5e5855] mb-1.5">
                     {story.kicker} · {story.dateLabel} · {story.readTime}
                   </p>
-                  <h2 className="font-editorial text-2xl md:text-3xl font-medium tracking-[-0.02em] text-[#140700] group-hover:opacity-70 transition-opacity">
+                  <h2 className="font-editorial text-xl sm:text-2xl md:text-3xl font-medium tracking-[-0.02em] text-[#140700] group-hover:opacity-70 transition-opacity">
                     {story.title}
                   </h2>
                   <p className="text-sm text-[#5e5855] mt-2 leading-relaxed line-clamp-2">
@@ -125,7 +125,7 @@ export const ArtsCultureView: React.FC<ArtsCultureViewProps> = ({
                 </div>
                 <CollinsArrow
                   direction="up-right"
-                  className="w-4 h-4 text-[#5e5855] group-hover:text-[#140700] shrink-0 mt-6"
+                  className="w-4 h-4 text-[#5e5855] group-hover:text-[#140700] shrink-0 mt-5"
                 />
               </div>
             </motion.button>

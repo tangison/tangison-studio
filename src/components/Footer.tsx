@@ -41,7 +41,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
   const whatsappUrl = buildWhatsAppUrl(waMessage);
 
   return (
-    <footer className="bg-[#140700] text-[#f8f8f7] pt-28 pb-12 px-6 md:px-12 border-t border-white/10">
+    <footer className="bg-[#140700] text-[#f8f8f7] pt-16 pb-10 sm:pt-24 sm:pb-12 px-4 sm:px-6 md:px-12 border-t border-white/10">
       <div className="max-w-[1440px] mx-auto">
         <div className="flex flex-col items-center text-center">
           <nav
@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
             className="flex flex-col items-center gap-2 collins-sibling-dim"
           >
             <a
-              href="#/case-studies"
+              href="/case-studies"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate({ page: 'case-studies' });
@@ -59,7 +59,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
               Our Work
             </a>
             <a
-              href="#/programs"
+              href="/programs"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate({ page: 'programs' });
@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
               Capabilities
             </a>
             <a
-              href="#/arts-culture"
+              href="/arts-culture"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate({ page: 'arts-culture' });
@@ -80,15 +80,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
             </a>
           </nav>
 
-          <div className="flex flex-wrap items-center justify-center gap-6 md:gap-8 mt-10">
-            <button
-              type="button"
-              onClick={() => onOpenModal('inquiry')}
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8 mt-8 sm:mt-10">
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenModal('inquiry');
+              }}
               className="collins-btn px-6 py-2.5 rounded-full bg-[#f8f8f7] text-[#140700] text-sm font-medium hover:bg-[#0d9488] hover:text-white cursor-pointer"
             >
               Work with us
-            </button>
-            <div className="flex flex-wrap items-center justify-center gap-6 md:gap-8 collins-sibling-dim">
+            </a>
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-6 md:gap-8 collins-sibling-dim">
               <a
                 href={TANGISON_CONTACT.parentUrl}
                 target="_blank"
@@ -97,32 +100,41 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
               >
                 tangison.com
               </a>
-              <button
-                type="button"
-                onClick={() => onOpenModal('careers')}
+              <a
+                href="/about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenModal('careers');
+                }}
                 className="text-sm text-[#f8f8f7] cursor-pointer py-2"
               >
                 Careers
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate({ page: 'arts-culture' })}
+              </a>
+              <a
+                href="/arts-culture"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate({ page: 'arts-culture' });
+                }}
                 className="text-sm text-[#f8f8f7] cursor-pointer py-2"
               >
                 Blog
-              </button>
-              <button
-                type="button"
-                onClick={() => onOpenModal('audit')}
+              </a>
+              <a
+                href="/audit"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenModal('audit');
+                }}
                 className="text-sm text-[#f8f8f7] cursor-pointer py-2"
               >
                 Free Audit
-              </button>
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="mt-24 pt-8 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="mt-14 sm:mt-24 pt-8 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-md w-full">
             <label htmlFor="footer-whatsapp" className="block text-xs text-[#f8f8f7]/80 mb-3">
               Chat with us on WhatsApp ({TANGISON_CONTACT.whatsappDisplay})
@@ -204,12 +216,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
           </div>
 
           <div className="flex flex-col lg:items-end gap-3 text-xs text-[#f8f8f7]">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 collins-sibling-dim">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 collins-sibling-dim">
               <span className="text-[#f8f8f7]/75">
                 {TANGISON_CONTACT.location} · {TANGISON_CONTACT.hours}
               </span>
               <a
-                href="#/brand"
+                href="/brand"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenModal('brand');
@@ -218,15 +230,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
               >
                 Brand System
               </a>
-              <button
-                type="button"
-                onClick={() => onOpenModal('audit')}
+              <a
+                href="/contact"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenModal('inquiry');
+                }}
                 className="cursor-pointer"
               >
-                Free Audit
-              </button>
+                Contact
+              </a>
               <a
-                href="#/privacy"
+                href="/privacy"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenModal('privacy');
@@ -236,7 +251,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenModal }) => {
                 Privacy
               </a>
               <a
-                href="#/terms"
+                href="/terms"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenModal('terms');

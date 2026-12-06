@@ -158,13 +158,13 @@ export const StudioModal: React.FC<StudioModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label={modalTitle}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/65 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-8 bg-black/65 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-[#f8f8f7] text-[#140700] w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[16px] p-6 md:p-10 shadow-2xl">
-        <div className="flex items-center justify-between pb-6 border-b border-[#d0d0c8]">
+      <div className="bg-[#f8f8f7] text-[#140700] w-full max-w-2xl max-h-[90dvh] overflow-y-auto rounded-[16px] px-5 pb-6 md:px-10 md:pb-10 shadow-2xl">
+        <div className="sticky top-0 z-10 bg-[#f8f8f7] pt-5 md:pt-8 pb-4 md:pb-5 flex items-center justify-between border-b border-[#d0d0c8]">
           <span className="text-xs font-semibold tracking-[-0.01em] text-[#140700]">
             The Tangison Studio
           </span>

@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CASE_STUDIES, JOINT_VENTURE_PARTNERS, PROGRAMS, TRUSTED_CLIENTS } from '../data/studioData';
+import {
+  CASE_STUDIES,
+  JOINT_VENTURE_PARTNERS,
+  PROGRAMS,
+  SHOWREEL_CHAPTERS,
+  TRUSTED_CLIENTS,
+} from '../data/studioData';
 import {
   buildFunnelWhatsAppSummary,
   buildWhatsAppUrl,
@@ -11,6 +17,18 @@ import {
   validateFunnelStep,
   validateWhatsAppMessage,
 } from './studioLogic';
+
+test('hero showcase chapters use fresh WebP collages with descriptive captions for alt text', () => {
+  assert.ok(SHOWREEL_CHAPTERS.length >= 4);
+  assert.ok(
+    SHOWREEL_CHAPTERS.every(
+      (chap) =>
+        chap.imageUrl.startsWith('/src/assets/images/') &&
+        chap.imageUrl.endsWith('.webp') &&
+        chap.caption.length > 25
+    )
+  );
+});
 
 test('trusted clients use SVG landscape logos (including Mendozer and Liger Tours), exclude Petrocor, and expose real downloaded assets', () => {
   assert.equal(TRUSTED_CLIENTS.length, 8);
