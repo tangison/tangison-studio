@@ -26,17 +26,17 @@ interface StudioModalProps {
 }
 
 const TIMELINES = [
-  'Urgent sprint (2–4 weeks)',
-  'Standard build (4–8 weeks)',
+  'Urgent sprint: 2 to 4 weeks',
+  'Standard build: 4 to 8 weeks',
   'Full quarter transformation',
-  'Flexible / advisory retainer',
+  'Ongoing advisory retainer',
 ];
 
 const BUDGETS = [
-  'N$ 15k – N$ 35k',
-  'N$ 35k – N$ 80k',
+  'N$ 15k to N$ 35k',
+  'N$ 35k to N$ 80k',
   'N$ 80k+ / Enterprise',
-  'Let’s scope together',
+  'Scope together',
 ];
 
 export const StudioModal: React.FC<StudioModalProps> = ({
@@ -617,11 +617,19 @@ export const StudioModal: React.FC<StudioModalProps> = ({
         {modal === 'careers' && (
           <div className="pt-8">
             <h2 className="font-editorial text-3xl md:text-4xl font-medium tracking-[-0.025em] leading-tight">
-              Careers
+              About &amp; Careers
             </h2>
             <p className="text-sm text-[#5e5855] mt-2">
-              The people who scope the work are the same builders who ship it. Join us in Windhoek
-              or remotely across Africa.
+              Joint venture of Tangison Technologies and Oryx Institute on studio.tangison.com and{' '}
+              <a
+                href={TANGISON_CONTACT.oryxStudioUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline text-[#140700] hover:text-[#0d9488]"
+              >
+                studio.oryxinstitute.org
+              </a>
+              . The people who scope the work build and ship it.
             </p>
             <ul className="mt-8 divide-y divide-[#d0d0c8] border-t border-b border-[#d0d0c8]">
               {OPEN_CAREERS.map((role) => (
@@ -687,8 +695,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                 Brand System
               </h2>
               <p className="text-sm text-[#5e5855] mt-2">
-                Living design tokens, Inter typographic discipline, and color system governing The
-                Tangison Studio (`studio.tangison.com`).
+                Living design tokens across studio.tangison.com and studio.oryxinstitute.org.
               </p>
             </div>
 
@@ -715,12 +722,11 @@ export const StudioModal: React.FC<StudioModalProps> = ({
 
             <div className="p-5 rounded-xl bg-white border border-[#eaeaea] space-y-2">
               <p className="text-xs uppercase tracking-[0.12em] text-[#5e5855]">Typography</p>
-              <p className="text-2xl font-medium tracking-[-0.03em]">
-                Inter Only: weights 300 to 700, crisp display tracking (-0.03em).
+              <p className="font-editorial text-2xl font-medium tracking-[-0.03em]">
+                Space Grotesk display headlines paired with DM Sans body copy.
               </p>
               <p className="text-xs text-[#5e5855]">
-                Every headline balances optical legibility across low-bandwidth mobile screens and
-                editorial 1440px monitors.
+                Self-hosted variable fonts for instant mobile rendering and zero layout shift.
               </p>
             </div>
 
@@ -730,8 +736,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                   Joint Venture Governance
                 </p>
                 <p className="text-sm text-[#140700]/85 mt-1.5 leading-relaxed">
-                  The Tangison Studio (<span className="font-medium">studio.tangison.com</span>) now
-                  operates as an official joint venture between{' '}
+                  The Tangison Studio operates as a joint venture between{' '}
                   <a
                     href={JOINT_VENTURE_PARTNERS[0].url}
                     target="_blank"
@@ -748,8 +753,8 @@ export const StudioModal: React.FC<StudioModalProps> = ({
                     className="underline decoration-[#0d9488]/60 underline-offset-4 hover:text-[#0d9488] font-medium"
                   >
                     Oryx Institute
-                  </a>
-                  .
+                  </a>{' '}
+                  across studio.tangison.com and studio.oryxinstitute.org.
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -806,8 +811,7 @@ export const StudioModal: React.FC<StudioModalProps> = ({
               Free Site &amp; Brand Audit
             </h2>
             <p className="text-sm text-[#5e5855] mt-2">
-              Share your live URL and get a practical teardown of messaging, speed, and WhatsApp lead
-              capture from our senior team.
+              Share your URL for a direct teardown of messaging, speed, and WhatsApp lead flow.
             </p>
 
             {auditSubmitted ? (

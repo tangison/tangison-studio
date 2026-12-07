@@ -169,7 +169,7 @@ export const ProgramsView: React.FC<ProgramsViewProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 pb-10 sm:pb-12 border-b border-[#d0d0c8]">
           <div className="max-w-xl">
             <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
-              Eleven ways we help brands clarify, build, and add intelligence.
+              Eleven ways we sharpen brands, software, and AI.
             </h1>
           </div>
 

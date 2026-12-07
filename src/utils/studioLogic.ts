@@ -68,7 +68,7 @@ export function validateWhatsAppMessage(message: string): { valid: boolean; erro
   if (!trimmed || trimmed.length < 4) {
     return {
       valid: false,
-      error: 'Add a short note (4+ characters) so we can start your WhatsApp chat ready.',
+      error: 'Add at least 4 characters before opening WhatsApp.',
     };
   }
   return { valid: true };
@@ -89,7 +89,7 @@ export function validateAuditInput(rawUrl: string): { valid: boolean; normalized
     return {
       valid: false,
       normalizedUrl: '',
-      error: 'Enter your website domain or URL (for example, company.com).',
+      error: 'Enter your website domain or URL, such as company.com.',
     };
   }
   const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
@@ -99,7 +99,7 @@ export function validateAuditInput(rawUrl: string): { valid: boolean; normalized
       return {
         valid: false,
         normalizedUrl: trimmed,
-        error: 'Enter a valid domain name with an extension (for example, studio.tangison.com).',
+        error: 'Enter a valid domain name such as studio.tangison.com.',
       };
     }
     return { valid: true, normalizedUrl: parsed.href };
@@ -107,7 +107,7 @@ export function validateAuditInput(rawUrl: string): { valid: boolean; normalized
     return {
       valid: false,
       normalizedUrl: trimmed,
-      error: 'Enter a valid website URL (for example, https://company.com).',
+      error: 'Enter a valid website URL such as https://company.com.',
     };
   }
 }
@@ -145,22 +145,22 @@ export function validateFunnelStep(step: 1 | 2 | 3, input: FunnelInput): FunnelV
       errors.timeline = 'Select a target timeline.';
     }
     if (!input.budget.trim()) {
-      errors.budget = 'Select an estimated investment tier.';
+      errors.budget = 'Select an investment tier.';
     }
   } else if (step === 3) {
     if (!input.name.trim()) {
       errors.name = 'Your name is required.';
     }
     if (!input.email.trim()) {
-      errors.email = 'A work or contact email is required.';
+      errors.email = 'A work email is required.';
     } else if (!EMAIL_REGEX.test(input.email.trim())) {
       errors.email = 'Enter a valid email address.';
     }
     if (!input.company.trim()) {
-      errors.company = 'Organization or project name is required.';
+      errors.company = 'Organization name is required.';
     }
     if (!input.brief.trim() || input.brief.trim().length < 15) {
-      errors.brief = 'Share at least a short sentence (15+ characters) about what you want to build.';
+      errors.brief = 'Write at least 15 characters on what you want to build.';
     }
   }
 
@@ -228,10 +228,10 @@ export function parseUrlState(segments: string[]): {
 
   const [first, second] = segments;
 
-  if (first === 'brand' || first === 'about') {
+  if (first === 'brand') {
     return { route: { page: 'home' }, modal: 'brand' };
   }
-  if (first === 'careers') {
+  if (first === 'about' || first === 'careers') {
     return { route: { page: 'home' }, modal: 'careers' };
   }
   if (first === 'audit') {
@@ -255,12 +255,30 @@ export function parseUrlState(segments: string[]): {
   }
 
   if (first === 'programs' || first === 'capabilities') {
+    if (second && !PROGRAMS.some((p) => p.slug === second)) {
+      return {
+        route: { page: 'not-found', attemptedPath: `/${segments.join('/')}` },
+        modal: null,
+      };
+    }
     return { route: { page: 'programs', slug: second }, modal: null };
   }
   if (first === 'case-studies' || first === 'cases') {
+    if (second && !CASE_STUDIES.some((c) => c.slug === second)) {
+      return {
+        route: { page: 'not-found', attemptedPath: `/${segments.join('/')}` },
+        modal: null,
+      };
+    }
     return { route: { page: 'case-studies', slug: second }, modal: null };
   }
   if (first === 'arts-culture' || first === 'story' || first === 'insights') {
+    if (second && !INSIGHT_STORIES.some((s) => s.slug === second)) {
+      return {
+        route: { page: 'not-found', attemptedPath: `/${segments.join('/')}` },
+        modal: null,
+      };
+    }
     return { route: { page: 'arts-culture', slug: second }, modal: null };
   }
 
@@ -289,24 +307,24 @@ export function serializePathRoute(route: AppRoute): string {
 
 const LEGAL_META: Record<LegalPolicySlug, { title: string; description: string }> = {
   privacy: {
-    title: 'Privacy Policy & Data Stewardship | The Tangison Studio',
+    title: 'Privacy Policy | The Tangison Studio',
     description:
-      'Privacy commitments and joint venture data stewardship by Oryx Institute and Tangison Technologies covering inquiry records on studio.tangison.com.',
+      'Privacy commitments by Oryx Institute and Tangison Technologies covering studio.tangison.com and studio.oryxinstitute.org.',
   },
   terms: {
     title: 'Terms & Conditions | The Tangison Studio',
     description:
-      'Service terms, scoping estimates, client responsibilities, intellectual property, and governing law for The Tangison Studio joint venture.',
+      'Service terms, scoping estimates, client duties, and governing law for The Tangison Studio joint venture.',
   },
   cookies: {
-    title: 'Cookie Policy & Consent Preferences | The Tangison Studio',
+    title: 'Cookie Policy | The Tangison Studio',
     description:
-      'Transparent breakdown of essential storage, preference controls, and analytics policy on The Tangison Studio website.',
+      'Plain breakdown of essential storage, preference controls, and consent on The Tangison Studio.',
   },
   'refund-policy': {
-    title: 'Refund, Cancellation & Service Policy | The Tangison Studio',
+    title: 'Refund & Cancellation Policy | The Tangison Studio',
     description:
-      'Clear milestone billing, cancellation notice windows, scope modifications, and refund timelines for The Tangison Studio engagements.',
+      'Milestone billing, cancellation notice rules, scope changes, and refund timelines for The Tangison Studio.',
   },
 };
 
@@ -316,9 +334,9 @@ export function getDocumentMetaForState(
 ): { title: string; description: string; canonicalPath: string } {
   if (modal === 'brand') {
     return {
-      title: 'Brand System & Joint Venture Identity | The Tangison Studio',
+      title: 'Brand System & Joint Venture | The Tangison Studio',
       description:
-        'Living design tokens, Inter Variable typography discipline, color palette, and joint venture governance by Tangison Technologies and Oryx Institute.',
+        'Design tokens, Space Grotesk & DM Sans typography, and joint venture partners Tangison Technologies and Oryx Institute.',
       canonicalPath: '/brand',
     };
   }
@@ -326,7 +344,7 @@ export function getDocumentMetaForState(
     return {
       title: 'About & Careers | The Tangison Studio',
       description:
-        'Join or partner with The Tangison Studio in Windhoek West, Namibia — an official joint venture of Tangison Technologies and Oryx Institute.',
+        'Join The Tangison Studio in Windhoek West, a joint venture of Tangison Technologies and Oryx Institute.',
       canonicalPath: '/about',
     };
   }
@@ -334,7 +352,7 @@ export function getDocumentMetaForState(
     return {
       title: 'Contact & Start a Project | The Tangison Studio',
       description:
-        'Scope a brand rebuild, digital platform launch, applied AI workflow, or free site UX audit with The Tangison Studio in Windhoek or on WhatsApp.',
+        'Scope a brand rebuild, software platform, AI workflow, or free site audit with The Tangison Studio.',
       canonicalPath: modal === 'audit' ? '/audit' : '/contact',
     };
   }
@@ -354,7 +372,7 @@ export function getDocumentMetaForState(
       return {
         title: 'Our Work & Case Studies | The Tangison Studio',
         description:
-          'Selected brand systems, flagship websites, and AI software shipped for hospitality, engineering, education, and fintech organizations across Africa.',
+          'Brand systems, flagship websites, and AI software shipped across Namibia and Southern Africa.',
         canonicalPath: '/case-studies',
       };
     }
@@ -370,9 +388,9 @@ export function getDocumentMetaForState(
         }
       }
       return {
-        title: 'Capabilities: Brand, Platforms & Intelligence | The Tangison Studio',
+        title: 'Capabilities | The Tangison Studio',
         description:
-          'Eleven ways The Tangison Studio helps organizations clarify market positioning, launch fast platforms, build design systems, and deploy private AI.',
+          'Eleven ways The Tangison Studio helps teams sharpen positioning, ship software, and run private AI.',
         canonicalPath: '/programs',
       };
     }
@@ -388,9 +406,9 @@ export function getDocumentMetaForState(
         }
       }
       return {
-        title: 'Notes & Insights from the Studio | The Tangison Studio',
+        title: 'Notes & Insights | The Tangison Studio',
         description:
-          'Essays on polytechnic design education with Oryx Institute, self-hosted AI retrieval systems, brand naming, and software craft from Windhoek.',
+          'Field notes on polytechnic cohorts with Oryx Institute, private AI retrieval, naming, and domain strategy.',
         canonicalPath: '/arts-culture',
       };
     }
@@ -403,9 +421,9 @@ export function getDocumentMetaForState(
     }
     case 'not-found':
       return {
-        title: '404 — Page Not Found | The Tangison Studio',
+        title: '404 Page Not Found | The Tangison Studio',
         description:
-          'The requested page could not be found on The Tangison Studio. Return to flagship work, capabilities, insights, or direct Windhoek contact.',
+          'Page not found on The Tangison Studio. Return to flagship work, capabilities, insights, or direct contact.',
         canonicalPath: '/',
       };
     case 'home':
@@ -413,7 +431,7 @@ export function getDocumentMetaForState(
       return {
         title: 'The Tangison Studio: Brand Systems, Platforms & Intelligence',
         description:
-          'Brand systems, fast digital platforms, and applied intelligence in Windhoek. A joint venture of Tangison Technologies and Oryx Institute.',
+          'Brand systems, fast platforms, and private AI in Windhoek. Joint venture of Tangison Technologies and Oryx Institute.',
         canonicalPath: '/',
       };
   }

@@ -23,8 +23,7 @@ export const CookieBanner: React.FC<CookieBannerProps> = ({
     >
       <div className="flex flex-col gap-3">
         <p className="text-xs leading-relaxed text-[#140700]/85">
-          We use essential browser storage for site navigation and optional preferences. Zero
-          third-party ad tracking. Read our{' '}
+          We use essential storage for navigation and preferences, with zero ad tracking. Read our{' '}
           <a
             href="/cookies"
             onClick={(e) => {

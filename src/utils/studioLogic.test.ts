@@ -5,6 +5,7 @@ import {
   JOINT_VENTURE_PARTNERS,
   PROGRAMS,
   SHOWREEL_CHAPTERS,
+  TANGISON_CONTACT,
   TRUSTED_CLIENTS,
 } from '../data/studioData';
 import {
@@ -54,10 +55,11 @@ test('trusted clients use SVG landscape logos (including Mendozer and Liger Tour
   );
 });
 
-test('joint venture partners expose Tangison Technologies and Oryx Institute backlinks and SVG logos', () => {
+test('joint venture partners expose Tangison Technologies, Oryx Institute, and studio.oryxinstitute.org backlinks', () => {
   assert.equal(JOINT_VENTURE_PARTNERS.length, 2);
+  assert.equal(TANGISON_CONTACT.oryxStudioUrl, 'https://studio.oryxinstitute.org');
   assert.ok(JOINT_VENTURE_PARTNERS.some((p) => p.url.startsWith('https://tangison.com') && p.logoUrl.endsWith('tangison-technologies.svg')));
-  assert.ok(JOINT_VENTURE_PARTNERS.some((p) => p.url.startsWith('https://oryxinstitute.org') && p.logoUrl.endsWith('oryx-institute.svg')));
+  assert.ok(JOINT_VENTURE_PARTNERS.some((p) => p.url.startsWith('https://oryxinstitute.org') && p.studioMirrorUrl === 'https://studio.oryxinstitute.org' && p.logoUrl.endsWith('oryx-institute.svg')));
 });
 
 test('filterCaseStudies returns all 10 ordered Tangison case studies for All and narrows by discipline', () => {
@@ -103,8 +105,8 @@ test('validateFunnelStep validates multi-step project conversion inputs and form
   const base = {
     pillar: 'Studio + Intelligence' as const,
     programSlug: 'find-your-position',
-    timeline: 'Standard build (4–8 weeks)',
-    budget: 'N$ 35k – N$ 80k',
+    timeline: 'Standard build: 4 to 8 weeks',
+    budget: 'N$ 35k to N$ 80k',
     name: '',
     email: 'invalid-email',
     company: '',
@@ -144,6 +146,22 @@ test('parseUrlState resolves compliance routes, aliases, and unknown paths to no
   assert.deepEqual(parseUrlState(['refund-policy']), { route: { page: 'legal', slug: 'refund-policy' }, modal: null });
   assert.deepEqual(parseUrlState(['policy']), { route: { page: 'legal', slug: 'refund-policy' }, modal: null });
 
+  assert.deepEqual(parseUrlState(['brand']), { route: { page: 'home' }, modal: 'brand' });
+  assert.deepEqual(parseUrlState(['about']), { route: { page: 'home' }, modal: 'careers' });
+  assert.deepEqual(parseUrlState(['careers']), { route: { page: 'home' }, modal: 'careers' });
+
+  assert.deepEqual(parseUrlState(['case-studies', 'big-brother-guesthouse']), {
+    route: { page: 'case-studies', slug: 'big-brother-guesthouse' },
+    modal: null,
+  });
+  assert.deepEqual(parseUrlState(['case-studies', 'unknown-slug']), {
+    route: { page: 'not-found', attemptedPath: '/case-studies/unknown-slug' },
+    modal: null,
+  });
+  assert.deepEqual(parseUrlState(['programs', 'unknown-program']), {
+    route: { page: 'not-found', attemptedPath: '/programs/unknown-program' },
+    modal: null,
+  });
   assert.deepEqual(parseUrlState(['nonexistent-page']), {
     route: { page: 'not-found', attemptedPath: '/nonexistent-page' },
     modal: null,

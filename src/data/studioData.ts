@@ -97,7 +97,9 @@ export interface JointVenturePartner {
   name: string;
   role: string;
   url: string;
+  studioMirrorUrl: string;
   displayUrl: string;
+  studioMirrorDisplay: string;
   logoUrl: string;
 }
 
@@ -108,11 +110,12 @@ export const TANGISON_CONTACT = {
   oryxName: 'Oryx Institute',
   oryxUrl: 'https://oryxinstitute.org/?utm_source=studio.tangison.com&utm_medium=nav&utm_campaign=joint-venture',
   studioUrl: 'https://studio.tangison.com',
+  oryxStudioUrl: 'https://studio.oryxinstitute.org',
   email: 'studio@tangison.com',
   whatsappNumber: '264853411522',
   whatsappDisplay: '+264 85 341 1522',
   location: 'Windhoek West, Namibia',
-  hours: 'Monday to Friday, 08:00 to 17:00 Windhoek time',
+  hours: 'Mon to Fri, 08:00 to 17:00 CAT',
 };
 
 export const JOINT_VENTURE_PARTNERS: JointVenturePartner[] = [
@@ -121,7 +124,9 @@ export const JOINT_VENTURE_PARTNERS: JointVenturePartner[] = [
     name: 'Tangison Technologies',
     role: 'Applied Engineering & AI Infrastructure',
     url: 'https://tangison.com/?utm_source=studio.tangison.com&utm_medium=joint-venture&utm_campaign=backlink',
+    studioMirrorUrl: 'https://studio.tangison.com',
     displayUrl: 'tangison.com',
+    studioMirrorDisplay: 'studio.tangison.com',
     logoUrl: '/src/assets/logos/tangison-technologies.svg',
   },
   {
@@ -129,7 +134,9 @@ export const JOINT_VENTURE_PARTNERS: JointVenturePartner[] = [
     name: 'Oryx Institute',
     role: 'Polytechnic Education & Applied Research',
     url: 'https://oryxinstitute.org/?utm_source=studio.tangison.com&utm_medium=joint-venture&utm_campaign=backlink',
+    studioMirrorUrl: 'https://studio.oryxinstitute.org',
     displayUrl: 'oryxinstitute.org',
+    studioMirrorDisplay: 'studio.oryxinstitute.org',
     logoUrl: '/src/assets/logos/oryx-institute.svg',
   },
 ];
@@ -140,10 +147,10 @@ export const SHOWREEL_CHAPTERS: ShowreelChapter[] = [
   {
     id: 'tangison-practice',
     title: 'Studio & Intelligence Collage',
-    subtitle: 'The Tangison Studio · Windhoek',
+    subtitle: 'The Tangison Studio, Windhoek',
     duration: '01:32',
     imageUrl: '/src/assets/images/oryx_studio_showreel_1796483711978.webp',
-    caption: 'Editorial brand collage featuring Oryx mascot studies, typography grids, and senior product craft.',
+    caption: 'Oryx brand studies, type grids, and senior product craft in Windhoek.',
   },
   {
     id: 'namibian-architecture-staff',
@@ -151,15 +158,15 @@ export const SHOWREEL_CHAPTERS: ShowreelChapter[] = [
     subtitle: 'Windhoek Studio Craft',
     duration: '01:15',
     imageUrl: '/src/assets/images/namibian_architecture_staff_1796560410333.webp',
-    caption: 'Windhoek desert modernism paired with our senior design and engineering team.',
+    caption: 'Windhoek architectural stone and our senior design and engineering team.',
   },
   {
     id: 'identity-craft',
     title: 'Skeleton Coast Heritage & Systems',
-    subtitle: 'Shipwrecks, Landscape & Structure',
+    subtitle: 'Structure Built to Last',
     duration: '01:08',
     imageUrl: '/src/assets/images/skeleton_coast_shipwreck_1796560411236.webp',
-    caption: 'Atlantic Skeleton Coast shipwreck textures harmonized with crisp architectural grid systems.',
+    caption: 'Skeleton Coast textures paired with crisp architectural grid systems.',
   },
   {
     id: 'applied-intelligence',
@@ -167,7 +174,7 @@ export const SHOWREEL_CHAPTERS: ShowreelChapter[] = [
     subtitle: 'Private AI Compute & Custom Systems',
     duration: '00:56',
     imageUrl: '/src/assets/images/intelligence_compute_collage_1796483712439.webp',
-    caption: 'On-premise AI infrastructure, hardware compute studies, and practical automation systems.',
+    caption: 'On-premise AI servers, compute builds, and practical workflow tools.',
   },
 ];
 
@@ -222,7 +229,7 @@ export const TRUSTED_CLIENTS: TrustedClientItem[] = [
   },
   {
     id: 'smarth2o',
-    name: 'Smart H₂O',
+    name: 'Smart H2O',
     sector: 'Water Refill Technology',
     href: 'https://smarth2o.com.na',
     external: true,
@@ -244,13 +251,13 @@ export const PROGRAMS: ProgramItem[] = [
     index: '01',
     pillar: 'Studio',
     title: 'Find Your Position',
-    tagline: 'Clarity before design. Own the category space nobody else can claim.',
+    tagline: 'Name the space you own so buyers pick you fast.',
     featured: true,
     imageUrl: '/src/assets/images/skeleton_coast_shipwreck_1796560411236.webp',
     summary:
-      'Before pixels move or code compiles, we anchor your market thesis, audience truth, and competitive wedge so every customer understands why you exist in five seconds.',
+      'We sharpen your market story and offer tiers so customers grasp your value in five seconds.',
     whenToUse:
-      'Ideal when customers confuse your offering with lower-margin competitors or when entering a new regional market.',
+      'Best when prospects confuse your work with cheaper competitors.',
     deliverables: [
       'Market & Competitor Diagnostic',
       'Positioning Architecture',
@@ -264,18 +271,18 @@ export const PROGRAMS: ProgramItem[] = [
     index: '02',
     pillar: 'Studio',
     title: 'Build the Identity',
-    tagline: 'Cohesive marks, clean typography, and unmistakable commercial presence.',
+    tagline: 'Sharp marks and typography built to hold across phones and signage.',
     featured: true,
     imageUrl: '/src/assets/images/desert_lodge_monograph_1796560411038.webp',
     summary:
-      'We craft primary wordmarks, bespoke color palettes, signage rules, and digital design tokens built for African enterprise realities, equally legible on mobile screens and fleet signage.',
+      'We build wordmarks, color systems, and guidelines that read cleanly on mobile screens and fleet vehicles.',
     whenToUse:
-      'Built for ambitious new ventures or established operators replacing fragmented clip-art logos with lasting authority.',
+      'Built for new ventures or established companies replacing dated logos.',
     deliverables: [
       'Wordmark & Emblem Suite',
       'Color & Typographic System',
       'Digital & Print Guidelines',
-      'Social & Fleet Collateral Templates',
+      'Social & Fleet Templates',
     ],
     featuredCaseStudySlug: 'c4-restaurant',
   },
@@ -284,13 +291,13 @@ export const PROGRAMS: ProgramItem[] = [
     index: '03',
     pillar: 'Studio',
     title: 'Refresh the Brand',
-    tagline: 'Preserve hard-earned reputation while eliminating visual friction.',
+    tagline: 'Keep hard-won trust while cutting dated visual noise.',
     featured: true,
     imageUrl: '/src/assets/images/namibian_architecture_staff_1796560410333.webp',
     summary:
-      'Modernize legacy brands with surgical restraint, keeping trusted recognition intact while upgrading web speed, mobile readability, photography art direction, and conversion flows.',
+      'We modernize trusted brands with faster pages, sharper type, and clearer customer calls to action.',
     whenToUse:
-      'When your company has multi-year customer loyalty but your current website and collateral understate your actual scale.',
+      'Best when real business scale outgrew your current site.',
     deliverables: [
       'Brand Equity Audit',
       'Modernized Visual Language',
@@ -304,13 +311,13 @@ export const PROGRAMS: ProgramItem[] = [
     index: '04',
     pillar: 'Studio',
     title: 'Launch the Platform',
-    tagline: 'Fast, responsive flagship websites built from first principle for conversion.',
+    tagline: 'Fast websites engineered to convert on mobile and WhatsApp.',
     featured: true,
     imageUrl: '/src/assets/images/client_oryx-institute.webp',
     summary:
-      'We design and ship fast static and interactive web platforms tailored around direct WhatsApp lead capture, transparent pricing, search discoverability, and low-bandwidth resilience.',
+      'We build fast flagship sites with clear pricing, clean search tags, and direct WhatsApp lead routing.',
     whenToUse:
-      'When an institution or company needs a credible online flagship within weeks rather than slow, bloated agency templates.',
+      'Best when you need a flagship website live in weeks.',
     deliverables: [
       'UX Architecture & Content Flow',
       'Responsive Web Engineering',
@@ -324,17 +331,17 @@ export const PROGRAMS: ProgramItem[] = [
     index: '05',
     pillar: 'Studio',
     title: 'Improve the Journey',
-    tagline: 'Turn fragmented booking and enquiry steps into effortless momentum.',
+    tagline: 'Remove confusing booking steps so more visitors inquire.',
     featured: false,
     imageUrl: '/src/assets/images/client_big-brother-guesthouse.webp',
     summary:
-      'We audit where prospective guests, students, or procurement leads abandon your flow, streamlining navigation, room/catalogue clarity, and mobile touch targets.',
+      'We find where mobile visitors drop off and tighten room, menu, and quote flows.',
     whenToUse:
-      'When site traffic arrives from social or Google Search but inquiries stay flat due to confusing page paths.',
+      'Best when search traffic arrives but inquiries stay flat.',
     deliverables: [
       'Drop-Off & Funnel Audit',
       'Booking & Quote UX Redesign',
-      'Mobile Thumb-Zone Refactor',
+      'Mobile Touch Refactor',
       'Analytics Event Mapping',
     ],
     featuredCaseStudySlug: 'c4-student-stay',
@@ -344,13 +351,13 @@ export const PROGRAMS: ProgramItem[] = [
     index: '06',
     pillar: 'Studio',
     title: 'Build the Product',
-    tagline: 'Custom web applications, portals, and workflow software that ships clean.',
+    tagline: 'Custom portals, order desks, and workflow software.',
     featured: false,
     imageUrl: '/src/assets/images/client_kalinasho.webp',
     summary:
-      'Beyond marketing sites: we architect full-stack operational dashboards, order desks, institutional portals, and supply-chain tools tested under real local constraints.',
+      'We ship custom dashboards, intake portals, and supply tools tested on real connections.',
     whenToUse:
-      'When off-the-shelf SaaS tools create awkward workarounds across spreadsheets, invoices, or multi-branch teams.',
+      'Best when spreadsheets and off-the-shelf tools slow down your team.',
     deliverables: [
       'Product Scope & Data Model',
       'React & TypeScript Frontend',
@@ -364,13 +371,13 @@ export const PROGRAMS: ProgramItem[] = [
     index: '07',
     pillar: 'Intelligence',
     title: 'Add Intelligence',
-    tagline: 'Applied AI workflows that solve real operational bottlenecks, never hype.',
+    tagline: 'Practical AI tools that clear real staff bottlenecks.',
     featured: false,
     imageUrl: '/src/assets/images/ai_mind_blueprint_1796483716443.webp',
     summary:
-      'We embed practical domain assistants, document triage, structured intake classification, and multilingual query tools straight into the software your staff already uses.',
+      'We add domain assistants, document sorting, and structured intake straight into daily workflows.',
     whenToUse:
-      'When your team spends hours summarizing inquiries, parsing tender documents, or answering repetitive support requests.',
+      'Best when teams spend hours reading tenders or answering repeat questions.',
     deliverables: [
       'Workflow Opportunity Audit',
       'Domain Assistant Integration',
@@ -384,13 +391,13 @@ export const PROGRAMS: ProgramItem[] = [
     index: '08',
     pillar: 'Intelligence',
     title: 'Own the Infrastructure',
-    tagline: 'Self-hosted AI compute, private models, and data sovereignty under your roof.',
+    tagline: 'Private AI servers and open models under your own control.',
     featured: false,
     imageUrl: '/src/assets/images/intelligence_compute_collage_1796483712439.webp',
     summary:
-      'For regulated institutions and privacy-conscious firms, we deploy local open-weight models, private document retrieval pipelines, and auditable API gateways on infrastructure you control.',
+      'We deploy open-weight models and private document search inside infrastructure you own.',
     whenToUse:
-      'Required when strict customer confidentiality or predictable unit economics rule out unconstrained external API billing.',
+      'Needed when client privacy or predictable costs block public AI APIs.',
     deliverables: [
       'Hardware & Compute Sizing',
       'Self-Hosted Inference Pipeline',
@@ -404,13 +411,13 @@ export const PROGRAMS: ProgramItem[] = [
     index: '09',
     pillar: 'System',
     title: 'Design Systems',
-    tagline: 'Reusable component libraries and living documentation so teams move fast.',
+    tagline: 'Shared UI tokens and components so teams ship consistently.',
     featured: false,
     imageUrl: '/src/assets/images/studio_naming_collage_1796483716819.webp',
     summary:
-      'We codify color tokens, type scales, spacing math, and UI components into shared code and living references, ensuring page twenty ships as cleanly as page one.',
+      'We turn color rules, type scales, and UI blocks into reusable code your team can extend.',
     whenToUse:
-      'Essential once your organization runs multiple sub-brands, portals, or recurring marketing campaigns.',
+      'Helpful once your group runs several products or sub-brands.',
     deliverables: [
       'Design Token Architecture',
       'Accessible Component Library',
@@ -424,13 +431,13 @@ export const PROGRAMS: ProgramItem[] = [
     index: '10',
     pillar: 'System',
     title: 'Free Site Audit',
-    tagline: 'Sharp teardown of speed, mobile UX, messaging clarity, and trust signals.',
+    tagline: 'Direct teardown of site speed, mobile UX, and copy.',
     featured: false,
     imageUrl: '/src/assets/images/oryx_studio_showreel_1796483711978.webp',
     summary:
-      'Send us your current URL and receive a candid written breakdown highlighting the highest-leverage improvements to visual hierarchy, load time, and conversion path.',
+      'Send your URL and receive a candid list of high-impact fixes for speed and inquiries.',
     whenToUse:
-      'Best first step before committing to a rebuild or deciding what needs immediate repair versus long-term redesign.',
+      'Best first step before scoping a site rebuild.',
     deliverables: [
       'Messaging & First-Screen Check',
       'Mobile Usability Review',
@@ -444,24 +451,23 @@ export const PROGRAMS: ProgramItem[] = [
     index: '11',
     pillar: 'System',
     title: 'Senior Build Sprint',
-    tagline: 'Discover, Define, Design, Build, Launch, direct with the makers.',
+    tagline: 'Discover, Define, Design, Build, Launch direct with makers.',
     featured: false,
     imageUrl: '/src/assets/images/namibian_architecture_staff_1796560410333.webp',
     summary:
-      'The people who scope your engagement are the exact same strategists, designers, and engineers who build it. Zero account-layer telephone, focused weekly shipping milestones.',
+      'The strategists and engineers who scope your sprint are the same people who ship it.',
     whenToUse:
-      'For leaders who value direct founder-to-builder speed over multi-month agency retainers.',
+      'Built for founders who prefer weekly launches over agency layers.',
     deliverables: [
       '01. Discover & Scope Workshop',
       '02. Define & Information Architecture',
       '03. Design System & Prototypes',
-      '04–05. Build, QA & Live Launch',
+      '04 & 05. Build, QA & Live Launch',
     ],
     featuredCaseStudySlug: 'c4-restaurant',
   },
 ];
 
-// Official portfolio order matching studio.tangison.com/cases with real captured website screenshots
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
     slug: 'big-brother-guesthouse',
@@ -481,15 +487,15 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     },
     heightVariant: 'tall',
     summary:
-      'Turning travelers along Namibia’s busy B2 corridor from third-party directory clicks into direct room bookings and restaurant table inquiries.',
+      'Turning travelers on the B2 highway into direct room and dining bookings.',
     challenge:
-      'Highway hospitality businesses lose margin to OTAs when their own web presence loads slowly or hides room rates and check-in logistics on mobile.',
+      'Third-party directories take steep commissions when hotel sites load slowly on mobile.',
     transformation:
-      'We designed a warm editorial accommodation flagship with crisp room breakdowns, B2 location cues, and one-tap WhatsApp reservation pre-fills.',
+      'Built a fast accommodation flagship with room rates and one-tap WhatsApp booking.',
     outcomes: [
       { label: 'Direct WhatsApp Inquiries', value: '+68%' },
       { label: 'Mobile Load Speed', value: '0.8s' },
-      { label: 'Commission Saved on Direct Bookings', value: '15–18%' },
+      { label: 'Commission Saved', value: '15 to 18%' },
     ],
   },
   {
@@ -510,15 +516,15 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     },
     heightVariant: 'medium',
     summary:
-      'Capturing the warmth and unmistakable flavor of Swakopmund dining with a high-contrast digital flagship built for group tables and coastal visitors.',
+      'Swakopmund dining flagship built for fast menus and group table bookings.',
     challenge:
-      'Local diners and tourists often struggle to find verified hours, digital menus, and fast table confirmation on social-only pages.',
+      'Guests rarely find verified hours, clean mobile menus, or quick booking links on social pages.',
     transformation:
-      'Built a rich visual presence highlighting signature braai and grill plates paired with instant mobile menu navigation and direct booking links.',
+      'Launched a crisp coastal site featuring signature grill plates and instant mobile reservations.',
     outcomes: [
       { label: 'Weekly Table Requests', value: '2.4x' },
       { label: 'Mobile Menu Clarity', value: '100%' },
-      { label: 'Coastal Search Discovery', value: 'Top 3' },
+      { label: 'Coastal Search Rank', value: 'Top 3' },
     ],
   },
   {
@@ -539,11 +545,11 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     },
     heightVariant: 'compact',
     summary:
-      'Giving a multi-disciplinary Namibian trade services firm enterprise procurement credibility from its very first URL click.',
+      'Enterprise tender credibility for a Namibian trade and facilities operator.',
     challenge:
-      'Industrial and facilities contractors are frequently judged on outdated PDFs rather than transparent digital proof of capability.',
+      'Procurement buyers lose confidence when industrial contractors rely on stale PDFs.',
     transformation:
-      'Structured clear capability divisions, compliance readiness highlights, and immediate commercial RFQ pathways for procurement managers.',
+      'Structured eight clear service divisions paired with direct RFQ contact routes.',
     outcomes: [
       { label: 'Tender Readiness Index', value: '+55%' },
       { label: 'Service Scope Pages', value: '8 Divisions' },
@@ -564,19 +570,19 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       fg: '#F7FAF5',
       accent: '#84CC16',
       motif: 'horizon',
-      sublabel: 'Namibia’s Local Food Supply Chain',
+      sublabel: 'Namibia Food Supply Chain',
     },
     heightVariant: 'medium',
     summary:
-      'Connecting regional growers, buyers, and distribution logistics under one clear digital narrative built for food security and trade scale.',
+      'Uniting regional farms, wholesale buyers, and logistics under one clear portal.',
     challenge:
-      'Wholesale food supply chains require immediate clarity on sourcing reliability, seasonal availability, and distributor onboarding.',
+      'Wholesale food buyers need fast proof of supply corridors and seasonal availability.',
     transformation:
-      'Crafted an earthy, high-trust digital home showcasing supply corridors, partner farms, and streamlined wholesale contact routing.',
+      'Created a direct wholesale platform showing supply corridors and farm partner onboarding.',
     outcomes: [
       { label: 'Supplier Inquiries', value: '+62%' },
-      { label: 'Partner Transparency', value: 'Unified' },
-      { label: 'Mobile Field Usable', value: 'Yes' },
+      { label: 'Partner Clarity', value: 'Unified' },
+      { label: 'Mobile Field Ready', value: 'Yes' },
     ],
   },
   {
@@ -597,21 +603,21 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     },
     heightVariant: 'tall',
     summary:
-      'Helping university students and parents compare rooms, safety features, and distance to Windhoek campuses without confusing phone tag.',
+      'Helping students and parents compare Windhoek rooms and book viewings cleanly.',
     challenge:
-      'Parents funding student housing prioritize safety clarity, utilities inclusion, and verified management contacts upfront.',
+      'Parents check safety standards, utility rules, and campus distance before making a call.',
     transformation:
-      'Delivered a calm, structured accommodation platform with clean room tiers, FAQ transparency, and one-tap parent/student WhatsApp viewing booking.',
+      'Built a calm room directory with clear pricing tiers and one-tap WhatsApp viewings.',
     outcomes: [
       { label: 'Viewing Requests YoY', value: '+88%' },
-      { label: 'Support Repeat Questions', value: '-45%' },
+      { label: 'Repeat Questions', value: '-45%' },
       { label: 'Semester Occupancy', value: 'Full' },
     ],
   },
   {
     slug: 'smarth2o',
-    client: 'Smart H₂O Solutions and Trading CC',
-    title: 'Smart H₂O',
+    client: 'Smart H2O Solutions and Trading CC',
+    title: 'Smart H2O',
     year: '2026',
     discipline: 'Digital Platform',
     services: ['Build the Identity', 'Launch the Platform', 'Refill Kiosk Network UX'],
@@ -626,14 +632,14 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     },
     heightVariant: 'compact',
     summary:
-      'Showcasing Namibia’s automated purified water refill hardware with interactive station specs, retail partner onboarding, and clean public trust.',
+      'Purified water refill hardware presented with clear kiosk specs and host ROI.',
     challenge:
-      'Physical water-refill kiosk operators needed a credible digital flagship proving filtration standards and commercial host ROI.',
+      'Retail hosts wanted clear proof of filtration quality and unit economics before signing.',
     transformation:
-      'Built an informative, conversion-ready product site highlighting kiosk engineering, purification stages, and turnkey host inquiries.',
+      'Launched an informative product site detailing five-stage filtration and host onboarding.',
     outcomes: [
       { label: 'Host Location Requests', value: '3.1x' },
-      { label: 'Filtration Trust Clarity', value: '5-Stage' },
+      { label: 'Filtration Clarity', value: '5-Stage' },
       { label: 'Mobile Speed', value: '0.7s' },
     ],
   },
@@ -651,19 +657,19 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       fg: '#F8F8F7',
       accent: '#1CABF1',
       motif: 'horizon',
-      sublabel: 'Telecoms, Civil & Engineering Infrastructure',
+      sublabel: 'Telecoms & Engineering Infrastructure',
     },
     heightVariant: 'medium',
     summary:
-      'Positioning a flagship Namibian engineering and telecoms contractor for public-utility tenders with institutional discipline.',
+      'Tender-ready digital credibility for a Namibian engineering and telecoms contractor.',
     challenge:
-      'Infrastructure contractors working with national utilities need authoritative case credentials and immediate proof of engineering safety.',
+      'Public utilities demand verified safety records and clean project history upfront.',
     transformation:
-      'Delivered a structured engineering flagship organizing telecoms tower rollouts, client credentials, and tender-ready company data.',
+      'Organized telecoms rollouts, safety credentials, and company capability sheets cleanly.',
     outcomes: [
-      { label: 'Utility Stakeholder Clarity', value: '100%' },
+      { label: 'Stakeholder Clarity', value: '100%' },
       { label: 'Project Credentials', value: 'Verified' },
-      { label: 'Enterprise Pitch Velocity', value: '+44%' },
+      { label: 'Pitch Velocity', value: '+44%' },
     ],
   },
   {
@@ -684,14 +690,14 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     },
     heightVariant: 'tall',
     summary:
-      'Structuring rugged expedition equipment, vehicle fitment guides, and aftermarket catalog systems for Namibia’s premier 4x4 outfitter.',
+      'Structured fitment catalogs and fast workshop quotes for Namibia’s 4x4 outfitter.',
     challenge:
-      'Overland customers travel thousands of kilometers and need clear fitment verification before arriving at the workshop.',
+      'Overland drivers travel long distances and must verify vehicle parts before booking bays.',
     transformation:
-      'Designed an organized category architecture, high-contrast trail visual grammar, and rapid quote workflows.',
+      'Delivered clear gear categories, fitment filters, and fast WhatsApp workshop quotes.',
     outcomes: [
       { label: 'Workshop Quote Clarity', value: '+50%' },
-      { label: 'Product Lines Organized', value: '300+' },
+      { label: 'Product Lines Sorted', value: '300+' },
       { label: 'Brand Recall', value: 'Coastal Leader' },
     ],
   },
@@ -713,15 +719,15 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     },
     heightVariant: 'compact',
     summary:
-      'Establishing an institutional digital architecture uniting research programs, student admissions, and venture practice across Southern Africa.',
+      'Unified institutional site linking polytechnic admissions, research, and joint studio training.',
     challenge:
-      'Prospective learners, academic partners, and institutional sponsors needed distinct, transparent information paths under one credible emblem.',
+      'Students, academic partners, and sponsors needed clear, distinct paths under one roof.',
     transformation:
-      'Created a structured design system and clean institutional flagship, alongside a live curriculum and talent training partnership with The Tangison Studio.',
+      'Built a clean institutional design system alongside our joint venture studio partnership.',
     outcomes: [
-      { label: 'Academic Tracks Unified', value: '12+' },
-      { label: 'Admissions Clarity Score', value: '+74%' },
-      { label: 'Training Cohorts Launched', value: '2026' },
+      { label: 'Academic Tracks', value: '12+' },
+      { label: 'Admissions Clarity', value: '+74%' },
+      { label: 'Training Cohorts', value: '2026' },
     ],
   },
   {
@@ -742,15 +748,15 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     },
     heightVariant: 'medium',
     summary:
-      'Designing a clean, mobile-first airtime and micro-credit platform built for instant qualification checks and zero friction on everyday phones.',
+      'Mobile-first airtime and micro-credit app built for instant eligibility checks.',
     challenge:
-      'Consumer financial products often fail trust tests when onboarding asks for too many fields or uses intimidating jargon.',
+      'Financial apps lose users when forms ask too many fields or hide repayment terms.',
     transformation:
-      'Built an accessible interface with automated eligibility triage, crisp repayment transparency, and instant mobile responsiveness.',
+      'Shipped automated eligibility triage with plain repayment numbers on everyday phones.',
     outcomes: [
       { label: 'Onboarding Completion', value: '+71%' },
       { label: 'Decision Speed', value: '< 10s' },
-      { label: 'Mobile Usability Score', value: '99/100' },
+      { label: 'Mobile Usability', value: '99/100' },
     ],
   },
 ];
@@ -761,7 +767,7 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
     kicker: 'Studio Notes',
     title: 'Tangison and Oryx Institute: a Training Partnership',
     subtitle:
-      'Co-designing applied digital craft, web systems, and practical AI literacy directly inside Namibian classrooms.',
+      'Bringing live product craft, web systems, and applied AI directly into Namibian classrooms.',
     year: '2026',
     dateLabel: '2 November 2026',
     readTime: '4 min',
@@ -775,11 +781,11 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
       pattern: 'monograph',
     },
     excerpt:
-      'Why bridging studio practice with polytechnic education builds talent capable of shipping production software from day one.',
+      'Pairing live studio work with polytechnic training so graduates ship production code from day one.',
     essay: [
-      'Most digital graduates encounter real production constraints, slow client networks, messy real-world requirements, tight launch calendars, for the very first time in their first job. Together with Oryx Polytechnic Institute, we decided to collapse that gap.',
-      'Through studio critiques, live component system reviews, and joint research sprints, cohorts work side-by-side with senior builders using the exact typography, accessibility, and deployment standards we ship for clients.',
-      'The result is a pipeline of confident local designers and engineers who understand that clarity beats noise on every screen size.',
+      'Most graduates face slow networks, real client deadlines, and messy production bugs for the first time in their first job. Together with Oryx Polytechnic Institute, we decided to close that gap early.',
+      'Through weekly studio critiques and real component system builds, cohorts train directly on the typography, accessibility, and deployment standards we use for paying clients.',
+      'The result is local designers and engineers who know how to ship clear software under real constraints.',
     ],
     credits: [
       'Partnership: The Tangison Studio x Oryx Institute',
@@ -792,7 +798,7 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
     kicker: 'Studio Notes',
     title: 'A New Name for the Studio? Why times_studio Might Be Next',
     subtitle:
-      'Examining how evolving from bespoke websites into brand systems plus intelligence changes the story a studio name tells.',
+      'How moving from custom websites into brand systems and AI tools tests a studio name.',
     year: '2026',
     dateLabel: '30 October 2026',
     readTime: '4 min',
@@ -806,15 +812,15 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
       pattern: 'poster',
     },
     excerpt:
-      'Inside our internal naming debate: testing heritage weight against sharper creative velocity as Studio and Intelligence converge.',
+      'Inside our naming debate as Studio, Engineering, and Applied AI converge under one roof.',
     essay: [
-      'Renaming a living practice is never about finding a clever domain name in an afternoon. It is an honest reckoning with what your best clients actually hire you to solve three years after day one.',
-      'When we started, organizations came for clean web design. Today they arrive asking to rebuild brand positioning, ship core operations software, and deploy private AI assistants under a single roof.',
-      'Whether we stay The Tangison Studio or spin out specialized marks under Tangison Technologies, the rule we teach our clients applies equally to us: clarity always outlasts ornament.',
+      'Renaming a working practice is never just picking a neat domain over coffee. It forces you to face what clients actually hire you to build three years in.',
+      'Early clients came for clean websites. Today organizations hire us to rebuild market positioning, ship core software, and run private AI workflows together.',
+      'Whether we stay The Tangison Studio or spin out specialist marks under our joint venture, clarity always outlasts decoration.',
     ],
     credits: [
       'Author: The Tangison Studio',
-      'Practice Pillar: Brand Architecture',
+      'Practice Focus: Brand Architecture',
       'Reading Time: 4 minutes',
     ],
   },
@@ -823,7 +829,7 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
     kicker: 'Intelligence',
     title: 'How We Built Our AI Assistant',
     subtitle:
-      'Notes from wiring an internal self-hosted workspace assistant that actually reads studio briefs, proposals, and architecture docs.',
+      'Notes on wiring a private workspace assistant that reads real studio briefs and engineering docs.',
     year: '2026',
     dateLabel: '3 September 2026',
     readTime: '3 min',
@@ -837,11 +843,11 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
       pattern: 'film',
     },
     excerpt:
-      'Lessons from building grounded retrieval, deterministic validation, and human-in-the-loop controls without bloated hype.',
+      'Building grounded retrieval, strict schema checks, and human review without AI hype.',
     essay: [
-      'Every studio claims AI workflows; few survive real Tuesday-morning project pressure. When we built our assistant, we banned open-ended guesswork from the start.',
-      'Instead, we constrained retrieval strictly to verified markdown dossiers, project milestones, and client transcripts, requiring explicit citation spans and strict schema validation before any draft reaches a human reviewer.',
-      'Good intelligence disappears quietly into better response speed and sharper strategic preparation.',
+      'Most AI demos look impressive on Friday and break under Tuesday project pressure. When we built our assistant, we banned open-ended guesswork on day one.',
+      'Every lookup runs strictly against verified markdown briefs, milestone logs, and architecture specs with source citations and strict output validation before a person reviews it.',
+      'Good intelligence stays quiet and gives your team faster, calmer answers.',
     ],
     credits: [
       'Practice: Tangison Intelligence',
@@ -854,7 +860,7 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
     kicker: 'Studio Notes',
     title: '.na Domain vs .com for Namibian Businesses',
     subtitle:
-      'Choosing the right web address strategy when your buyers are local procurement teams, tourists, or regional partners.',
+      'Choosing the right web address when buyers are local procurement officers, tourists, or regional firms.',
     year: '2026',
     dateLabel: '30 August 2026',
     readTime: '3 min',
@@ -868,11 +874,11 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
       pattern: 'monograph',
     },
     excerpt:
-      'Practical guidance on trust signals, DNS speed, search ranking, and WhatsApp shareability across Namibia and Southern Africa.',
+      'Practical advice on buyer trust, DNS speed, and WhatsApp link clarity across Namibia.',
     essay: [
-      'Technology only compounds in value when it matches how real people already discover and verify businesses. Across Southern Africa, institutional tenders often look for local .na authority while hospitality brands benefit from global .com familiarity.',
-      'We walk through real client launches, comparing DNS propagation, renewal cost structures, and brand memorability when customers type your URL straight from vehicle signage or WhatsApp links.',
-      'Picking the right domain early prevents costly redirect chains and fractured email reputation down the road.',
+      'Your domain choice works best when it fits how real buyers verify who they are paying. Institutional buyers in Namibia trust local .na addresses while tourism brands lean toward global .com domains.',
+      'We compare DNS speed, renewal terms, and legibility when customers type your URL off a delivery truck or tap a WhatsApp link.',
+      'Choosing the right address upfront saves painful redirect migrations later.',
     ],
     credits: [
       'Practice: The Tangison Studio',

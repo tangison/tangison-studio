@@ -51,11 +51,10 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
               Application Recovery · 500
             </p>
             <h1 className="font-editorial text-3xl sm:text-4xl font-medium tracking-[-0.03em] mt-2">
-              Something interrupted this view.
+              Something broke on this view.
             </h1>
             <p className="text-sm text-[#5e5855] mt-3 leading-relaxed">
-              Your session did not complete cleanly. Try reloading the view below or return to The
-              Tangison Studio homepage.
+              Reload this screen or return to the studio home page.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">

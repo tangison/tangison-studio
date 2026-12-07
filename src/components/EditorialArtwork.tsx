@@ -67,7 +67,7 @@ export const StoryArtwork: React.FC<StoryArtworkProps> = ({ story, className = '
     return (
       <img
         src={story.imageUrl}
-        alt={`${story.title} — ${story.subtitle}`}
+        alt={`${story.title}: ${story.subtitle}`}
         width={1200}
         height={900}
         decoding="async"
@@ -113,7 +113,7 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({ logoUrl, name })
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="h-7 sm:h-9 w-auto max-w-[140px] sm:max-w-[160px] object-contain grayscale contrast-150 opacity-85 group-hover:grayscale-0 group-hover:contrast-100 group-hover:opacity-100 transition-[filter,opacity] duration-200"
+      className="h-8 sm:h-10 w-auto max-w-[155px] sm:max-w-[178px] object-contain grayscale contrast-200 brightness-90 opacity-95 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 group-hover:opacity-100 transition-[filter,opacity] duration-200"
     />
   );
 };

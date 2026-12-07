@@ -84,8 +84,9 @@ export const LegalComplianceView: React.FC<LegalComplianceViewProps> = ({
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-[#0d9488] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-sm leading-relaxed text-[#140700]/85">
-              The Tangison Studio (<strong className="font-medium">studio.tangison.com</strong>)
-              operates as an official joint venture between{' '}
+              The Tangison Studio (<strong className="font-medium">studio.tangison.com</strong> and{' '}
+              <strong className="font-medium">studio.oryxinstitute.org</strong>) operates as an
+              official joint venture between{' '}
               <a
                 href={JOINT_VENTURE_PARTNERS[0].url}
                 target="_blank"
@@ -103,8 +104,8 @@ export const LegalComplianceView: React.FC<LegalComplianceViewProps> = ({
               >
                 Oryx Institute
               </a>
-              . All legal, privacy, billing, and data-stewardship commitments apply uniformly
-              across both partner entities.
+              . All legal, privacy, billing, and data-stewardship commitments apply identically
+              across both joint venture addresses and partner entities.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -226,11 +227,9 @@ export const LegalComplianceView: React.FC<LegalComplianceViewProps> = ({
                 2. Quotes, Pricing Tiers &amp; Statements of Work
               </h2>
               <p>
-                Investment brackets (such as N$&nbsp;15k–35k or N$&nbsp;35k–80k) and sprint timelines
-                presented in our interactive funnel serve strictly as preliminary planning guides. No
-                fixed price, delivery date, or licensing transfer takes effect until both your
-                organization and The Tangison Studio joint venture execute a written Statement of
-                Work (SOW) defining deliverables, acceptance criteria, and payment milestones.
+                Investment brackets from N$&nbsp;15k to N$&nbsp;80k+ and sprint timelines in our
+                scoping tool are planning guides only. No price, launch date, or IP transfer takes
+                effect until both parties sign a written Statement of Work.
               </p>
             </section>
 
@@ -278,7 +277,7 @@ export const LegalComplianceView: React.FC<LegalComplianceViewProps> = ({
                         ? 'All essential & preference cookies accepted'
                         : cookieDecision === 'declined'
                         ? 'Essential storage only (optional preferences declined)'
-                        : 'Not yet chosen — using essential storage only'}
+                        : 'Not yet chosen, using essential storage only'}
                     </span>
                   </p>
                   <p className="text-xs text-[#5e5855] mt-1">
@@ -358,11 +357,9 @@ export const LegalComplianceView: React.FC<LegalComplianceViewProps> = ({
                 1. Scoping Deposits &amp; Milestone Billing Structure
               </h2>
               <p>
-                Brand architecture, web platform builds, and AI software sprints are structured around
-                transparent written milestones defined in each client’s signed Statement of Work
-                (typically a 40–50% commencement deposit followed by Design Review and Launch Handoff
-                milestones). Free Initial Site Audits and preliminary WhatsApp scoping conversations
-                carry zero financial obligation.
+                Brand, software, and AI sprints follow clear written milestones in each signed
+                Statement of Work, typically a 40 to 50% kickoff deposit followed by Design Review
+                and Launch sign-off. Free Site Audits and WhatsApp scoping chats carry zero fee.
               </p>
             </section>
 

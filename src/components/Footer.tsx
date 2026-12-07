@@ -1,10 +1,8 @@
-import React, { useState } from 'react';
-import { MessageCircle } from 'lucide-react';
+import React from 'react';
 import { TANGISON_CONTACT } from '../data/studioData';
-import { buildWhatsAppUrl, validateWhatsAppMessage } from '../utils/studioLogic';
-import { CollinsArrow } from './CollinsArrow';
 import { AppRoute } from './Header';
 import { StudioModalType } from './MenuOverlay';
+import { WhatsAppStarter } from './WhatsAppStarter';
 
 interface FooterProps {
   onNavigate: (route: AppRoute) => void;
@@ -12,39 +10,11 @@ interface FooterProps {
   onOpenCookieSettings: () => void;
 }
 
-const WHATSAPP_STARTERS = [
-  {
-    label: 'Rebuild Brand',
-    text: 'Hello The Tangison Studio, we want to rebuild our brand identity and positioning.',
-  },
-  {
-    label: 'New Website',
-    text: 'Hello The Tangison Studio, we need a fast flagship website with booking and WhatsApp flow.',
-  },
-  {
-    label: 'Applied AI',
-    text: 'Hello The Tangison Studio, we want to integrate practical AI tooling into our workflow.',
-  },
-  {
-    label: 'Free Audit',
-    text: 'Hello The Tangison Studio, could you run a free UX & conversion audit on our site?',
-  },
-];
-
 export const Footer: React.FC<FooterProps> = ({
   onNavigate,
   onOpenModal,
   onOpenCookieSettings,
 }) => {
-  const [waMessage, setWaMessage] = useState(
-    'Hello The Tangison Studio, I would like to discuss a project.'
-  );
-  const [waError, setWaError] = useState('');
-  const [shakeKey, setShakeKey] = useState(0);
-
-  const validation = validateWhatsAppMessage(waMessage);
-  const whatsappUrl = buildWhatsAppUrl(waMessage);
-
   return (
     <footer className="bg-[#140700] text-[#f8f8f7] pt-16 pb-10 sm:pt-24 sm:pb-12 px-4 sm:px-6 md:px-12 border-t border-white/10">
       <div className="max-w-[1440px] mx-auto">
@@ -106,7 +76,15 @@ export const Footer: React.FC<FooterProps> = ({
                 tangison.com
               </a>
               <a
-                href="/careers"
+                href={TANGISON_CONTACT.oryxUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-[#f8f8f7] py-2"
+              >
+                oryxinstitute.org
+              </a>
+              <a
+                href="/about"
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenModal('careers');
@@ -114,16 +92,6 @@ export const Footer: React.FC<FooterProps> = ({
                 className="text-sm text-[#f8f8f7] cursor-pointer py-2"
               >
                 Careers
-              </a>
-              <a
-                href="/arts-culture"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate({ page: 'arts-culture' });
-                }}
-                className="text-sm text-[#f8f8f7] cursor-pointer py-2"
-              >
-                Blog
               </a>
               <a
                 href="/audit"
@@ -140,86 +108,7 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         <div className="mt-14 sm:mt-24 pt-8 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div className="max-w-md w-full">
-            <label htmlFor="footer-whatsapp" className="block text-xs text-[#f8f8f7]/80 mb-3">
-              Chat with us on WhatsApp ({TANGISON_CONTACT.whatsappDisplay})
-            </label>
-
-            <div className="flex flex-wrap items-center gap-2 mb-3">
-              {WHATSAPP_STARTERS.map((preset) => {
-                const selected = waMessage === preset.text;
-                return (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    aria-pressed={selected}
-                    onClick={() => {
-                      setWaMessage(preset.text);
-                      if (waError) setWaError('');
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                      selected
-                        ? 'bg-[#f8f8f7] text-[#140700]'
-                        : 'bg-white/10 text-[#f8f8f7]/85 hover:bg-white/18 hover:text-white'
-                    }`}
-                  >
-                    {preset.label}
-                  </button>
-                );
-              })}
-            </div>
-
-            <div
-              key={shakeKey}
-              className={`flex items-center gap-2 ${waError ? 'animate-collins-shake' : ''}`}
-            >
-              <div className="relative flex items-center w-full">
-                <MessageCircle className="w-4 h-4 text-[#f8f8f7]/65 absolute left-4 pointer-events-none" />
-                <input
-                  id="footer-whatsapp"
-                  type="text"
-                  value={waMessage}
-                  onChange={(e) => {
-                    setWaMessage(e.target.value);
-                    if (waError) setWaError('');
-                  }}
-                  aria-invalid={Boolean(waError)}
-                  placeholder="Write your message for WhatsApp..."
-                  className={`bg-transparent border rounded-full pl-11 pr-32 py-2.5 text-sm text-[#f8f8f7] placeholder:text-[#f8f8f7]/45 focus:outline-none w-full transition-colors ${
-                    waError ? 'border-amber-400' : 'border-white/25 focus:border-white'
-                  }`}
-                />
-                {validation.valid ? (
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group absolute right-1.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#f8f8f7] text-[#140700] text-xs font-medium hover:bg-[#0d9488] hover:text-white transition-colors"
-                  >
-                    <span>WhatsApp</span>
-                    <CollinsArrow direction="right" className="w-3.5 h-3.5" />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setWaError(validation.error ?? 'Add a short note.');
-                      setShakeKey((k) => k + 1);
-                    }}
-                    className="group absolute right-1.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-medium cursor-pointer"
-                  >
-                    <span>WhatsApp</span>
-                    <CollinsArrow direction="right" className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-            </div>
-            {waError && (
-              <p className="text-xs text-amber-300 mt-2" role="alert">
-                {waError}
-              </p>
-            )}
-          </div>
+          <WhatsAppStarter inputId="footer-whatsapp" variant="footer" />
 
           <div className="flex flex-col lg:items-end gap-3 text-xs text-[#f8f8f7]">
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 collins-sibling-dim">
@@ -295,7 +184,7 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
             </div>
             <p className="text-xs text-[#f8f8f7]/70">
-              A joint venture of{' '}
+              Joint venture of{' '}
               <a
                 href={TANGISON_CONTACT.parentUrl}
                 target="_blank"
@@ -312,6 +201,20 @@ export const Footer: React.FC<FooterProps> = ({
                 className="text-[#f8f8f7]/90 underline underline-offset-2 hover:text-white"
               >
                 Oryx Institute
+              </a>{' '}
+              ·{' '}
+              <a
+                href={TANGISON_CONTACT.studioUrl}
+                className="text-[#f8f8f7]/90 hover:text-white"
+              >
+                studio.tangison.com
+              </a>{' '}
+              &amp;{' '}
+              <a
+                href={TANGISON_CONTACT.oryxStudioUrl}
+                className="text-[#f8f8f7]/90 hover:text-white"
+              >
+                studio.oryxinstitute.org
               </a>
             </p>
           </div>

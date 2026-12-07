@@ -18,19 +18,18 @@ export const NotFoundView: React.FC<NotFoundViewProps> = ({
     <section className="bg-[#f8f8f7] text-[#140700] pt-28 pb-20 sm:pt-36 sm:pb-24 px-4 sm:px-6 md:px-12 min-h-[72vh] flex items-center">
       <div className="max-w-[760px] mx-auto w-full">
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
-          Error 404 · Page Not Found
+          404 Page Not Found
         </p>
         <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.03em] font-medium mt-3">
-          This route does not exist on The Tangison Studio.
+          This route is not on The Tangison Studio.
         </h1>
         <p className="text-base text-[#5e5855] mt-5 max-w-xl leading-relaxed">
           {attemptedPath ? (
             <>
-              We could not locate <code className="text-[#140700] font-medium">{attemptedPath}</code>.{' '}
+              Could not find <code className="text-[#140700] font-medium">{attemptedPath}</code>.{' '}
             </>
           ) : null}
-          It may have been moved or renamed during our site rebuild. Jump back to our flagship studio
-          index or navigate directly to any active section below.
+          Return home or open any active studio section below.
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3.5">

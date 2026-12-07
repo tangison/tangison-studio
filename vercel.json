@@ -36,7 +36,7 @@
       ]
     },
     {
-      "source": "/(favicon\\.svg|og-cover\\.jpg)",
+      "source": "/(favicon\\.png|apple-touch-icon\\.png|og-cover\\.jpg)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }
       ]
@@ -50,31 +50,21 @@
     }
   ],
   "rewrites": [
-    { "source": "/case-studies", "destination": "/case-studies/index.html" },
-    { "source": "/case-studies/(.*)", "destination": "/case-studies/index.html" },
-    { "source": "/cases", "destination": "/case-studies/index.html" },
-    { "source": "/cases/(.*)", "destination": "/case-studies/index.html" },
-    { "source": "/programs", "destination": "/programs/index.html" },
-    { "source": "/programs/(.*)", "destination": "/programs/index.html" },
-    { "source": "/capabilities", "destination": "/programs/index.html" },
-    { "source": "/capabilities/(.*)", "destination": "/programs/index.html" },
-    { "source": "/arts-culture", "destination": "/arts-culture/index.html" },
-    { "source": "/story/(.*)", "destination": "/arts-culture/index.html" },
-    { "source": "/insights", "destination": "/arts-culture/index.html" },
-    { "source": "/insights/(.*)", "destination": "/arts-culture/index.html" },
-    { "source": "/about", "destination": "/about/index.html" },
-    { "source": "/brand", "destination": "/brand/index.html" },
-    { "source": "/privacy", "destination": "/privacy/index.html" },
-    { "source": "/privacy-policy", "destination": "/privacy/index.html" },
-    { "source": "/terms", "destination": "/terms/index.html" },
-    { "source": "/terms-of-service", "destination": "/terms/index.html" },
-    { "source": "/cookies", "destination": "/cookies/index.html" },
-    { "source": "/cookie-policy", "destination": "/cookies/index.html" },
-    { "source": "/refund-policy", "destination": "/refund-policy/index.html" },
-    { "source": "/policy", "destination": "/refund-policy/index.html" },
-    { "source": "/audit", "destination": "/contact/index.html" },
-    { "source": "/careers", "destination": "/about/index.html" },
-    { "source": "/contact", "destination": "/contact/index.html" },
-    { "source": "/inquiry", "destination": "/contact/index.html" }
+    { "source": "/case-studies/:path*", "destination": "/case-studies" },
+    { "source": "/cases", "destination": "/case-studies" },
+    { "source": "/cases/:path*", "destination": "/case-studies" },
+    { "source": "/programs/:path*", "destination": "/programs" },
+    { "source": "/capabilities", "destination": "/programs" },
+    { "source": "/capabilities/:path*", "destination": "/programs" },
+    { "source": "/story/:path*", "destination": "/arts-culture" },
+    { "source": "/insights", "destination": "/arts-culture" },
+    { "source": "/insights/:path*", "destination": "/arts-culture" },
+    { "source": "/privacy-policy", "destination": "/privacy" },
+    { "source": "/terms-of-service", "destination": "/terms" },
+    { "source": "/cookie-policy", "destination": "/cookies" },
+    { "source": "/policy", "destination": "/refund-policy" },
+    { "source": "/audit", "destination": "/contact" },
+    { "source": "/careers", "destination": "/about" },
+    { "source": "/inquiry", "destination": "/contact" }
   ]
 }

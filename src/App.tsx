@@ -124,7 +124,7 @@ export default function App() {
     } else if (modal === 'inquiry') {
       window.history.pushState(null, '', '/contact');
     } else if (modal === 'careers') {
-      window.history.pushState(null, '', '/careers');
+      window.history.pushState(null, '', '/about');
     }
   };
 

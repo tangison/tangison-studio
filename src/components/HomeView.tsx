@@ -155,7 +155,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                     <motion.img
                       key={activeReel.id}
                       src={activeReel.imageUrl}
-                      alt={`${activeReel.title} — ${activeReel.caption}`}
+                      alt={`${activeReel.title}: ${activeReel.caption}`}
                       width={1320}
                       height={742}
                       fetchPriority={activeReelIdx === 0 ? 'high' : 'auto'}
@@ -193,7 +193,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
                 style={{ color: programsTextColor }}
                 className="font-editorial text-[28px] sm:text-[34px] md:text-[42px] leading-[1.08] tracking-[-0.025em] font-medium"
               >
-                Eleven ways we help brands clarify, build, and add intelligence.
+                Eleven ways we sharpen brands, software, and AI.
               </motion.h2>
               <div className="mt-6 sm:mt-7">
                 <a
@@ -337,7 +337,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ onNavigate }) => {
               className="max-w-md"
             >
               <h2 className="font-editorial text-[28px] sm:text-[34px] md:text-[42px] leading-[1.08] tracking-[-0.025em] font-medium">
-                Digital systems and brands built for organizations across Africa and beyond.
+                Brand systems and software built to ship.
               </h2>
               <div className="mt-6 sm:mt-7">
                 <a

@@ -159,7 +159,7 @@ export const CaseStudiesView: React.FC<CaseStudiesViewProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 sm:gap-8 pb-10 sm:pb-12 border-b border-white/12">
           <div className="max-w-xl">
             <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
-              Selected client systems built to ship and scale.
+              Selected client systems built to ship.
             </h1>
           </div>
 

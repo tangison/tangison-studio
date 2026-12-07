@@ -89,8 +89,7 @@ export const ArtsCultureView: React.FC<ArtsCultureViewProps> = ({
             Notes from the studio.
           </h1>
           <p className="text-base text-[#5e5855] mt-4 leading-relaxed">
-            Essays on brand clarity, polytechnic training partnerships, self-hosted intelligence,
-            and software engineering from Windhoek.
+            Field notes on brand clarity, polytechnic cohorts, and private AI from Windhoek.
           </p>
         </div>
 

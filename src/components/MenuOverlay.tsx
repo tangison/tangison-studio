@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { MessageCircle, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { INSIGHT_STORIES, TANGISON_CONTACT } from '../data/studioData';
-import { buildWhatsAppUrl, validateWhatsAppMessage } from '../utils/studioLogic';
 import { CollinsArrow } from './CollinsArrow';
 import { StoryArtwork } from './EditorialArtwork';
 import { AppRoute } from './Header';
+import { WhatsAppStarter } from './WhatsAppStarter';
 
 export type StudioModalType =
   | 'inquiry'
@@ -33,12 +33,6 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   onNavigate,
   onOpenModal,
 }) => {
-  const [waMessage, setWaMessage] = useState(
-    'Hello The Tangison Studio, I would like to discuss a project.'
-  );
-  const [waError, setWaError] = useState('');
-  const [shakeKey, setShakeKey] = useState(0);
-
   useEffect(() => {
     if (!open) return;
     const handleKey = (e: KeyboardEvent) => {
@@ -49,8 +43,6 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
   }, [open, onClose]);
 
   const featuredStories = INSIGHT_STORIES.slice(0, 3);
-  const waValidation = validateWhatsAppMessage(waMessage);
-  const waHref = buildWhatsAppUrl(waMessage);
 
   return (
     <AnimatePresence>
@@ -155,16 +147,6 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        onNavigate({ page: 'arts-culture' });
-                        onClose();
-                      }}
-                      className="text-sm text-[#f8f8f7] cursor-pointer py-1.5"
-                    >
-                      Blog
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
                         onClose();
                         onOpenModal('brand');
                       }}
@@ -211,56 +193,7 @@ export const MenuOverlay: React.FC<MenuOverlayProps> = ({
             </div>
 
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 pt-5 sm:pt-6 border-t border-white/10">
-              <div className="w-full md:w-auto">
-                <label htmlFor="menu-whatsapp" className="block text-[13px] text-[#f8f8f7]/80 mb-2">
-                  Chat with us on WhatsApp
-                </label>
-                <div
-                  key={shakeKey}
-                  className={`flex items-center w-full sm:w-88 ${waError ? 'animate-collins-shake' : ''}`}
-                >
-                  <div className="relative flex items-center w-full">
-                    <MessageCircle className="w-4 h-4 text-[#f8f8f7]/65 absolute left-3.5 pointer-events-none" />
-                    <input
-                      id="menu-whatsapp"
-                      type="text"
-                      value={waMessage}
-                      onChange={(e) => {
-                        setWaMessage(e.target.value);
-                        if (waError) setWaError('');
-                      }}
-                      placeholder="Pre-fill your WhatsApp message..."
-                      className={`bg-transparent border rounded-full pl-10 pr-12 py-2 text-sm text-[#f8f8f7] placeholder:text-[#f8f8f7]/45 focus:outline-none w-full transition-colors ${
-                        waError ? 'border-amber-400' : 'border-white/25 focus:border-white'
-                      }`}
-                    />
-                    {waValidation.valid ? (
-                      <a
-                        href={waHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Open WhatsApp chat with pre-filled message"
-                        className="group absolute right-1.5 p-1.5 rounded-full text-white hover:bg-[#0d9488] transition-colors"
-                      >
-                        <CollinsArrow direction="right" className="w-4 h-4" />
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        aria-label="Open WhatsApp chat with pre-filled message"
-                        onClick={() => {
-                          setWaError(waValidation.error ?? 'Add a short note first.');
-                          setShakeKey((k) => k + 1);
-                        }}
-                        className="group absolute right-1.5 p-1.5 rounded-full text-[#f8f8f7]/60 hover:text-white transition-colors cursor-pointer"
-                      >
-                        <CollinsArrow direction="right" className="w-4 h-4" />
-                      </button>
-                    )}
-                  </div>
-                </div>
-                {waError && <p className="text-[13px] text-amber-300 mt-2">{waError}</p>}
-              </div>
+              <WhatsAppStarter inputId="menu-whatsapp" variant="menu" />
 
               <div className="flex flex-wrap items-center gap-5 sm:gap-6 text-[13px] text-[#f8f8f7] collins-sibling-dim">
                 <button

@@ -1,17 +1,18 @@
-# AGENTS.md — The Tangison Studio (`studio.tangison.com`)
+# AGENTS.md: The Tangison Studio
 
-> Machine-readable guide for autonomous coding and research agents interacting with `https://studio.tangison.com`.
+> Machine-readable guide for autonomous agents interacting with https://studio.tangison.com and https://studio.oryxinstitute.org.
 
 ## Organization & Joint Venture
 - **Name**: The Tangison Studio
 - **Joint Venture**: [Tangison Technologies](https://tangison.com) & [Oryx Institute](https://oryxinstitute.org)
-- **Headquarters**: Windhoek West, Namibia (Mon–Fri, 08:00–17:00 CAT)
+- **Websites**: https://studio.tangison.com and https://studio.oryxinstitute.org
+- **Headquarters**: Windhoek West, Namibia (Mon to Fri, 08:00 to 17:00 CAT)
 - **Contact**: studio@tangison.com | WhatsApp +264 85 341 1522
 
 ## Application Stack
 - **Frontend**: React 19 + TypeScript + Vite 8 + Tailwind CSS v4
-- **Typography**: Self-hosted `@fontsource-variable/inter` (no external CDN font calls)
-- **Routing**: History API clean routes (`/case-studies`, `/programs`, `/arts-culture`, `/about`, `/brand`, `/contact`, `/privacy`, `/terms`, `/cookies`, `/refund-policy`) paired with pre-rendered static semantic HTML shells at build time and `/404.html` HTTP 404 fallback on unknown URLs.
+- **Typography**: Self-hosted `@fontsource-variable/space-grotesk` and `@fontsource-variable/dm-sans`
+- **Routing**: History API clean routes (`/case-studies`, `/programs`, `/arts-culture`, `/about`, `/brand`, `/contact`, `/privacy`, `/terms`, `/cookies`, `/refund-policy`) with build-time semantic HTML shells and `/404.html` fallback.
 
 ## Canonical Endpoints
 - [Home](https://studio.tangison.com/)
