@@ -624,4 +624,36 @@ export function evaluateScrollToTopVisibility({
   return scrollingUp || isIdlePaused;
 }
 
+export interface HeroExpansionMetrics {
+  scale: number;
+  borderRadiusPx: number;
+}
+
+export function evaluateHeroExpansion(
+  progress: number,
+  options?: {
+    startScale?: number;
+    endScale?: number;
+    startRadiusPx?: number;
+    expandEndProgress?: number;
+    radiusFlattenStart?: number;
+  }
+): HeroExpansionMetrics {
+  const clamped = Math.min(1, Math.max(0, Number.isFinite(progress) ? progress : 0));
+  const startScale = options?.startScale ?? 0.8;
+  const endScale = options?.endScale ?? 1;
+  const startRadiusPx = options?.startRadiusPx ?? 20;
+  const expandEndProgress = options?.expandEndProgress ?? 0.4;
+  const radiusFlattenStart = options?.radiusFlattenStart ?? 0.24;
+
+  const scaleT = Math.min(1, Math.max(0, clamped / Math.max(0.01, expandEndProgress)));
+  const scale = Number((startScale + (endScale - startScale) * scaleT).toFixed(4));
+
+  const radiusSpan = Math.max(0.01, expandEndProgress - radiusFlattenStart);
+  const radiusT = Math.min(1, Math.max(0, (clamped - radiusFlattenStart) / radiusSpan));
+  const borderRadiusPx = Number((startRadiusPx * (1 - radiusT)).toFixed(2));
+
+  return { scale, borderRadiusPx };
+}
+
 export { STUDIO_FAQS };

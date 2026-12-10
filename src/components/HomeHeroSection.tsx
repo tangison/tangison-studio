@@ -4,6 +4,7 @@ import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import type { ShowreelChapter } from '@/lib/site';
 import { HeroShowcase } from './HeroShowcase';
+import { MotionReveal } from './MotionReveal';
 
 interface HomeHeroSectionProps {
   headerContent: React.ReactNode;
@@ -32,56 +33,49 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
 
   const smoothProgress = useSpring(scrollYProgress, SPRING_CONFIG);
 
-  // Hero container scales outward from subtle 0.92 inset frame to full-bleed 1.04 expansion
-  const showcaseScale = useTransform(smoothProgress, [0, 0.42], [0.92, 1.04]);
-  const showcaseY = useTransform(smoothProgress, [0, 0.5], [0, -24]);
-
-  // Intro typography fades & lifts subtly as the user scrolls past the hero
-  const introOpacity = useTransform(smoothProgress, [0, 0.42], [1, 0.18]);
-  const introY = useTransform(smoothProgress, [0, 0.48], [0, -28]);
+  // Artifact expands smoothly from centered inset card (0.80) to true edge-to-edge full-bleed (1.0)
+  const showcaseScale = useTransform(smoothProgress, [0, 0.4], [0.8, 1]);
+  const showcaseRadius = useTransform(smoothProgress, [0.24, 0.4], [20, 0]);
 
   return (
     <section
       ref={heroRef}
       data-testid="home-hero-section"
-      className="bg-[#f8f8f7] text-[#140700] pt-24 sm:pt-32 md:pt-40 pb-12 sm:pb-16 overflow-x-clip"
+      className="bg-[#f8f8f7] text-[#140700] pt-32 sm:pt-44 lg:pt-[220px] pb-12 sm:pb-16 overflow-x-clip"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 flex flex-col items-center text-center">
-        <motion.div
-          data-testid="hero-intro-copy"
-          style={
-            reducedMotion
-              ? undefined
-              : {
-                  opacity: introOpacity,
-                  y: introY,
-                  willChange: 'transform, opacity',
-                }
-          }
-          className="flex flex-col items-center text-center w-full"
-        >
+        <MotionReveal mount duration={0.55} y={18} className="flex flex-col items-center text-center w-full">
           {headerContent}
+        </MotionReveal>
+
+        <MotionReveal
+          mount
+          delay={0.1}
+          duration={0.55}
+          y={16}
+          className="mt-14 sm:mt-20 lg:mt-[104px] w-full flex flex-col items-center"
+        >
           {clientsContent}
-        </motion.div>
+        </MotionReveal>
       </div>
 
-      <div className="w-full max-w-[1440px] mx-auto px-2 sm:px-4 md:px-8 flex justify-center">
+      <MotionReveal mount delay={0.18} duration={0.6} y={20} className="w-full mt-14 sm:mt-16 lg:mt-[88px]">
         <motion.div
           data-testid="hero-scale-wrapper"
           style={
             reducedMotion
-              ? undefined
+              ? { borderRadius: '0px' }
               : {
                   scale: showcaseScale,
-                  y: showcaseY,
-                  willChange: 'transform',
+                  borderRadius: showcaseRadius,
+                  willChange: 'transform, border-radius',
                 }
           }
-          className="w-full origin-center"
+          className="w-full origin-top overflow-hidden shadow-[0px_24px_48px_rgba(20,7,0,0.12)]"
         >
           <HeroShowcase chapters={chapters} />
         </motion.div>
-      </div>
+      </MotionReveal>
     </section>
   );
 };

@@ -12,11 +12,10 @@ import { HomeCasesCarousel } from '@/components/HomeCasesCarousel';
 import { HomeHeroSection } from '@/components/HomeHeroSection';
 import { HomeInsightsPreview } from '@/components/HomeInsightsPreview';
 import { JsonLd } from '@/components/JsonLd';
+import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/MotionReveal';
 import {
-  JV_HOST,
   SHOWREEL_CHAPTERS,
   STUDIO_FAQS,
-  TANGISON_CONTACT,
   TRUSTED_CLIENTS,
   buildFaqJsonLd,
   buildPageMetadata,
@@ -65,46 +64,17 @@ export default function HomePage() {
       />
       <JsonLd data={buildFaqJsonLd(homeFaqs)} />
 
-      {/* 1. Attention: Primary value proposition, CTAs, client roster, scroll-expanding showcase */}
+      {/* 1. Attention: Single Collins-style heading, client logo island, and scroll-to-full-bleed showcase */}
       <ComponentErrorBoundary sectionLabel="studio hero">
         <HomeHeroSection
           chapters={SHOWREEL_CHAPTERS}
           headerContent={
-            <>
-              <h1 className="font-editorial text-[clamp(36px,6.2vw,74px)] leading-[1.06] tracking-[-0.03em] font-medium text-[#140700] max-w-4xl">
-                Brand systems that ship.
-              </h1>
-
-              <p className="mt-4 sm:mt-5 text-base sm:text-lg md:text-xl text-[#5e5855] max-w-2xl leading-relaxed">
-                We design brand systems and build production websites or internal AI tools in Windhoek. Every sprint runs on a written fee with senior engineers answering on WhatsApp.
-              </p>
-
-              <p className="mt-3 text-[13px] font-medium text-[#5e5855] tabular-nums">
-                BIPA-registered CC · {CASE_STUDIES.length} case studies · 25+ live sites · Replies within 1 business day ·{' '}
-                {JV_HOST.enabled
-                  ? `Joint venture with ${TANGISON_CONTACT.oryxName}`
-                  : TANGISON_CONTACT.parentName}
-              </p>
-
-              <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5">
-                <Link
-                  href="/contact"
-                  className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#0f766e] text-white text-sm font-medium hover:bg-[#115e59]"
-                >
-                  <span>Start a project brief</span>
-                  <CollinsArrow direction="right" className="w-4 h-4" />
-                </Link>
-                <Link
-                  href="/case-studies"
-                  className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full border border-[#140700]/25 bg-white text-[#140700] text-sm font-medium hover:border-[#140700]"
-                >
-                  <span>See {CASE_STUDIES.length} case studies</span>
-                </Link>
-              </div>
-            </>
+            <h1 className="font-editorial text-[clamp(40px,5.6vw,76px)] leading-[1.04] tracking-[-0.03em] font-medium text-[#140700] max-w-5xl">
+              Brand systems that ship.
+            </h1>
           }
           clientsContent={
-            <div className="mt-12 sm:mt-16 w-full max-w-4xl">
+            <div className="w-full max-w-4xl">
               <p className="text-[13px] font-medium text-[#5e5855] mb-5 sm:mb-6">
                 Clients and launches 2025 to 2026
               </p>
@@ -129,34 +99,57 @@ export default function HomePage() {
       </ComponentErrorBoundary>
 
       {/* 2. Interest: Clear problem and mechanism section */}
-      <section className="bg-[#f8f8f7] text-[#140700] py-12 sm:py-16 px-4 sm:px-6 md:px-12 border-t border-[#d0d0c8]">
-        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-5">
+      <section className="bg-[#f8f8f7] text-[#140700] py-14 sm:py-20 px-4 sm:px-6 md:px-12 border-t border-[#d0d0c8]">
+        <div className="max-w-[1280px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <MotionReveal className="lg:col-span-5">
             <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
               How we solve delivery bottlenecks
             </p>
             <h2 className="font-editorial text-2xl sm:text-4xl font-medium tracking-[-0.025em] mt-2">
               Design and software engineering in one team.
             </h2>
-          </div>
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="p-5 rounded-2xl bg-white border border-[#e3e3dc]">
-              <h3 className="font-editorial text-lg font-medium text-[#140700]">
-                Why fragmented handoffs stall
-              </h3>
-              <p className="text-sm text-[#5e5855] mt-2 leading-relaxed">
-                Separate brand agencies and freelance developers leave regional businesses with slow templates, unclear pricing, and broken mobile quote forms.
-              </p>
+            <p className="mt-4 text-sm sm:text-base text-[#5e5855] leading-relaxed">
+              Every sprint runs in Windhoek under a written fixed fee, with senior designers and software engineers answering directly on WhatsApp.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3.5">
+              <Link
+                href="/contact"
+                className="collins-btn inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-[#0f766e] text-white text-sm font-medium hover:bg-[#115e59]"
+              >
+                <span>Start a project brief</span>
+                <CollinsArrow direction="right" className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/case-studies"
+                className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full border border-[#d0d0c8] bg-white text-[#140700] text-sm font-medium hover:border-[#140700] transition-colors"
+              >
+                <span>See {CASE_STUDIES.length} case studies</span>
+              </Link>
             </div>
-            <div className="p-5 rounded-2xl bg-white border border-[#e3e3dc]">
-              <h3 className="font-editorial text-lg font-medium text-[#140700]">
-                One senior build cycle
-              </h3>
-              <p className="text-sm text-[#5e5855] mt-2 leading-relaxed">
-                Tangison Technologies CC builds the web infrastructure and private AI tooling while our Windhoek studio shapes messaging, tokens, and identity in one sprint.
-              </p>
-            </div>
-          </div>
+          </MotionReveal>
+
+          <MotionStagger className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <MotionStaggerItem>
+              <div className="p-6 rounded-2xl bg-white border border-[#e3e3dc] h-full">
+                <h3 className="font-editorial text-lg font-medium text-[#140700]">
+                  Why fragmented handoffs stall
+                </h3>
+                <p className="text-sm text-[#5e5855] mt-2 leading-relaxed">
+                  Separate brand agencies and freelance developers leave regional businesses with slow templates, unclear pricing, and broken mobile quote forms.
+                </p>
+              </div>
+            </MotionStaggerItem>
+            <MotionStaggerItem>
+              <div className="p-6 rounded-2xl bg-white border border-[#e3e3dc] h-full">
+                <h3 className="font-editorial text-lg font-medium text-[#140700]">
+                  One senior build cycle
+                </h3>
+                <p className="text-sm text-[#5e5855] mt-2 leading-relaxed">
+                  Tangison Technologies CC builds the web infrastructure and private AI tooling while our Windhoek studio shapes messaging, tokens, and identity in one sprint.
+                </p>
+              </div>
+            </MotionStaggerItem>
+          </MotionStagger>
         </div>
       </section>
 
@@ -172,26 +165,26 @@ export default function HomePage() {
 
         <section className="px-4 sm:px-6 md:px-12 pb-16 sm:pb-24 border-t border-white/10 pt-14 sm:pt-20">
           <div className="max-w-[1280px] mx-auto">
-            <div className="max-w-xl mb-10">
+            <MotionReveal className="max-w-xl mb-10">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-white/70">
                 Delivery process
               </p>
               <h2 className="font-editorial text-2xl sm:text-4xl font-medium tracking-[-0.025em] text-white mt-2">
                 Three clear stages from discovery to handoff.
               </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            </MotionReveal>
+
+            <MotionStagger className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {STUDIO_STEPS.map((item) => (
-                <div
-                  key={item.step}
-                  className="p-6 rounded-2xl bg-white/[0.04] border border-white/12 space-y-2.5"
-                >
-                  <p className="text-xs font-medium text-[#5eead4] tabular-nums">{item.step}</p>
-                  <h3 className="font-editorial text-xl font-medium text-white">{item.title}</h3>
-                  <p className="text-sm text-white/75 leading-relaxed">{item.body}</p>
-                </div>
+                <MotionStaggerItem key={item.step}>
+                  <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/12 space-y-2.5 h-full">
+                    <p className="text-xs font-medium text-[#5eead4] tabular-nums">{item.step}</p>
+                    <h3 className="font-editorial text-xl font-medium text-white">{item.title}</h3>
+                    <p className="text-sm text-white/75 leading-relaxed">{item.body}</p>
+                  </div>
+                </MotionStaggerItem>
               ))}
-            </div>
+            </MotionStagger>
           </div>
         </section>
 
@@ -204,7 +197,7 @@ export default function HomePage() {
       <section className="bg-[#f8f8f7] text-[#140700] py-16 sm:py-24 px-4 sm:px-6 md:px-12">
         <div className="max-w-[1160px] mx-auto space-y-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-4 space-y-4">
+            <MotionReveal className="lg:col-span-4 space-y-4">
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
                 Common questions
               </p>
@@ -221,42 +214,45 @@ export default function HomePage() {
                 <span>Browse all studio FAQs</span>
                 <CollinsArrow direction="right" className="w-4 h-4" />
               </Link>
-            </div>
-            <div className="lg:col-span-8">
+            </MotionReveal>
+
+            <MotionReveal delay={0.08} className="lg:col-span-8">
               <ComponentErrorBoundary sectionLabel="FAQ accordion">
                 <FaqAccordion items={homeFaqs} />
               </ComponentErrorBoundary>
-            </div>
+            </MotionReveal>
           </div>
 
-          <div className="p-8 sm:p-12 rounded-2xl bg-white border border-[#d0d0c8] flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div className="max-w-xl">
-              <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
-                Ready when you are
-              </p>
-              <h2 className="font-editorial text-2xl sm:text-4xl font-medium tracking-[-0.025em] mt-2">
-                Start your sprint or request a free site review.
-              </h2>
-              <p className="text-sm sm:text-base text-[#5e5855] mt-3 leading-relaxed">
-                Planning brackets start at N$ 2,200 for SME Pack launches up to custom private AI infrastructure.
-              </p>
+          <MotionReveal>
+            <div className="p-8 sm:p-12 rounded-2xl bg-white border border-[#d0d0c8] flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div className="max-w-xl">
+                <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
+                  Ready when you are
+                </p>
+                <h2 className="font-editorial text-2xl sm:text-4xl font-medium tracking-[-0.025em] mt-2">
+                  Start your sprint or request a free site review.
+                </h2>
+                <p className="text-sm sm:text-base text-[#5e5855] mt-3 leading-relaxed">
+                  Planning brackets start at N$ 2,200 for SME Pack launches up to custom private AI infrastructure.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+                <Link
+                  href="/contact"
+                  className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#0f766e] text-white text-sm font-medium hover:bg-[#115e59]"
+                >
+                  <span>Start a project brief</span>
+                  <CollinsArrow direction="right" className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/pricing"
+                  className="px-5 py-3 min-h-[44px] inline-flex items-center rounded-full border border-[#d0d0c8] bg-[#f8f8f7] text-sm font-medium text-[#140700] hover:border-[#140700] transition-colors"
+                >
+                  Compare pricing
+                </Link>
+              </div>
             </div>
-            <div className="flex flex-wrap items-center gap-3.5 shrink-0">
-              <Link
-                href="/contact"
-                className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#0f766e] text-white text-sm font-medium hover:bg-[#115e59]"
-              >
-                <span>Start a project brief</span>
-                <CollinsArrow direction="right" className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/pricing"
-                className="px-5 py-3 min-h-[44px] inline-flex items-center rounded-full border border-[#d0d0c8] bg-[#f8f8f7] text-sm font-medium text-[#140700] hover:border-[#140700] transition-colors"
-              >
-                Compare pricing
-              </Link>
-            </div>
-          </div>
+          </MotionReveal>
         </div>
       </section>
     </>

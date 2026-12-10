@@ -48,6 +48,7 @@ import {
   contrastRatio,
   createCookieConsentRecord,
   evaluateHeadroomVisibility,
+  evaluateHeroExpansion,
   evaluateScrollToTopVisibility,
   evaluateSlidingWindowRateLimit,
   filterCaseStudies,
@@ -575,6 +576,22 @@ test('Headroom navbar visibility and Scroll-to-Top visibility rules behave deter
     }),
     false
   );
+});
+
+test('evaluateHeroExpansion interpolates scale from inset 0.80 to full-bleed 1.0 and flattens corner radius', () => {
+  assert.deepEqual(evaluateHeroExpansion(0), { scale: 0.8, borderRadiusPx: 20 });
+  assert.deepEqual(evaluateHeroExpansion(-0.5), { scale: 0.8, borderRadiusPx: 20 });
+
+  const mid = evaluateHeroExpansion(0.2);
+  assert.equal(mid.scale, 0.9);
+  assert.equal(mid.borderRadiusPx, 20);
+
+  const flattening = evaluateHeroExpansion(0.32);
+  assert.equal(flattening.scale, 0.96);
+  assert.equal(flattening.borderRadiusPx, 10);
+
+  assert.deepEqual(evaluateHeroExpansion(0.4), { scale: 1, borderRadiusPx: 0 });
+  assert.deepEqual(evaluateHeroExpansion(1), { scale: 1, borderRadiusPx: 0 });
 });
 
 

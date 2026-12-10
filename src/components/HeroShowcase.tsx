@@ -51,9 +51,9 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ chapters }) => {
       data-reduced-motion={reducedMotion ? 'true' : 'false'}
       role="region"
       aria-label="Studio work previews"
-      className="mt-8 sm:mt-12 w-full rounded-[14px] sm:rounded-[18px] overflow-hidden bg-[#140700] shadow-[0px_21px_13px_0px_rgba(0,0,0,0.06),0px_9px_9px_0px_rgba(0,0,0,0.1)]"
+      className="w-full overflow-hidden bg-[#140700]"
     >
-      <div className="relative aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden">
+      <div className="relative w-full h-[58vw] min-h-[240px] sm:h-[66vh] lg:h-[82vh] max-h-[820px] overflow-hidden">
         {chapters.map((chapter, idx) => {
           const isActive = idx === activeIdx;
           return (
@@ -71,7 +71,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ chapters }) => {
                 height={chapter.height}
                 priority={idx === 0}
                 loading={idx === 0 ? 'eager' : undefined}
-                sizes="(max-width: 768px) 100vw, 1320px"
+                sizes="100vw"
                 className="w-full h-full object-cover"
               />
             </div>

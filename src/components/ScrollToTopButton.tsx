@@ -92,7 +92,7 @@ export const ScrollToTopButton: React.FC = () => {
           transition={{ duration: reducedMotion ? 0.01 : 0.25, ease: EASE_OUT }}
           style={{ willChange: 'transform, opacity' }}
           className={`group fixed right-4 sm:right-6 z-40 w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-[#140700]/92 backdrop-blur-[10px] text-[#f8f8f7] border border-white/15 shadow-[0_8px_24px_rgba(20,7,0,0.22)] hover:bg-[#0f766e] hover:border-[#0f766e] transition-[background-color,border-color,bottom] duration-200 flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f766e] ${
-            bannerOpen ? 'bottom-[176px] sm:bottom-[172px]' : 'bottom-5 sm:bottom-6'
+            bannerOpen ? 'bottom-[196px] sm:bottom-[190px]' : 'bottom-5 sm:bottom-6'
           }`}
         >
           <ArrowUp
