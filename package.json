@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev -p 3000 -H 0.0.0.0",
-    "build": "NODE_ENV=production next build && npx pagefind --site .next/server/app --output-path public/pagefind",
+    "build": "NODE_ENV=production next build && (find .next/server/app -name '*.html' 2>/dev/null | grep -q . && npx pagefind --site .next/server/app --output-path public/pagefind || ([ -d .vercel/output/static ] && npx pagefind --site .vercel/output/static --output-path .vercel/output/static/pagefind) || true)",
     "start": "next start -p 3000 -H 0.0.0.0",
     "clean": "rm -rf .next dist out public/pagefind",
     "lint": "eslint . && tsc --noEmit",
