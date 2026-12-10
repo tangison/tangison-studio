@@ -7,9 +7,9 @@ import { CollinsArrow } from '@/components/CollinsArrow';
 import { ComponentErrorBoundary } from '@/components/ComponentErrorBoundary';
 import { ClientLogoMark } from '@/components/EditorialArtwork';
 import { FaqAccordion } from '@/components/FaqAccordion';
-import { HeroShowcase } from '@/components/HeroShowcase';
 import { HomeCapabilitiesPreview } from '@/components/HomeCapabilitiesPreview';
 import { HomeCasesCarousel } from '@/components/HomeCasesCarousel';
+import { HomeHeroSection } from '@/components/HomeHeroSection';
 import { HomeInsightsPreview } from '@/components/HomeInsightsPreview';
 import { JsonLd } from '@/components/JsonLd';
 import {
@@ -65,66 +65,68 @@ export default function HomePage() {
       />
       <JsonLd data={buildFaqJsonLd(homeFaqs)} />
 
-      {/* 1. Attention: Primary value proposition, CTAs, client roster, studio showcase */}
-      <section className="bg-[#f8f8f7] text-[#140700] pt-24 sm:pt-32 md:pt-40 pb-10 sm:pb-14 px-4 sm:px-6 md:px-12 overflow-x-clip">
-        <div className="max-w-[1440px] mx-auto flex flex-col items-center text-center">
-          <h1 className="font-editorial text-[clamp(36px,6.2vw,74px)] leading-[1.06] tracking-[-0.03em] font-medium text-[#140700] max-w-4xl">
-            Brand systems that ship.
-          </h1>
+      {/* 1. Attention: Primary value proposition, CTAs, client roster, scroll-expanding showcase */}
+      <ComponentErrorBoundary sectionLabel="studio hero">
+        <HomeHeroSection
+          chapters={SHOWREEL_CHAPTERS}
+          headerContent={
+            <>
+              <h1 className="font-editorial text-[clamp(36px,6.2vw,74px)] leading-[1.06] tracking-[-0.03em] font-medium text-[#140700] max-w-4xl">
+                Brand systems that ship.
+              </h1>
 
-          <p className="mt-4 sm:mt-5 text-base sm:text-lg md:text-xl text-[#5e5855] max-w-2xl leading-relaxed">
-            We design brand systems and build production websites or internal AI tools in Windhoek. Every sprint runs on a written fee with senior engineers answering on WhatsApp.
-          </p>
+              <p className="mt-4 sm:mt-5 text-base sm:text-lg md:text-xl text-[#5e5855] max-w-2xl leading-relaxed">
+                We design brand systems and build production websites or internal AI tools in Windhoek. Every sprint runs on a written fee with senior engineers answering on WhatsApp.
+              </p>
 
-          <p className="mt-3 text-[13px] font-medium text-[#5e5855] tabular-nums">
-            BIPA-registered CC · {CASE_STUDIES.length} case studies · 25+ live sites · Replies within 1 business day ·{' '}
-            {JV_HOST.enabled
-              ? `Joint venture with ${TANGISON_CONTACT.oryxName}`
-              : TANGISON_CONTACT.parentName}
-          </p>
+              <p className="mt-3 text-[13px] font-medium text-[#5e5855] tabular-nums">
+                BIPA-registered CC · {CASE_STUDIES.length} case studies · 25+ live sites · Replies within 1 business day ·{' '}
+                {JV_HOST.enabled
+                  ? `Joint venture with ${TANGISON_CONTACT.oryxName}`
+                  : TANGISON_CONTACT.parentName}
+              </p>
 
-          <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              href="/contact"
-              className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#0f766e] text-white text-sm font-medium hover:bg-[#115e59]"
-            >
-              <span>Start a project brief</span>
-              <CollinsArrow direction="right" className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/case-studies"
-              className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full border border-[#140700]/25 bg-white text-[#140700] text-sm font-medium hover:border-[#140700]"
-            >
-              <span>See {CASE_STUDIES.length} case studies</span>
-            </Link>
-          </div>
-
-          <div className="mt-12 sm:mt-16 w-full max-w-4xl">
-            <p className="text-[13px] font-medium text-[#5e5855] mb-5 sm:mb-6">
-              Clients and launches 2025 to 2026
-            </p>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 sm:gap-y-6 gap-x-6 sm:gap-x-8 items-center">
-              {TRUSTED_CLIENTS.map((client) => (
-                <a
-                  key={client.id}
-                  href={client.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${client.name} (${client.sector})`}
-                  title={client.name}
-                  className="group flex items-center justify-center py-2 min-h-[44px]"
+              <div className="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                <Link
+                  href="/contact"
+                  className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#0f766e] text-white text-sm font-medium hover:bg-[#115e59]"
                 >
-                  <ClientLogoMark client={client} />
-                </a>
-              ))}
+                  <span>Start a project brief</span>
+                  <CollinsArrow direction="right" className="w-4 h-4" />
+                </Link>
+                <Link
+                  href="/case-studies"
+                  className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full border border-[#140700]/25 bg-white text-[#140700] text-sm font-medium hover:border-[#140700]"
+                >
+                  <span>See {CASE_STUDIES.length} case studies</span>
+                </Link>
+              </div>
+            </>
+          }
+          clientsContent={
+            <div className="mt-12 sm:mt-16 w-full max-w-4xl">
+              <p className="text-[13px] font-medium text-[#5e5855] mb-5 sm:mb-6">
+                Clients and launches 2025 to 2026
+              </p>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 sm:gap-y-6 gap-x-6 sm:gap-x-8 items-center">
+                {TRUSTED_CLIENTS.map((client) => (
+                  <a
+                    key={client.id}
+                    href={client.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${client.name} (${client.sector})`}
+                    title={client.name}
+                    className="group flex items-center justify-center py-2 min-h-[44px]"
+                  >
+                    <ClientLogoMark client={client} />
+                  </a>
+                ))}
+              </div>
             </div>
-          </div>
-
-          <ComponentErrorBoundary sectionLabel="studio image carousel">
-            <HeroShowcase chapters={SHOWREEL_CHAPTERS} />
-          </ComponentErrorBoundary>
-        </div>
-      </section>
+          }
+        />
+      </ComponentErrorBoundary>
 
       {/* 2. Interest: Clear problem and mechanism section */}
       <section className="bg-[#f8f8f7] text-[#140700] py-12 sm:py-16 px-4 sm:px-6 md:px-12 border-t border-[#d0d0c8]">
@@ -236,7 +238,7 @@ export default function HomePage() {
                 Start your sprint or request a free site review.
               </h2>
               <p className="text-sm sm:text-base text-[#5e5855] mt-3 leading-relaxed">
-                Planning brackets run From N$ 4,500 for focused sprints up to custom private AI infrastructure.
+                Planning brackets start at N$ 2,200 for SME Pack launches up to custom private AI infrastructure.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3.5 shrink-0">

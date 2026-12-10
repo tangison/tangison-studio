@@ -550,4 +550,78 @@ export function getRelatedWorkClients(
     .slice(0, limit);
 }
 
+export function resolvePricingBudgetOption(tierId?: string): string | undefined {
+  if (!tierId) return undefined;
+  const normalized = tierId.trim().toLowerCase();
+  const tier = PRICING_TIERS.find((item) => item.id.toLowerCase() === normalized);
+  if (!tier) return undefined;
+  return `${tier.name}: ${tier.priceLabel}`;
+}
+
+export interface HeadroomInput {
+  scrollY: number;
+  previousScrollY: number;
+  currentlyVisible: boolean;
+  menuOpen?: boolean;
+  searchOpen?: boolean;
+  topThresholdPx?: number;
+  hideThresholdPx?: number;
+  deltaThresholdPx?: number;
+}
+
+export function evaluateHeadroomVisibility({
+  scrollY,
+  previousScrollY,
+  currentlyVisible,
+  menuOpen = false,
+  searchOpen = false,
+  topThresholdPx = 50,
+  hideThresholdPx = 90,
+  deltaThresholdPx = 6,
+}: HeadroomInput): boolean {
+  if (menuOpen || searchOpen) {
+    return true;
+  }
+  if (scrollY < topThresholdPx) {
+    return true;
+  }
+  const delta = scrollY - previousScrollY;
+  if (scrollY >= hideThresholdPx && delta > deltaThresholdPx) {
+    return false;
+  }
+  if (delta < -deltaThresholdPx) {
+    return true;
+  }
+  return currentlyVisible;
+}
+
+export interface ScrollToTopInput {
+  scrollY: number;
+  viewportHeight: number;
+  scrollHeight: number;
+  scrollingUp: boolean;
+  isIdlePaused: boolean;
+  minScrollPx?: number;
+  footerClearancePx?: number;
+}
+
+export function evaluateScrollToTopVisibility({
+  scrollY,
+  viewportHeight,
+  scrollHeight,
+  scrollingUp,
+  isIdlePaused,
+  minScrollPx = 600,
+  footerClearancePx = 220,
+}: ScrollToTopInput): boolean {
+  if (scrollY < minScrollPx) {
+    return false;
+  }
+  const distanceFromBottom = scrollHeight - (scrollY + viewportHeight);
+  if (distanceFromBottom <= footerClearancePx) {
+    return false;
+  }
+  return scrollingUp || isIdlePaused;
+}
+
 export { STUDIO_FAQS };

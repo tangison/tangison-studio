@@ -17,14 +17,14 @@ import { buildWhatsAppUrl } from '@/lib/studioLogic';
 export const metadata = buildPageMetadata({
   title: 'Contact & Start a Project | The Tangison Studio',
   description:
-    'Scope a brand system, software platform, AI workflow, or free site audit in Windhoek West. Starting tiers From N$ 4,500.',
+    'Scope a brand system, software platform, AI workflow, or free site audit in Windhoek West. Starting tiers from N$ 2,200.',
   path: '/contact',
 });
 
 export default async function ContactPage({
   searchParams,
 }: {
-  searchParams: Promise<{ program?: string }>;
+  searchParams: Promise<{ program?: string; tier?: string }>;
 }) {
   const resolved = await searchParams;
 
@@ -36,7 +36,7 @@ export default async function ContactPage({
           type: 'ContactPage',
           name: 'Contact & Start a Project | The Tangison Studio',
           description:
-            'Scope a brand system, software platform, AI workflow, or free site audit in Windhoek West. Starting tiers From N$ 4,500.',
+            'Scope a brand system, software platform, AI workflow, or free site audit in Windhoek West. Starting tiers from N$ 2,200.',
           dateModified: '2026-12-10',
         })}
       />
@@ -70,14 +70,20 @@ export default async function ContactPage({
             Direct work with principals in Windhoek West. Published planning brackets run from{' '}
             <strong className="text-[#140700] font-medium">{PRICING_TIERS[0].priceLabel}</strong>{' '}
             to{' '}
-            <strong className="text-[#140700] font-medium">{PRICING_TIERS[3].priceLabel}</strong>.
+            <strong className="text-[#140700] font-medium">
+              {PRICING_TIERS[PRICING_TIERS.length - 1].priceLabel}
+            </strong>
+            .
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <div className="lg:col-span-8">
             <ComponentErrorBoundary sectionLabel="project brief form">
-              <ContactBriefForm initialProgramSlug={resolved.program} />
+              <ContactBriefForm
+                initialProgramSlug={resolved.program}
+                initialTierSlug={resolved.tier}
+              />
             </ComponentErrorBoundary>
           </div>
 

@@ -23,6 +23,8 @@ export const DESIGN_TOKENS = {
 export interface PricingTier {
   id: string;
   name: string;
+  badge?: string;
+  ctaLabel?: string;
   priceLabel: string;
   cadence: string;
   summary: string;
@@ -35,8 +37,30 @@ export interface PricingTier {
 
 export const PRICING_TIERS: PricingTier[] = [
   {
+    id: 'sme-pack',
+    name: 'SME Pack',
+    badge: 'Starter Pack',
+    ctaLabel: 'Book SME Pack',
+    priceLabel: 'Starting at N$ 2,200',
+    cadence: 'One-time setup · 5 to 7 days',
+    summary:
+      'High-speed static Next.js launch with custom business email and free static hosting configuration.',
+    idealFor:
+      'Small businesses, startups, and solo operators needing a fast, credible web presence.',
+    deliverablesIncluded: [
+      'High-speed static website built with Next.js',
+      'Custom business email setup',
+      'Free static hosting configuration & deployment',
+      'Mobile-first layout and direct WhatsApp inquiry link',
+    ],
+    supportSla: '7-day launch support window',
+    revisionRounds: '1 scheduled review round',
+    sourceOwnership: 'Full handoff of domain config and repo',
+  },
+  {
     id: 'foundation',
     name: 'Foundation / Sprint',
+    ctaLabel: 'Scope this tier',
     priceLabel: 'From N$ 4,500',
     cadence: '1 to 2 weeks',
     summary: 'Positioning review paired with targeted visual updates or a focused single-page launch.',
@@ -54,6 +78,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'growth',
     name: 'Growth / Full Build',
+    ctaLabel: 'Scope this tier',
     priceLabel: 'From N$ 10,500',
     cadence: '3 to 5 weeks',
     summary: 'Complete visual identity paired with a multi-page website and direct WhatsApp lead routing.',
@@ -71,6 +96,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'scale',
     name: 'Scale / Platform',
+    ctaLabel: 'Scope this tier',
     priceLabel: 'From N$ 24,000',
     cadence: '5 to 8 weeks',
     summary: 'Custom client portals, booking flows, and reusable interface modules.',
@@ -88,6 +114,7 @@ export const PRICING_TIERS: PricingTier[] = [
   {
     id: 'enterprise',
     name: 'Enterprise / Custom Systems',
+    ctaLabel: 'Scope this tier',
     priceLabel: 'From N$ 45,000+',
     cadence: '8+ weeks',
     summary: 'Private AI servers and internal document search connected to custom web software.',
@@ -106,6 +133,7 @@ export const PRICING_TIERS: PricingTier[] = [
 
 export interface PricingMatrixRow {
   specification: string;
+  smePack: string;
   foundation: string;
   growth: string;
   scale: string;
@@ -115,6 +143,7 @@ export interface PricingMatrixRow {
 export const PRICING_SPEC_MATRIX: PricingMatrixRow[] = [
   {
     specification: 'Typical launch timeline',
+    smePack: '5 to 7 days',
     foundation: '1 to 2 weeks',
     growth: '3 to 5 weeks',
     scale: '5 to 8 weeks',
@@ -122,13 +151,15 @@ export const PRICING_SPEC_MATRIX: PricingMatrixRow[] = [
   },
   {
     specification: 'Custom visual identity & tokens',
+    smePack: 'Clean starter styling',
     foundation: 'Targeted refresh',
     growth: 'Full system',
     scale: 'Multi-brand tokens',
     enterprise: 'Full system & docs',
   },
   {
-    specification: 'Architecture & SEO setup',
+    specification: 'Hosting & business email',
+    smePack: 'Free static hosting + email',
     foundation: 'Metadata & sitemap',
     growth: 'Full JSON-LD & speed pass',
     scale: 'Full index & search',
@@ -136,6 +167,7 @@ export const PRICING_SPEC_MATRIX: PricingMatrixRow[] = [
   },
   {
     specification: 'Lead & workflow routing',
+    smePack: 'WhatsApp direct',
     foundation: 'WhatsApp direct',
     growth: 'Validated brief + WhatsApp',
     scale: 'Custom portals & APIs',
@@ -143,6 +175,7 @@ export const PRICING_SPEC_MATRIX: PricingMatrixRow[] = [
   },
   {
     specification: 'Post-launch defect warranty',
+    smePack: '7 calendar days',
     foundation: '14 calendar days',
     growth: '14 calendar days',
     scale: '30 calendar days',
@@ -150,6 +183,7 @@ export const PRICING_SPEC_MATRIX: PricingMatrixRow[] = [
   },
   {
     specification: 'Full code & asset ownership',
+    smePack: 'Yes',
     foundation: 'Yes',
     growth: 'Yes',
     scale: 'Yes',
@@ -170,7 +204,7 @@ export const STUDIO_FAQS: FaqEntry[] = [
     category: 'Pricing & Billing',
     question: 'How much does a brand system or website build cost in Namibia?',
     answer:
-      'Foundation sprints start From N$ 4,500, multi-page full builds start From N$ 10,500, custom platforms start From N$ 24,000, and private AI systems start From N$ 45,000+. Exact fixed fees are confirmed in writing after a scoping call.',
+      'The SME Pack starts at N$ 2,200 (one-time setup), Foundation sprints start From N$ 4,500, multi-page full builds start From N$ 10,500, custom platforms start From N$ 24,000, and private AI systems start From N$ 45,000+. Exact fixed fees are confirmed in writing after a scoping call.',
   },
   {
     id: 'faq-payment-milestones',
@@ -895,7 +929,7 @@ export function buildPricingCatalogJsonLd() {
     '@id': `${SITE_URL}/pricing#catalog`,
     name: 'The Tangison Studio Scope & Investment Tiers',
     description:
-      'Indicative starting scopes in Namibian Dollars from Foundation sprints through Enterprise private AI systems.',
+      'Indicative starting scopes in Namibian Dollars from SME Pack launches (N$ 2,200) through Enterprise private AI systems.',
     url: `${SITE_URL}/pricing`,
     provider: { '@id': `${SITE_URL}/#organization` },
     itemListElement: PRICING_TIERS.map((tier, idx) => ({

@@ -9,6 +9,7 @@ import {
 import { CollinsArrow } from '@/components/CollinsArrow';
 import { ComponentErrorBoundary } from '@/components/ComponentErrorBoundary';
 import { JsonLd } from '@/components/JsonLd';
+import { PricingTiersGrid } from '@/components/PricingTiersGrid';
 import { ProgramsSearchList } from '@/components/ProgramsSearchList';
 import {
   PRICING_TIERS,
@@ -21,7 +22,7 @@ import {
 export const metadata = buildPageMetadata({
   title: 'Capabilities & Pricing | The Tangison Studio',
   description:
-    'Eleven modular capabilities spanning brand identity, web software, and private AI. Starting brackets From N$ 4,500 in Windhoek, Namibia.',
+    'Eleven modular capabilities spanning brand identity, web software, and private AI. Starting brackets from N$ 2,200 in Windhoek, Namibia.',
   path: '/programs',
 });
 
@@ -84,31 +85,10 @@ export default async function ProgramsPage({
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {PRICING_TIERS.map((tier) => (
-              <div
-                key={tier.id}
-                className="rounded-2xl bg-white border border-[#e3e3dc] p-5 sm:p-6 flex flex-col justify-between"
-              >
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#5e5855]">
-                    {tier.cadence}
-                  </p>
-                  <h3 className="font-editorial text-xl font-medium text-[#140700] mt-2">
-                    {tier.name}
-                  </h3>
-                  <p className="font-editorial text-2xl sm:text-[26px] font-semibold text-[#0f766e] mt-3 tabular-nums">
-                    {tier.priceLabel}
-                  </p>
-                  <p className="text-sm text-[#140700]/85 mt-3 leading-relaxed">
-                    {tier.summary}
-                  </p>
-                </div>
-                <p className="text-xs text-[#5e5855] mt-5 pt-4 border-t border-[#e3e3dc]">
-                  For: {tier.idealFor}
-                </p>
-              </div>
-            ))}
+          <div className="mt-8">
+            <ComponentErrorBoundary sectionLabel="pricing tiers">
+              <PricingTiersGrid tiers={PRICING_TIERS} compact />
+            </ComponentErrorBoundary>
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">

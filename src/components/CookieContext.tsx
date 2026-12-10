@@ -13,6 +13,7 @@ type StoredConsentState = CookieConsentDecision | 'none' | 'ssr';
 
 interface CookieContextValue {
   decision: CookieConsentDecision | null;
+  bannerOpen: boolean;
   updateDecision: (decision: CookieConsentDecision) => void;
   openPreferences: () => void;
 }
@@ -21,6 +22,7 @@ const COOKIE_CONSENT_EVENT = 'tangison-cookie-consent';
 
 const CookieContext = createContext<CookieContextValue>({
   decision: null,
+  bannerOpen: false,
   updateDecision: () => {},
   openPreferences: () => {},
 });
@@ -85,7 +87,7 @@ export function CookieProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <CookieContext.Provider value={{ decision, updateDecision, openPreferences }}>
+    <CookieContext.Provider value={{ decision, bannerOpen, updateDecision, openPreferences }}>
       {children}
       {bannerOpen && (
         <aside

@@ -47,6 +47,8 @@ import {
   clampScrollOffset,
   contrastRatio,
   createCookieConsentRecord,
+  evaluateHeadroomVisibility,
+  evaluateScrollToTopVisibility,
   evaluateSlidingWindowRateLimit,
   filterCaseStudies,
   filterFaqs,
@@ -64,6 +66,7 @@ import {
   isLargeBentoTile,
   paginateItems,
   parseCookieConsentRecord,
+  resolvePricingBudgetOption,
   sanitizeContactText,
   sortWorkByVisualStrength,
   validateAuditInput,
@@ -93,17 +96,26 @@ test('WCAG AA contrast tokens pass 4.5:1 on Warm Paper and white-on-teal', () =>
   assert.ok(contrastRatio(DESIGN_TOKENS.espressoInk, DESIGN_TOKENS.warmPaper) >= 15);
 });
 
-test('All pricing brackets use clean From N$ phrasing with zero bare < characters', () => {
-  assert.equal(PRICING_TIERS.length, 4);
+test('All pricing brackets use clean N$ phrasing with SME Pack starter tier and zero bare < characters', () => {
+  assert.equal(PRICING_TIERS.length, 5);
   assert.deepEqual(
     PRICING_TIERS.map((t) => t.priceLabel),
-    ['From N$ 4,500', 'From N$ 10,500', 'From N$ 24,000', 'From N$ 45,000+']
+    ['Starting at N$ 2,200', 'From N$ 4,500', 'From N$ 10,500', 'From N$ 24,000', 'From N$ 45,000+']
   );
+  const smePack = PRICING_TIERS[0];
+  assert.equal(smePack.id, 'sme-pack');
+  assert.equal(smePack.name, 'SME Pack');
+  assert.equal(smePack.badge, 'Starter Pack');
+  assert.equal(smePack.ctaLabel, 'Book SME Pack');
+  assert.equal(smePack.deliverablesIncluded.length, 4);
   assert.ok(PRICING_TIERS.every((t) => !t.priceLabel.includes('<') && !t.summary.includes('<')));
   assert.ok(PRICING_TIERS.every((t) => t.deliverablesIncluded.length >= 4 && t.supportSla.length > 0));
   assert.ok(PRICING_SPEC_MATRIX.length >= 6);
+  assert.ok(PRICING_SPEC_MATRIX.every((row) => row.smePack.length > 0));
   assert.ok(BRIEF_BUDGET_OPTIONS.every((opt) => !opt.includes('<')));
   assert.ok(PROGRAM_FAQS.every((f) => !f.answer.includes('<') && !f.question.includes('<')));
+  assert.equal(resolvePricingBudgetOption('sme-pack'), 'SME Pack: Starting at N$ 2,200');
+  assert.equal(resolvePricingBudgetOption('unknown-tier'), undefined);
 });
 
 test('Case studies enforce Withheld — reference on file outcomes, null quotes, and exact 960x676 WebP paths', () => {
@@ -424,7 +436,8 @@ test('Schema.org JSON-LD builders emit valid, accurate entities without deprecat
   const pricing = buildPricingCatalogJsonLd();
   assert.equal(pricing.itemListElement.length, PRICING_TIERS.length);
   assert.equal(pricing.itemListElement[0].priceSpecification.priceCurrency, 'NAD');
-  assert.equal(pricing.itemListElement[0].priceSpecification.minPrice, 4500);
+  assert.equal(pricing.itemListElement[0].priceSpecification.minPrice, 2200);
+  assert.equal(pricing.itemListElement[1].priceSpecification.minPrice, 4500);
 
   const manifest = readWorkManifest();
   const workCollection = buildCaseStudiesCollectionJsonLd(manifest.clients);
@@ -475,4 +488,93 @@ test('formatMetaDescription produces clean 120-160 character SEO descriptions ac
     assert.ok(desc.length >= 115 && desc.length <= 160, `Insight ${s.slug} desc length ${desc.length}`);
   }
 });
+
+test('Headroom navbar visibility and Scroll-to-Top visibility rules behave deterministically', () => {
+  // Top of page: always visible
+  assert.equal(
+    evaluateHeadroomVisibility({ scrollY: 30, previousScrollY: 80, currentlyVisible: false }),
+    true
+  );
+  // Downward scroll past hide threshold (90px) hides navbar
+  assert.equal(
+    evaluateHeadroomVisibility({ scrollY: 160, previousScrollY: 120, currentlyVisible: true }),
+    false
+  );
+  // Slight downward jitter <= 6px preserves current visibility
+  assert.equal(
+    evaluateHeadroomVisibility({ scrollY: 163, previousScrollY: 160, currentlyVisible: true }),
+    true
+  );
+  // Upward scroll reveals navbar immediately
+  assert.equal(
+    evaluateHeadroomVisibility({ scrollY: 140, previousScrollY: 160, currentlyVisible: false }),
+    true
+  );
+  // Open menu or search dialog locks navbar visible
+  assert.equal(
+    evaluateHeadroomVisibility({
+      scrollY: 320,
+      previousScrollY: 100,
+      currentlyVisible: false,
+      menuOpen: true,
+    }),
+    true
+  );
+
+  // Scroll-to-Top hidden in hero (< 600px)
+  assert.equal(
+    evaluateScrollToTopVisibility({
+      scrollY: 450,
+      viewportHeight: 900,
+      scrollHeight: 4000,
+      scrollingUp: true,
+      isIdlePaused: true,
+    }),
+    false
+  );
+  // Scroll-to-Top visible mid-page on idle pause or upward scroll
+  assert.equal(
+    evaluateScrollToTopVisibility({
+      scrollY: 1100,
+      viewportHeight: 900,
+      scrollHeight: 4000,
+      scrollingUp: false,
+      isIdlePaused: true,
+    }),
+    true
+  );
+  assert.equal(
+    evaluateScrollToTopVisibility({
+      scrollY: 1100,
+      viewportHeight: 900,
+      scrollHeight: 4000,
+      scrollingUp: true,
+      isIdlePaused: false,
+    }),
+    true
+  );
+  // Scroll-to-Top hidden while actively scrolling downward
+  assert.equal(
+    evaluateScrollToTopVisibility({
+      scrollY: 1100,
+      viewportHeight: 900,
+      scrollHeight: 4000,
+      scrollingUp: false,
+      isIdlePaused: false,
+    }),
+    false
+  );
+  // Scroll-to-Top hides near footer clearance
+  assert.equal(
+    evaluateScrollToTopVisibility({
+      scrollY: 3000,
+      viewportHeight: 900,
+      scrollHeight: 4000,
+      scrollingUp: true,
+      isIdlePaused: true,
+    }),
+    false
+  );
+});
+
 

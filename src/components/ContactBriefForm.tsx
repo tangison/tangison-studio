@@ -11,6 +11,7 @@ import {
   ProjectBriefInput,
   buildBriefWhatsAppSummary,
   buildWhatsAppUrl,
+  resolvePricingBudgetOption,
   validateAuditInput,
   validateProjectBrief,
 } from '@/lib/studioLogic';
@@ -18,18 +19,23 @@ import { CollinsArrow } from './CollinsArrow';
 
 interface ContactBriefFormProps {
   initialProgramSlug?: string;
+  initialTierSlug?: string;
 }
 
-export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({ initialProgramSlug }) => {
+export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
+  initialProgramSlug,
+  initialTierSlug,
+}) => {
   const defaultProgram =
     PROGRAMS.find((p) => p.slug === initialProgramSlug)?.slug ?? PROGRAMS[3].slug;
+  const defaultBudget = resolvePricingBudgetOption(initialTierSlug) ?? BRIEF_BUDGET_OPTIONS[1];
 
   const [form, setForm] = useState<ProjectBriefInput>({
     name: '',
     email: '',
     organization: '',
     projectType: defaultProgram,
-    budget: BRIEF_BUDGET_OPTIONS[1],
+    budget: defaultBudget,
     message: '',
   });
   const [companyFax, setCompanyFax] = useState('');

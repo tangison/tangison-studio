@@ -1,10 +1,9 @@
 import React from 'react';
 import Link from 'next/link';
-import { Check } from 'lucide-react';
-import { CollinsArrow } from '@/components/CollinsArrow';
 import { ComponentErrorBoundary } from '@/components/ComponentErrorBoundary';
 import { FaqAccordion } from '@/components/FaqAccordion';
 import { JsonLd } from '@/components/JsonLd';
+import { PricingTiersGrid } from '@/components/PricingTiersGrid';
 import {
   PRICING_SPEC_MATRIX,
   PRICING_TIERS,
@@ -19,7 +18,7 @@ import {
 export const metadata = buildPageMetadata({
   title: 'Pricing & Scope Tiers | The Tangison Studio',
   description:
-    'Transparent starting brackets in Namibian Dollars: From N$ 4,500 sprints, From N$ 10,500 full builds, and custom enterprise AI platforms.',
+    'Transparent starting brackets in Namibian Dollars: SME Pack Starting at N$ 2,200, From N$ 4,500 sprints, From N$ 10,500 full builds, and AI platforms.',
   path: '/pricing',
 });
 
@@ -35,7 +34,7 @@ export default function PricingPage() {
           path: '/pricing',
           name: 'Pricing & Scope Tiers | The Tangison Studio',
           description:
-            'Transparent starting brackets in Namibian Dollars: From N$ 4,500 sprints, From N$ 10,500 full builds, and custom enterprise AI platforms.',
+            'Transparent starting brackets in Namibian Dollars: SME Pack Starting at N$ 2,200, From N$ 4,500 sprints, From N$ 10,500 full builds, and AI platforms.',
           dateModified: '2026-12-10',
         })}
       />
@@ -72,57 +71,10 @@ export default function PricingPage() {
         </div>
 
         {/* Tier Cards */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {PRICING_TIERS.map((tier) => (
-            <div
-              key={tier.id}
-              className="rounded-2xl bg-white border border-[#e3e3dc] p-6 flex flex-col justify-between gap-6"
-            >
-              <div className="space-y-4">
-                <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#5e5855]">
-                    {tier.cadence}
-                  </p>
-                  <h2 className="font-editorial text-xl font-medium text-[#140700] mt-1.5">
-                    {tier.name}
-                  </h2>
-                  <p className="font-editorial text-2xl sm:text-[26px] font-semibold text-[#0f766e] mt-3 tabular-nums">
-                    {tier.priceLabel}
-                  </p>
-                  <p className="text-sm text-[#5e5855] mt-2 leading-relaxed">{tier.summary}</p>
-                </div>
-
-                <ul className="space-y-2 pt-3 border-t border-[#e3e3dc] text-xs text-[#140700]/90">
-                  {tier.deliverablesIncluded.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <Check className="w-3.5 h-3.5 text-[#0f766e] shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="space-y-4 pt-4 border-t border-[#e3e3dc]">
-                <dl className="space-y-1 text-xs">
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-[#5e5855]">Warranty</dt>
-                    <dd className="font-medium text-[#140700] text-right">{tier.supportSla}</dd>
-                  </div>
-                  <div className="flex justify-between gap-2">
-                    <dt className="text-[#5e5855]">Reviews</dt>
-                    <dd className="font-medium text-[#140700] text-right">{tier.revisionRounds}</dd>
-                  </div>
-                </dl>
-                <Link
-                  href="/contact"
-                  className="collins-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full bg-[#140700] text-white text-xs font-medium hover:bg-[#0f766e]"
-                >
-                  <span>Scope this tier</span>
-                  <CollinsArrow direction="right" className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            </div>
-          ))}
+        <div className="mt-10">
+          <ComponentErrorBoundary sectionLabel="pricing tiers">
+            <PricingTiersGrid tiers={PRICING_TIERS} />
+          </ComponentErrorBoundary>
         </div>
 
         {/* Comparison Table */}
@@ -135,18 +87,19 @@ export default function PricingPage() {
               Scope specification comparison
             </h2>
             <p className="text-sm text-[#5e5855] mt-2">
-              Standard deliverables and post-launch commitments included across all four tiers.
+              Standard deliverables and post-launch commitments included across all five tiers.
             </p>
           </div>
 
           <div className="overflow-x-auto rounded-2xl border border-[#e3e3dc] bg-white">
-            <table className="w-full min-w-[680px] text-left border-collapse text-sm">
+            <table className="w-full min-w-[780px] text-left border-collapse text-sm">
               <caption className="sr-only">
-                Comparison of studio investment brackets from Foundation to Enterprise
+                Comparison of studio investment brackets from SME Pack to Enterprise
               </caption>
               <thead>
                 <tr className="border-b border-[#d0d0c8] bg-[#f8f8f7] text-xs font-medium text-[#5e5855]">
                   <th scope="col" className="py-3.5 px-4">Specification</th>
+                  <th scope="col" className="py-3.5 px-4 text-[#0f766e]">SME Pack</th>
                   <th scope="col" className="py-3.5 px-4">Foundation</th>
                   <th scope="col" className="py-3.5 px-4">Growth</th>
                   <th scope="col" className="py-3.5 px-4">Scale</th>
@@ -159,6 +112,7 @@ export default function PricingPage() {
                     <th scope="row" className="py-3.5 px-4 font-medium text-[#140700]">
                       {row.specification}
                     </th>
+                    <td className="py-3.5 px-4 text-[#140700] font-medium">{row.smePack}</td>
                     <td className="py-3.5 px-4 text-[#5e5855]">{row.foundation}</td>
                     <td className="py-3.5 px-4 text-[#5e5855]">{row.growth}</td>
                     <td className="py-3.5 px-4 text-[#5e5855]">{row.scale}</td>

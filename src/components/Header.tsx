@@ -3,9 +3,16 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from 'framer-motion';
 import { Search, X } from 'lucide-react';
 import { INSIGHT_STORIES } from '@/content/insights';
 import { TANGISON_CONTACT } from '@/lib/site';
+import { evaluateHeadroomVisibility } from '@/lib/studioLogic';
 import { CollinsArrow } from './CollinsArrow';
 import { StoryArtwork } from './EditorialArtwork';
 import { SearchDialog } from './SearchDialog';
@@ -14,6 +21,7 @@ import { WhatsAppStarter } from './WhatsAppStarter';
 export const Header: React.FC = () => {
   const pathname = usePathname() || '/';
   const [scrolled, setScrolled] = useState(false);
+  const [navVisible, setNavVisible] = useState(true);
   const [inDarkSection, setInDarkSection] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -23,10 +31,31 @@ export const Header: React.FC = () => {
   const menuDialogRef = useRef<HTMLDivElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
   const wasMenuOpenRef = useRef(false);
+  const prevScrollYRef = useRef(0);
+  const navVisibleRef = useRef(true);
 
+  const reducedMotion = useReducedMotion();
+  const { scrollY } = useScroll();
   const routeIsDark = pathname.startsWith('/case-studies');
 
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    const nextVisible = evaluateHeadroomVisibility({
+      scrollY: latest,
+      previousScrollY: prevScrollYRef.current,
+      currentlyVisible: navVisibleRef.current,
+      menuOpen,
+      searchOpen,
+    });
+    prevScrollYRef.current = latest;
+    if (nextVisible !== navVisibleRef.current) {
+      navVisibleRef.current = nextVisible;
+      setNavVisible(nextVisible);
+    }
+  });
+
   useEffect(() => {
+    prevScrollYRef.current = typeof window !== 'undefined' ? window.scrollY : 0;
+
     const onScroll = () => {
       setScrolled(window.scrollY > 16);
       const darkEls = document.querySelectorAll('[data-surface="dark-band"]');
@@ -37,7 +66,11 @@ export const Header: React.FC = () => {
       setInDarkSection(overlapsDark);
     };
 
-    const rafId = window.requestAnimationFrame(onScroll);
+    const rafId = window.requestAnimationFrame(() => {
+      navVisibleRef.current = true;
+      setNavVisible(true);
+      onScroll();
+    });
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.cancelAnimationFrame(rafId);
@@ -94,10 +127,10 @@ export const Header: React.FC = () => {
 
   const surfaceClass = isDark
     ? scrolled
-      ? 'bg-[#140700]/94 backdrop-blur-md border-b border-white/12'
+      ? 'bg-[#140700]/92 backdrop-blur-[12px] border-b border-white/12'
       : 'bg-[#140700]/82 backdrop-blur-sm border-b border-transparent'
     : scrolled
-    ? 'bg-[#f8f8f7]/95 backdrop-blur-md border-b border-[#e3e3dc]'
+    ? 'bg-[#f8f8f7]/90 backdrop-blur-[12px] border-b border-[#e3e3dc]'
     : 'bg-transparent border-b border-transparent';
 
   const navLinkClass = (active: boolean) =>
@@ -110,12 +143,22 @@ export const Header: React.FC = () => {
     }`;
 
   const featuredStories = INSIGHT_STORIES.slice(0, 3);
+  const headerShown = navVisible || menuOpen || searchOpen;
 
   return (
     <>
-      <header
+      <motion.header
+        data-testid="site-header"
+        data-nav-visible={headerShown ? 'true' : 'false'}
         aria-hidden={menuOpen || undefined}
+        initial={false}
+        animate={{ y: headerShown ? 0 : '-100%' }}
+        transition={{
+          duration: reducedMotion ? 0.01 : 0.35,
+          ease: [0.22, 1, 0.36, 1],
+        }}
         style={{
+          willChange: 'transform',
           transition:
             'background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1)',
         }}
@@ -215,7 +258,7 @@ export const Header: React.FC = () => {
             </button>
           </div>
         </div>
-      </header>
+      </motion.header>
 
       {menuOpen && (
         <div

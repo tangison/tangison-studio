@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { OfflineBanner } from '@/components/OfflineBanner';
+import { ScrollToTopButton } from '@/components/ScrollToTopButton';
 import {
   OG_IMAGE_ALT,
   OG_IMAGE_PATH,
@@ -64,7 +65,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
       <body className="font-sans min-h-screen bg-[#f8f8f7] text-[#140700] antialiased selection:bg-[#0f766e] selection:text-white">
         <a
           href="#main-content"
@@ -79,6 +80,7 @@ export default function RootLayout({
           <Header />
           <OfflineBanner />
           <main id="main-content">{children}</main>
+          <ScrollToTopButton />
           <Footer />
         </CookieProvider>
 
