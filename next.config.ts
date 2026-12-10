@@ -14,14 +14,35 @@ const CONTENT_SECURITY_POLICY = [
   "upgrade-insecure-requests",
 ].join('; ');
 
-const SECURITY_HEADERS = [
-  { key: 'Content-Security-Policy', value: CONTENT_SECURITY_POLICY },
-  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
-  { key: 'X-Content-Type-Options', value: 'nosniff' },
-  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
-];
+const isDev = process.env.NODE_ENV === 'development';
+
+const DEV_CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://va.vercel-scripts.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "img-src 'self' data: https://images.unsplash.com https:",
+  "connect-src 'self' ws: wss: https://va.vercel-scripts.com https://vitals.vercel-insights.com",
+  "base-uri 'self'",
+  "form-action 'self' https://wa.me mailto:",
+  "object-src 'none'",
+].join('; ');
+
+const SECURITY_HEADERS = isDev
+  ? [
+      { key: 'Content-Security-Policy', value: DEV_CONTENT_SECURITY_POLICY },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+    ]
+  : [
+      { key: 'Content-Security-Policy', value: CONTENT_SECURITY_POLICY },
+      { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+      { key: 'X-Content-Type-Options', value: 'nosniff' },
+      { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+      { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+      { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+    ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
