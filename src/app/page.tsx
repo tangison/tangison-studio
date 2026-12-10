@@ -20,6 +20,7 @@ import {
   TRUSTED_CLIENTS,
   buildFaqJsonLd,
   buildPageMetadata,
+  buildWebPageJsonLd,
 } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
@@ -53,6 +54,15 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path: '/',
+          name: 'The Tangison Studio: Brand Systems, Platforms & AI',
+          description:
+            'Design and web engineering built in Windhoek under written fixed fees. Official joint venture of Tangison Technologies and Oryx Institute.',
+          dateModified: '2026-12-10',
+        })}
+      />
       <JsonLd data={buildFaqJsonLd(homeFaqs)} />
 
       {/* 1. Attention: Primary value proposition, CTAs, client roster, studio showcase */}

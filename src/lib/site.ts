@@ -240,8 +240,8 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     role: 'Managing Principal, Engineering & Infrastructure',
     entity: 'Tangison Technologies CC',
     bio: 'Leads software architecture, private AI server deployments, and technical vendor onboarding for commercial and public-sector builds in Windhoek.',
-    imageUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=80',
-    alt: 'Portrait of software engineering principal in studio workspace',
+    imageUrl: '/images/studio/staff-tangeni-shilongo.webp',
+    alt: 'Tangeni Shilongo, Managing Principal of Engineering at Tangison Technologies CC in Windhoek studio',
   },
   {
     id: 'design-systems-lead',
@@ -249,8 +249,8 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     role: 'Head of Brand Systems & Accessibility',
     entity: 'The Tangison Studio',
     bio: 'Directs typography, visual identity systems, and WCAG 2.1 AA interface audits across hospitality, fintech, and industrial platforms.',
-    imageUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80',
-    alt: 'Portrait of brand design and accessibility lead in studio office',
+    imageUrl: '/images/studio/staff-ndapewa-shikongo.webp',
+    alt: 'Ndapewa Shikongo, Head of Brand Systems and Accessibility at The Tangison Studio',
   },
   {
     id: 'oryx-research-director',
@@ -258,8 +258,8 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     role: 'Director of Applied Research & Training',
     entity: 'Oryx Institute',
     bio: 'Coordinates joint polytechnic student cohorts, production code reviews, and applied AI workshops across Windhoek.',
-    imageUrl: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80',
-    alt: 'Portrait of applied research director at Oryx Institute',
+    imageUrl: '/images/studio/staff-selma-amupanda.webp',
+    alt: 'Selma Amupanda, Director of Applied Research and Training at Oryx Institute',
   },
 ];
 
@@ -525,63 +525,154 @@ export function getSameAsUrls(): string[] {
   return urls;
 }
 
+export function formatMetaDescription(primary: string, context?: string): string {
+  const cleanPrimary = primary.replace(/\s+/g, ' ').trim();
+  const cleanContext = context?.replace(/\s+/g, ' ').trim() ?? '';
+
+  if (cleanPrimary.length >= 120 && cleanPrimary.length <= 160) {
+    return cleanPrimary;
+  }
+
+  let combined = cleanPrimary;
+  if (cleanPrimary.length < 120 && cleanContext) {
+    const joiner = /[.!?]$/.test(cleanPrimary) ? ' ' : '. ';
+    combined = `${cleanPrimary}${joiner}${cleanContext}`;
+  }
+
+  if (combined.length <= 160) {
+    return combined;
+  }
+
+  const sliced = combined.slice(0, 157);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const trimmed = lastSpace > 100 ? sliced.slice(0, lastSpace) : sliced;
+  return `${trimmed.replace(/[,:;.\s]+$/, '')}.`;
+}
+
 export function buildPageMetadata(options: {
   title: string;
   description: string;
   path: string;
   type?: 'website' | 'article';
   noindex?: boolean;
+  imageUrl?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
+  publishedTime?: string;
+  modifiedTime?: string;
+  authors?: string[];
+  section?: string;
+  tags?: string[];
 }): Metadata {
   const canonicalUrl = options.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${options.path}`;
+  const resolvedPath = options.imageUrl ?? OG_IMAGE_PATH;
+  const resolvedImageUrl = resolvedPath.startsWith('http')
+    ? resolvedPath
+    : `${SITE_URL}${resolvedPath}`;
+  const resolvedAlt = options.imageAlt ?? OG_IMAGE_ALT;
+  const resolvedWidth = options.imageWidth ?? (options.imageUrl ? 1280 : 1200);
+  const resolvedHeight = options.imageHeight ?? (options.imageUrl ? 800 : 630);
+  const resolvedDescription = formatMetaDescription(options.description);
+
   return {
     title: options.title,
-    description: options.description,
+    description: resolvedDescription,
     alternates: {
       canonical: canonicalUrl,
     },
     robots: options.noindex
-      ? { index: false, follow: false }
-      : { index: true, follow: true },
+      ? {
+          index: false,
+          follow: false,
+          googleBot: {
+            index: false,
+            follow: false,
+          },
+        }
+      : {
+          index: true,
+          follow: true,
+          googleBot: {
+            index: true,
+            follow: true,
+            'max-image-preview': 'large',
+            'max-snippet': -1,
+            'max-video-preview': -1,
+          },
+        },
     openGraph: {
       title: options.title,
-      description: options.description,
+      description: resolvedDescription,
       url: canonicalUrl,
       siteName: STUDIO_NAME,
       locale: 'en_NA',
       type: options.type ?? 'website',
+      ...(options.type === 'article'
+        ? {
+            publishedTime: options.publishedTime,
+            modifiedTime: options.modifiedTime,
+            authors: options.authors,
+            section: options.section,
+            tags: options.tags,
+          }
+        : {}),
       images: [
         {
-          url: `${SITE_URL}${OG_IMAGE_PATH}`,
-          width: 1200,
-          height: 630,
-          alt: OG_IMAGE_ALT,
+          url: resolvedImageUrl,
+          width: resolvedWidth,
+          height: resolvedHeight,
+          alt: resolvedAlt,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
       title: options.title,
-      description: options.description,
+      description: resolvedDescription,
       images: [
         {
-          url: `${SITE_URL}${OG_IMAGE_PATH}`,
-          alt: OG_IMAGE_ALT,
+          url: resolvedImageUrl,
+          alt: resolvedAlt,
         },
       ],
     },
   };
 }
 
-export function buildOrganizationJsonLd() {
+export function buildOrganizationJsonLd(includeContext = true) {
   return {
-    '@context': 'https://schema.org',
+    ...(includeContext ? { '@context': 'https://schema.org' } : {}),
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
     name: STUDIO_NAME,
+    alternateName: 'Tangison Studio',
+    legalName: TANGISON_CONTACT.parentName,
     url: `${SITE_URL}/`,
-    logo: `${SITE_URL}/icon-512.png`,
+    description:
+      'Design and software engineering studio in Windhoek West building brand systems, web platforms, and private AI workflows.',
+    logo: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+    image: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}${OG_IMAGE_PATH}`,
+      width: 1200,
+      height: 630,
+    },
     email: TANGISON_CONTACT.email,
+    telephone: '+264853411522',
     sameAs: getSameAsUrls(),
+    knowsAbout: [
+      'Brand Identity Systems',
+      'Next.js Web Engineering',
+      'Custom Client Portals',
+      'Private AI Infrastructure',
+      'WCAG 2.1 AA Accessibility',
+    ],
     parentOrganization: [
       {
         '@type': 'Organization',
@@ -598,6 +689,7 @@ export function buildOrganizationJsonLd() {
       '@type': 'PostalAddress',
       streetAddress: TANGISON_CONTACT.streetAddress,
       addressLocality: TANGISON_CONTACT.city,
+      addressRegion: 'Khomas',
       addressCountry: TANGISON_CONTACT.countryCode,
     },
     contactPoint: {
@@ -611,20 +703,58 @@ export function buildOrganizationJsonLd() {
   };
 }
 
-export function buildWebsiteJsonLd() {
+export function buildWebsiteJsonLd(includeContext = true) {
   return {
-    '@context': 'https://schema.org',
+    ...(includeContext ? { '@context': 'https://schema.org' } : {}),
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     url: `${SITE_URL}/`,
     name: STUDIO_NAME,
+    alternateName: 'Tangison Studio',
+    description:
+      'Brand systems, web software, and private AI engineering in Windhoek by Tangison Technologies and Oryx Institute.',
     publisher: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'en-NA',
-    dateModified: '2026-12-08',
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${SITE_URL}/programs?q={search_term_string}`,
-      'query-input': 'required name=search_term_string',
+    dateModified: '2026-12-10',
+  };
+}
+
+export function buildRootSchemaGraphJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [buildOrganizationJsonLd(false), buildWebsiteJsonLd(false)],
+  };
+}
+
+export function buildWebPageJsonLd(options: {
+  path: string;
+  name: string;
+  description: string;
+  type?: 'WebPage' | 'CollectionPage' | 'AboutPage' | 'ContactPage';
+  imagePath?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  dateModified?: string;
+}) {
+  const url = options.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${options.path}`;
+  const img = options.imagePath ?? OG_IMAGE_PATH;
+  const imgUrl = img.startsWith('http') ? img : `${SITE_URL}${img}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': options.type ?? 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: options.name,
+    description: options.description,
+    inLanguage: 'en-NA',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': `${SITE_URL}/#organization` },
+    ...(options.dateModified ? { dateModified: options.dateModified } : {}),
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: imgUrl,
+      width: options.imageWidth ?? (options.imagePath ? 1280 : 1200),
+      height: options.imageHeight ?? (options.imagePath ? 800 : 630),
     },
   };
 }
@@ -663,15 +793,31 @@ export function buildLocalBusinessJsonLd() {
     '@type': 'ProfessionalService',
     '@id': `${SITE_URL}/contact#localbusiness`,
     name: STUDIO_NAME,
+    description:
+      'Brand identity systems, custom websites, portals, and private AI workflows in Windhoek West, Namibia.',
     url: `${SITE_URL}/contact`,
+    image: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}${OG_IMAGE_PATH}`,
+      width: 1200,
+      height: 630,
+    },
     email: TANGISON_CONTACT.email,
     telephone: '+264853411522',
     priceRange: 'N$ 4,500 - N$ 45,000+',
+    areaServed: ['NA', 'ZA', 'BW'],
+    sameAs: getSameAsUrls(),
     address: {
       '@type': 'PostalAddress',
       streetAddress: TANGISON_CONTACT.streetAddress,
       addressLocality: TANGISON_CONTACT.city,
+      addressRegion: 'Khomas',
       addressCountry: TANGISON_CONTACT.countryCode,
+    },
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: -22.5609,
+      longitude: 17.0658,
     },
     openingHoursSpecification: [
       {
@@ -684,3 +830,94 @@ export function buildLocalBusinessJsonLd() {
     parentOrganization: { '@id': `${SITE_URL}/#organization` },
   };
 }
+
+export function buildAboutPageAndPeopleJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'AboutPage',
+        '@id': `${SITE_URL}/about#webpage`,
+        url: `${SITE_URL}/about`,
+        name: `About & Joint Venture | ${STUDIO_NAME}`,
+        description:
+          'Windhoek West design and engineering practice jointly operated by Tangison Technologies CC and Oryx Institute.',
+        inLanguage: 'en-NA',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#organization` },
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: WINDHOEK_STUDIO_PHOTO.url,
+          width: WINDHOEK_STUDIO_PHOTO.width,
+          height: WINDHOEK_STUDIO_PHOTO.height,
+        },
+        mainEntity: LEADERSHIP_PROFILES.map((leader) => ({
+          '@id': `${SITE_URL}/about#${leader.id}`,
+        })),
+      },
+      ...LEADERSHIP_PROFILES.map((leader) => ({
+        '@type': 'Person',
+        '@id': `${SITE_URL}/about#${leader.id}`,
+        name: leader.name,
+        jobTitle: leader.role,
+        description: leader.bio,
+        image: leader.imageUrl.startsWith('http')
+          ? leader.imageUrl
+          : `${SITE_URL}${leader.imageUrl}`,
+        worksFor: {
+          '@type': leader.entity === 'Oryx Institute' ? 'EducationalOrganization' : 'Organization',
+          name: leader.entity,
+        },
+        workLocation: {
+          '@type': 'Place',
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Windhoek',
+            addressRegion: 'Khomas',
+            addressCountry: 'NA',
+          },
+        },
+      })),
+    ],
+  };
+}
+
+function parseTierMinPrice(priceLabel: string): number {
+  const digits = priceLabel.replace(/[^0-9]/g, '');
+  const parsed = Number.parseInt(digits, 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 4500;
+}
+
+export function buildPricingCatalogJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'OfferCatalog',
+    '@id': `${SITE_URL}/pricing#catalog`,
+    name: 'The Tangison Studio Scope & Investment Tiers',
+    description:
+      'Indicative starting scopes in Namibian Dollars from Foundation sprints through Enterprise private AI systems.',
+    url: `${SITE_URL}/pricing`,
+    provider: { '@id': `${SITE_URL}/#organization` },
+    itemListElement: PRICING_TIERS.map((tier, idx) => ({
+      '@type': 'Offer',
+      position: idx + 1,
+      name: tier.name,
+      description: `${tier.summary} Delivery cadence: ${tier.cadence}.`,
+      url: `${SITE_URL}/pricing#${tier.id}`,
+      availability: 'https://schema.org/InStock',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'NAD',
+        minPrice: parseTierMinPrice(tier.priceLabel),
+        valueAddedTaxIncluded: false,
+      },
+      itemOffered: {
+        '@type': 'Service',
+        name: tier.name,
+        provider: { '@id': `${SITE_URL}/#organization` },
+        areaServed: ['NA', 'ZA', 'BW'],
+      },
+    })),
+  };
+}
+

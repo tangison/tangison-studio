@@ -2,7 +2,12 @@ import React from 'react';
 import { JsonLd } from '@/components/JsonLd';
 import { LegalLayoutShell } from '@/components/LegalLayoutShell';
 import { LEGAL_POLICIES } from '@/content/legal';
-import { PRICING_TIERS, buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import {
+  PRICING_TIERS,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/site';
 
 export const metadata = buildPageMetadata({
   title: LEGAL_POLICIES.terms.pageTitle,
@@ -13,6 +18,14 @@ export const metadata = buildPageMetadata({
 export default function TermsPage() {
   return (
     <LegalLayoutShell activePolicy="terms">
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path: '/terms',
+          name: LEGAL_POLICIES.terms.pageTitle,
+          description: LEGAL_POLICIES.terms.description,
+          dateModified: LEGAL_POLICIES.terms.updatedAt,
+        })}
+      />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },

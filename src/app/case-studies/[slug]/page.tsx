@@ -4,13 +4,13 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ExternalLink, MapPin } from 'lucide-react';
-import { CASE_STUDIES, buildCaseStudyJsonLd } from '@/content/cases';
+import { CASE_STUDIES, buildWorkClientJsonLd } from '@/content/cases';
 import { BrowserFrame } from '@/components/BrowserFrame';
 import { ClientLogoMark } from '@/components/ClientLogoMark';
 import { CollinsArrow } from '@/components/CollinsArrow';
 import { JsonLd } from '@/components/JsonLd';
 import { WorkAssetGalleryLightbox } from '@/components/WorkAssetGalleryLightbox';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import { buildBreadcrumbJsonLd, buildPageMetadata, buildWebPageJsonLd, formatMetaDescription } from '@/lib/site';
 import { getRelatedWorkClients, getWorkHeroMedia, sortWorkByVisualStrength } from '@/lib/studioLogic';
 import { readWorkManifest } from '@/lib/workManifest';
 
@@ -32,18 +32,30 @@ export async function generateMetadata({
   if (!client) {
     return buildPageMetadata({
       title: 'Case Study Not Found | The Tangison Studio',
-      description: 'Requested client project was not found.',
+      description: 'Requested client project was not found on The Tangison Studio.',
       path: `/case-studies/${slug}`,
       noindex: true,
     });
   }
 
+  const rasterHero =
+    client.assets.find((a) => !a.path.endsWith('.svg')) ?? client.captures.fold;
+  const description = formatMetaDescription(
+    study?.summary ??
+      `${client.name} (${client.sector}) live website build in ${client.location} by The Tangison Studio.`,
+    study
+      ? `Built in Windhoek by The Tangison Studio for ${client.location} (${client.sector}).`
+      : `Designed, engineered, and deployed in Namibia with mobile performance and direct inquiry flows.`
+  );
+
   return buildPageMetadata({
     title: `${client.name} | Our Work | The Tangison Studio`,
-    description:
-      study?.summary.slice(0, 158) ??
-      `${client.name} (${client.sector}) live website build in ${client.location} by The Tangison Studio.`,
+    description,
     path: `/case-studies/${client.slug}`,
+    imageUrl: rasterHero?.path,
+    imageWidth: rasterHero?.width,
+    imageHeight: rasterHero?.height,
+    imageAlt: `${client.name} live website in ${client.location} — ${client.sector}`,
   });
 }
 
@@ -65,6 +77,8 @@ export default async function CaseStudyDetailPage({
   const heroMedia = getWorkHeroMedia(client);
   const fullCapture = client.captures.full ?? client.captures.fold;
   const relatedClients = getRelatedWorkClients(client.slug, orderedClients, 3);
+  const rasterHero =
+    client.assets.find((a) => !a.path.endsWith('.svg')) ?? client.captures.fold;
 
   const galleryAssets =
     client.assets.length >= 2
@@ -95,9 +109,28 @@ export default async function CaseStudyDetailPage({
     { label: 'Client Reference', value: 'Withheld — reference on file' },
   ];
 
+  const pageDescription = formatMetaDescription(
+    editorialStudy?.summary ??
+      `${client.name} (${client.sector}) live website build in ${client.location} by The Tangison Studio.`,
+    editorialStudy
+      ? `Built in Windhoek by The Tangison Studio for ${client.location} (${client.sector}).`
+      : `Designed, engineered, and deployed in Namibia with mobile performance and direct inquiry flows.`
+  );
+
   return (
     <article className="bg-[#140700] text-[#f8f8f7] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-32 md:pb-24 px-4 sm:px-6 md:px-12">
-      {editorialStudy && <JsonLd data={buildCaseStudyJsonLd(editorialStudy)} />}
+      <JsonLd data={buildWorkClientJsonLd(client, editorialStudy)} />
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path: `/case-studies/${client.slug}`,
+          name: `${client.name} | Our Work | The Tangison Studio`,
+          description: pageDescription,
+          imagePath: rasterHero?.path,
+          imageWidth: rasterHero?.width,
+          imageHeight: rasterHero?.height,
+          dateModified: editorialStudy?.updatedAt ?? client.capturedAt,
+        })}
+      />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },

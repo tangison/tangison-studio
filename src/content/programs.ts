@@ -308,3 +308,67 @@ export function buildProgramsFaqJsonLd() {
     })),
   };
 }
+
+export function buildProgramsCollectionJsonLd(siteUrl: string, studioName: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${siteUrl}/programs#collection`,
+    url: `${siteUrl}/programs`,
+    name: `Capabilities & Pricing | ${studioName}`,
+    description:
+      'Eleven modular capabilities spanning brand positioning, web software, and self-hosted AI infrastructure in Windhoek.',
+    inLanguage: 'en-NA',
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${siteUrl}/#organization` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: PROGRAMS.length,
+      itemListElement: PROGRAMS.map((p, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        url: `${siteUrl}/programs/${p.slug}`,
+        name: p.title,
+        description: p.summary,
+      })),
+    },
+  };
+}
+
+export function buildProgramServiceJsonLd(program: ProgramItem, siteUrl: string, studioName: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${siteUrl}/programs/${program.slug}#service`,
+    name: program.title,
+    serviceType: program.pillar,
+    description: `${program.summary} ${program.tagline}`,
+    image: {
+      '@type': 'ImageObject',
+      url: `${siteUrl}${program.imageUrl}`,
+      width: program.imageWidth,
+      height: program.imageHeight,
+    },
+    provider: {
+      '@id': `${siteUrl}/#organization`,
+      name: studioName,
+    },
+    areaServed: ['NA', 'ZA', 'BW'],
+    inLanguage: 'en-NA',
+    url: `${siteUrl}/programs/${program.slug}`,
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'NAD',
+      availability: 'https://schema.org/InStock',
+      priceSpecification: {
+        '@type': 'PriceSpecification',
+        priceCurrency: 'NAD',
+        minPrice: 4500,
+        valueAddedTaxIncluded: false,
+      },
+      url: `${siteUrl}/contact?program=${program.slug}`,
+    },
+    isRelatedTo: { '@id': `${siteUrl}/programs#collection` },
+  };
+}
+

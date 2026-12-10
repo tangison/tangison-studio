@@ -3,7 +3,7 @@ import { CookiePreferenceWidget } from '@/components/CookiePreferenceWidget';
 import { JsonLd } from '@/components/JsonLd';
 import { LegalLayoutShell } from '@/components/LegalLayoutShell';
 import { LEGAL_POLICIES } from '@/content/legal';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import { buildBreadcrumbJsonLd, buildPageMetadata, buildWebPageJsonLd } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
   title: LEGAL_POLICIES.cookies.pageTitle,
@@ -14,6 +14,14 @@ export const metadata = buildPageMetadata({
 export default function CookiesPage() {
   return (
     <LegalLayoutShell activePolicy="cookies">
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path: '/cookies',
+          name: LEGAL_POLICIES.cookies.pageTitle,
+          description: LEGAL_POLICIES.cookies.description,
+          dateModified: LEGAL_POLICIES.cookies.updatedAt,
+        })}
+      />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },

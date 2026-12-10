@@ -7,7 +7,7 @@ import { CollinsArrow } from '@/components/CollinsArrow';
 import { StoryArtwork } from '@/components/EditorialArtwork';
 import { JsonLd } from '@/components/JsonLd';
 import { ShareArticleActions } from '@/components/ShareArticleActions';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import { buildBreadcrumbJsonLd, buildPageMetadata, formatMetaDescription } from '@/lib/site';
 
 export function generateStaticParams() {
   return INSIGHT_STORIES.map((story) => ({ slug: story.slug }));
@@ -23,16 +23,29 @@ export async function generateMetadata({
   if (!story) {
     return buildPageMetadata({
       title: 'Note Not Found | The Tangison Studio',
-      description: 'Requested studio insight note was not found.',
+      description: 'Requested studio insight note was not found on The Tangison Studio.',
       path: `/insights/${slug}`,
       noindex: true,
     });
   }
+  const seoTitle =
+    story.title.length > 42 ? story.title : `${story.title} | The Tangison Studio`;
+  const description = formatMetaDescription(story.excerpt, story.subtitle);
+
   return buildPageMetadata({
-    title: `${story.title} | Insights | The Tangison Studio`,
-    description: story.excerpt.slice(0, 158),
+    title: seoTitle,
+    description,
     path: `/insights/${story.slug}`,
     type: 'article',
+    imageUrl: story.imageUrl,
+    imageWidth: story.imageWidth,
+    imageHeight: story.imageHeight,
+    imageAlt: `${story.title} — ${story.kicker} from ${story.location}`,
+    publishedTime: story.publishedIso,
+    modifiedTime: story.updatedAt,
+    authors: [story.author],
+    section: story.kicker,
+    tags: [story.kicker, story.location, 'The Tangison Studio'],
   });
 }
 

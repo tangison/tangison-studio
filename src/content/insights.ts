@@ -175,31 +175,76 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
 ];
 
 export function buildArticleJsonLd(story: InsightStoryItem) {
+  const wordCount = [story.subtitle, story.excerpt, ...story.essay]
+    .join(' ')
+    .trim()
+    .split(/\s+/).length;
+
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     '@id': `${SITE_URL}/insights/${story.slug}#article`,
     headline: story.title,
+    alternativeHeadline: story.subtitle,
     description: story.excerpt,
     datePublished: story.publishedIso,
     dateModified: story.updatedAt,
-    image: `${SITE_URL}${story.imageUrl}`,
+    inLanguage: 'en-NA',
+    articleSection: story.kicker,
+    wordCount,
+    keywords: `${story.kicker}, Windhoek, ${story.location}, ${STUDIO_NAME}`,
+    image: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}${story.imageUrl}`,
+      width: story.imageWidth,
+      height: story.imageHeight,
+    },
     author: {
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
       name: story.author,
       url: `${SITE_URL}/about`,
     },
     publisher: {
       '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
       name: STUDIO_NAME,
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/icon-512.png`,
+        width: 512,
+        height: 512,
       },
     },
+    isPartOf: { '@id': `${SITE_URL}/insights#blog` },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${SITE_URL}/insights/${story.slug}`,
     },
   };
 }
+
+export function buildInsightsCollectionJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${SITE_URL}/insights#blog`,
+    url: `${SITE_URL}/insights`,
+    name: `Notes & Insights | ${STUDIO_NAME}`,
+    description:
+      'Field notes from Windhoek on web engineering, .na domain architecture, and applied AI training with Oryx Institute.',
+    inLanguage: 'en-NA',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    blogPost: INSIGHT_STORIES.map((story) => ({
+      '@type': 'BlogPosting',
+      '@id': `${SITE_URL}/insights/${story.slug}#article`,
+      headline: story.title,
+      datePublished: story.publishedIso,
+      dateModified: story.updatedAt,
+      url: `${SITE_URL}/insights/${story.slug}`,
+      image: `${SITE_URL}${story.imageUrl}`,
+    })),
+  };
+}
+

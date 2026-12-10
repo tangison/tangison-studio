@@ -11,8 +11,7 @@ import {
   OG_IMAGE_PATH,
   SITE_URL,
   STUDIO_NAME,
-  buildOrganizationJsonLd,
-  buildWebsiteJsonLd,
+  buildRootSchemaGraphJsonLd,
 } from '@/lib/site';
 import { inter } from './fonts';
 import './globals.css';
@@ -28,10 +27,11 @@ export const metadata: Metadata = {
   manifest: '/manifest.webmanifest',
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: '32x32' },
-      { url: '/icon.png', type: 'image/png', sizes: '32x32' },
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon.png', type: 'image/png', sizes: '32x32' },
       { url: '/icon.svg', type: 'image/svg+xml' },
     ],
+    shortcut: ['/favicon.png'],
     apple: [{ url: '/apple-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   openGraph: {
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: OG_IMAGE_PATH,
+        url: `${SITE_URL}${OG_IMAGE_PATH}`,
         width: 1200,
         height: 630,
         alt: OG_IMAGE_ALT,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     images: [
       {
-        url: OG_IMAGE_PATH,
+        url: `${SITE_URL}${OG_IMAGE_PATH}`,
         alt: OG_IMAGE_ALT,
       },
     ],
@@ -73,8 +73,7 @@ export default function RootLayout({
           Skip to content
         </a>
 
-        <JsonLd data={buildOrganizationJsonLd()} />
-        <JsonLd data={buildWebsiteJsonLd()} />
+        <JsonLd data={buildRootSchemaGraphJsonLd()} />
 
         <CookieProvider>
           <Header />

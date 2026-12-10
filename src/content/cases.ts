@@ -443,8 +443,14 @@ export function buildCaseStudyJsonLd(study: CaseStudyItem) {
     headline: study.summary,
     datePublished: study.updatedAt,
     dateModified: study.updatedAt,
+    inLanguage: 'en-NA',
     url: `${SITE_URL}/case-studies/${study.slug}`,
-    image: `${SITE_URL}${study.imageUrl}`,
+    image: {
+      '@type': 'ImageObject',
+      url: `${SITE_URL}${study.imageUrl}`,
+      width: study.imageWidth,
+      height: study.imageHeight,
+    },
     creator: { '@id': `${SITE_URL}/#organization` },
     about: {
       '@type': 'Organization',
@@ -453,5 +459,95 @@ export function buildCaseStudyJsonLd(study: CaseStudyItem) {
     },
     genre: study.discipline,
     keywords: study.services.join(', '),
+    isPartOf: { '@id': `${SITE_URL}/case-studies#collection` },
   };
 }
+
+export function buildWorkClientJsonLd(
+  client: {
+    slug: string;
+    name: string;
+    sourceUrl: string;
+    sector: string;
+    location: string;
+    capturedAt: string;
+    assets: { path: string; width: number; height: number }[];
+    captures: { fold?: { path: string; width: number; height: number } };
+  },
+  editorialStudy?: CaseStudyItem
+) {
+  if (editorialStudy) {
+    return buildCaseStudyJsonLd(editorialStudy);
+  }
+  const rasterAsset =
+    client.assets.find((a) => !a.path.endsWith('.svg')) ?? client.captures.fold;
+  const imageUrl = rasterAsset ? `${SITE_URL}${rasterAsset.path}` : `${SITE_URL}/og-cover.jpg`;
+  const width = rasterAsset?.width ?? 1200;
+  const height = rasterAsset?.height ?? 630;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CreativeWork',
+    '@id': `${SITE_URL}/case-studies/${client.slug}#work`,
+    name: client.name,
+    headline: `${client.name} — ${client.sector} platform in ${client.location}`,
+    datePublished: client.capturedAt,
+    dateModified: client.capturedAt,
+    inLanguage: 'en-NA',
+    url: `${SITE_URL}/case-studies/${client.slug}`,
+    image: {
+      '@type': 'ImageObject',
+      url: imageUrl,
+      width,
+      height,
+    },
+    creator: { '@id': `${SITE_URL}/#organization` },
+    about: {
+      '@type': 'Organization',
+      name: client.name,
+      url: client.sourceUrl,
+    },
+    genre: client.sector,
+    keywords: `${client.sector}, Custom Web Architecture, Production Hosting, ${client.location}`,
+    isPartOf: { '@id': `${SITE_URL}/case-studies#collection` },
+  };
+}
+
+export function buildCaseStudiesCollectionJsonLd(
+  clients: {
+    slug: string;
+    name: string;
+    sector: string;
+    location: string;
+    assets: { path: string }[];
+    captures: { fold?: { path: string } };
+  }[]
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': `${SITE_URL}/case-studies#collection`,
+    url: `${SITE_URL}/case-studies`,
+    name: 'Our Work & Case Studies | The Tangison Studio',
+    description:
+      'Visual showcase of 28 live production websites, ecommerce builds, and digital platforms built by The Tangison Studio in Namibia.',
+    inLanguage: 'en-NA',
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    about: { '@id': `${SITE_URL}/#organization` },
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: clients.length,
+      itemListElement: clients.map((c, idx) => {
+        const asset = c.assets.find((a) => !a.path.endsWith('.svg')) ?? c.captures.fold;
+        return {
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `${SITE_URL}/case-studies/${c.slug}`,
+          name: c.name,
+          ...(asset ? { image: `${SITE_URL}${asset.path}` } : {}),
+        };
+      }),
+    },
+  };
+}
+

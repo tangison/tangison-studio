@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { WorkVisualGallery } from '@/components/WorkVisualGallery';
+import { buildCaseStudiesCollectionJsonLd } from '@/content/cases';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
 import { sortWorkByVisualStrength } from '@/lib/studioLogic';
 import { readWorkManifest } from '@/lib/workManifest';
@@ -9,7 +10,7 @@ import { readWorkManifest } from '@/lib/workManifest';
 export const metadata = buildPageMetadata({
   title: 'Our Work & Case Studies | The Tangison Studio',
   description:
-    'Visual showcase of live production websites, ecommerce builds, and digital platforms designed and engineered by The Tangison Studio in Namibia.',
+    'Visual showcase of 28 live production websites, ecommerce builds, and digital platforms designed and engineered by The Tangison Studio in Namibia.',
   path: '/case-studies',
 });
 
@@ -19,6 +20,7 @@ export default function CaseStudiesPage() {
 
   return (
     <section className="bg-[#140700] text-[#f8f8f7] pt-24 pb-16 sm:pt-28 sm:pb-24 md:pt-32 md:pb-28 px-4 sm:px-6 md:px-12 min-h-[80vh]">
+      <JsonLd data={buildCaseStudiesCollectionJsonLd(orderedClients)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },

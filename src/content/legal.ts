@@ -17,7 +17,7 @@ export const LEGAL_POLICIES: Record<LegalPolicySlug, LegalPolicyMeta> = {
     title: 'Privacy Policy',
     pageTitle: 'Privacy Policy | The Tangison Studio',
     description:
-      'Privacy commitments by Oryx Institute and Tangison Technologies covering studio.tangison.com and studio.oryxinstitute.org.',
+      'Data stewardship and privacy policy of Tangison Technologies CC and Oryx Institute for studio.tangison.com and studio.oryxinstitute.org.',
     updatedAt: '2026-12-06',
     effectiveLabel: '6 December 2026',
   },
@@ -27,7 +27,7 @@ export const LEGAL_POLICIES: Record<LegalPolicySlug, LegalPolicyMeta> = {
     title: 'Terms & Conditions',
     pageTitle: 'Terms & Conditions | The Tangison Studio',
     description:
-      'Engagement terms, From N$ 4,500 to N$ 45,000+ project brackets, and Namibian governing law for The Tangison Studio.',
+      'Client engagement terms, written Statement of Work rules, N$ 4,500+ brackets, and Namibian governing law for The Tangison Studio.',
     updatedAt: '2026-12-07',
     effectiveLabel: '7 December 2026',
   },
@@ -37,7 +37,7 @@ export const LEGAL_POLICIES: Record<LegalPolicySlug, LegalPolicyMeta> = {
     title: 'Cookie Policy',
     pageTitle: 'Cookie Policy | The Tangison Studio',
     description:
-      'Cookie-free Vercel Web Analytics disclosure alongside essential browser storage controls.',
+      'Cookie-free Vercel Web Analytics disclosure alongside essential browser storage controls and consent tools for The Tangison Studio.',
     updatedAt: '2026-12-07',
     effectiveLabel: '7 December 2026',
   },
@@ -47,7 +47,7 @@ export const LEGAL_POLICIES: Record<LegalPolicySlug, LegalPolicyMeta> = {
     title: 'Refund, Cancellation & Service Policy',
     pageTitle: 'Refund & Cancellation Policy | The Tangison Studio',
     description:
-      'Milestone billing rules, cancellation notice windows, and refund timelines for The Tangison Studio.',
+      'Milestone billing terms, cancellation notice windows, 14-day post-launch warranty, and refund timelines at The Tangison Studio.',
     updatedAt: '2026-12-06',
     effectiveLabel: '6 December 2026',
   },

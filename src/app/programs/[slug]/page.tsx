@@ -4,11 +4,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { CASE_STUDIES } from '@/content/cases';
-import { PROGRAMS } from '@/content/programs';
+import { PROGRAMS, buildProgramServiceJsonLd } from '@/content/programs';
 import { CollinsArrow } from '@/components/CollinsArrow';
 import { CaseArtwork } from '@/components/EditorialArtwork';
 import { JsonLd } from '@/components/JsonLd';
-import { SITE_URL, STUDIO_NAME, buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import {
+  SITE_URL,
+  STUDIO_NAME,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+  formatMetaDescription,
+} from '@/lib/site';
 import { getProgramBySlug } from '@/lib/studioLogic';
 
 export function generateStaticParams() {
@@ -25,15 +32,23 @@ export async function generateMetadata({
   if (!program) {
     return buildPageMetadata({
       title: 'Capability Not Found | The Tangison Studio',
-      description: 'Requested studio capability was not found.',
+      description: 'Requested studio capability was not found on The Tangison Studio.',
       path: `/programs/${slug}`,
       noindex: true,
     });
   }
+  const description = formatMetaDescription(
+    program.summary,
+    `${program.tagline} Scoped in Windhoek from N$ 4,500.`
+  );
   return buildPageMetadata({
     title: `${program.title} | Capabilities | The Tangison Studio`,
-    description: program.summary.slice(0, 158),
+    description,
     path: `/programs/${program.slug}`,
+    imageUrl: program.imageUrl,
+    imageWidth: program.imageWidth,
+    imageHeight: program.imageHeight,
+    imageAlt: `${program.title} — ${program.tagline}`,
   });
 }
 
@@ -50,24 +65,25 @@ export default async function ProgramDetailPage({
   const linkedCase =
     CASE_STUDIES.find((c) => c.slug === program.featuredCaseStudySlug) ?? CASE_STUDIES[0];
 
-  const serviceJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    '@id': `${SITE_URL}/programs/${program.slug}#service`,
-    name: program.title,
-    serviceType: program.pillar,
-    description: program.summary,
-    provider: {
-      '@id': `${SITE_URL}/#organization`,
-      name: STUDIO_NAME,
-    },
-    areaServed: ['NA', 'ZA', 'BW'],
-    url: `${SITE_URL}/programs/${program.slug}`,
-  };
+  const pageDescription = formatMetaDescription(
+    program.summary,
+    `${program.tagline} Scoped in Windhoek from N$ 4,500.`
+  );
 
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
-      <JsonLd data={serviceJsonLd} />
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path: `/programs/${program.slug}`,
+          name: `${program.title} | Capabilities | The Tangison Studio`,
+          description: pageDescription,
+          imagePath: program.imageUrl,
+          imageWidth: program.imageWidth,
+          imageHeight: program.imageHeight,
+          dateModified: program.updatedAt,
+        })}
+      />
+      <JsonLd data={buildProgramServiceJsonLd(program, SITE_URL, STUDIO_NAME)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },

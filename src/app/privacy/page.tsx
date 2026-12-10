@@ -2,7 +2,12 @@ import React from 'react';
 import { JsonLd } from '@/components/JsonLd';
 import { LegalLayoutShell } from '@/components/LegalLayoutShell';
 import { LEGAL_POLICIES } from '@/content/legal';
-import { TANGISON_CONTACT, buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import {
+  TANGISON_CONTACT,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/site';
 
 export const metadata = buildPageMetadata({
   title: LEGAL_POLICIES.privacy.pageTitle,
@@ -13,6 +18,14 @@ export const metadata = buildPageMetadata({
 export default function PrivacyPage() {
   return (
     <LegalLayoutShell activePolicy="privacy">
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path: '/privacy',
+          name: LEGAL_POLICIES.privacy.pageTitle,
+          description: LEGAL_POLICIES.privacy.description,
+          dateModified: LEGAL_POLICIES.privacy.updatedAt,
+        })}
+      />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },

@@ -2,7 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import { CollinsArrow } from '@/components/CollinsArrow';
 import { JsonLd } from '@/components/JsonLd';
-import { DESIGN_TOKENS, TANGISON_CONTACT, buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import {
+  DESIGN_TOKENS,
+  TANGISON_CONTACT,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/site';
 
 export const metadata = buildPageMetadata({
   title: 'Accessibility statement | The Tangison Studio',
@@ -14,6 +20,15 @@ export const metadata = buildPageMetadata({
 export default function AccessibilityPage() {
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path: '/accessibility',
+          name: 'Accessibility statement | The Tangison Studio',
+          description:
+            'WCAG 2.1 Level AA accessibility statement covering color contrast ratios, keyboard support, reduced motion, and barrier reporting.',
+          dateModified: '2026-12-08',
+        })}
+      />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },

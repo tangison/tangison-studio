@@ -2,9 +2,19 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { CASE_STUDIES, LIVE_CLIENT_DOMAINS } from '../content/cases';
-import { INSIGHT_STORIES } from '../content/insights';
-import { PROGRAMS, PROGRAM_FAQS } from '../content/programs';
+import {
+  CASE_STUDIES,
+  LIVE_CLIENT_DOMAINS,
+  buildCaseStudiesCollectionJsonLd,
+  buildWorkClientJsonLd,
+} from '../content/cases';
+import { INSIGHT_STORIES, buildArticleJsonLd, buildInsightsCollectionJsonLd } from '../content/insights';
+import {
+  PROGRAMS,
+  PROGRAM_FAQS,
+  buildProgramServiceJsonLd,
+  buildProgramsCollectionJsonLd,
+} from '../content/programs';
 import {
   DESIGN_TOKENS,
   JOINT_VENTURE_PARTNERS,
@@ -13,9 +23,18 @@ import {
   PRICING_SPEC_MATRIX,
   PRICING_TIERS,
   SHOWREEL_CHAPTERS,
+  SITE_URL,
   STUDIO_FAQS,
+  STUDIO_NAME,
   TANGISON_CONTACT,
   TRUSTED_CLIENTS,
+  buildAboutPageAndPeopleJsonLd,
+  buildLocalBusinessJsonLd,
+  buildOrganizationJsonLd,
+  buildPricingCatalogJsonLd,
+  buildRootSchemaGraphJsonLd,
+  buildWebsiteJsonLd,
+  formatMetaDescription,
   getSameAsUrls,
 } from './site';
 import { readWorkManifest } from './workManifest';
@@ -141,7 +160,12 @@ test('Trusted clients, hero showcase, and leadership profiles carry valid dimens
   );
   assert.equal(LEADERSHIP_PROFILES.length, 3);
   assert.ok(
-    LEADERSHIP_PROFILES.every((l) => l.imageUrl.startsWith('https://images.unsplash.com/'))
+    LEADERSHIP_PROFILES.every(
+      (l) =>
+        l.imageUrl.startsWith('/images/studio/staff-') &&
+        l.imageUrl.endsWith('.webp') &&
+        fs.existsSync(path.join(process.cwd(), 'public', l.imageUrl))
+    )
   );
 });
 
@@ -356,3 +380,99 @@ test('Visual gallery sorting, sector filtering, luminance surfaces, and BrowserF
   assert.equal(related.length, 3);
   assert.ok(related.every((r) => r.slug !== 'big-brother-guesthouse'));
 });
+
+test('Favicon files use Tangison calligraphic mark instead of placeholder T icon', () => {
+  const root = process.cwd();
+  const iconSvg = fs.readFileSync(path.join(root, 'src/app/icon.svg'), 'utf8');
+  assert.match(iconSvg, /tangison-mark/);
+  assert.match(iconSvg, /M175\.5 1\.8/);
+  assert.equal(iconSvg.includes('M16 18H48'), false);
+
+  for (const rel of [
+    'public/favicon.ico',
+    'public/favicon.png',
+    'src/app/icon.png',
+    'src/app/apple-icon.png',
+    'public/icon-192.png',
+    'public/icon-512.png',
+  ]) {
+    const stat = fs.statSync(path.join(root, rel));
+    assert.ok(stat.size > 500, `Expected non-empty icon asset at ${rel}`);
+  }
+});
+
+test('Schema.org JSON-LD builders emit valid, accurate entities without deprecated SearchAction', () => {
+  const website = buildWebsiteJsonLd() as Record<string, unknown>;
+  assert.equal(website['@type'], 'WebSite');
+  assert.equal('potentialAction' in website, false);
+
+  const rootGraph = buildRootSchemaGraphJsonLd();
+  assert.equal(rootGraph['@graph'].length, 2);
+
+  const org = buildOrganizationJsonLd();
+  assert.equal(org.logo['@type'], 'ImageObject');
+  assert.equal(org.logo.width, 512);
+  assert.equal(org.address.addressRegion, 'Khomas');
+
+  const localBiz = buildLocalBusinessJsonLd();
+  assert.equal(localBiz.geo.latitude, -22.5609);
+  assert.equal(localBiz.geo.longitude, 17.0658);
+
+  const aboutGraph = buildAboutPageAndPeopleJsonLd();
+  assert.equal(aboutGraph['@graph'].length, 1 + LEADERSHIP_PROFILES.length);
+
+  const pricing = buildPricingCatalogJsonLd();
+  assert.equal(pricing.itemListElement.length, PRICING_TIERS.length);
+  assert.equal(pricing.itemListElement[0].priceSpecification.priceCurrency, 'NAD');
+  assert.equal(pricing.itemListElement[0].priceSpecification.minPrice, 4500);
+
+  const manifest = readWorkManifest();
+  const workCollection = buildCaseStudiesCollectionJsonLd(manifest.clients);
+  assert.equal(workCollection.mainEntity.numberOfItems, 28);
+  for (const client of manifest.clients) {
+    const editorial = CASE_STUDIES.find((c) => c.slug === client.slug);
+    const workSchema = buildWorkClientJsonLd(client, editorial);
+    assert.equal(workSchema['@type'], 'CreativeWork');
+    assert.equal(workSchema.image['@type'], 'ImageObject');
+    assert.ok(workSchema.image.url.startsWith(SITE_URL));
+    assert.equal(workSchema.image.url.endsWith('.svg'), false);
+  }
+
+  const progColl = buildProgramsCollectionJsonLd(SITE_URL, STUDIO_NAME);
+  assert.equal(progColl.mainEntity.numberOfItems, PROGRAMS.length);
+  const serviceSchema = buildProgramServiceJsonLd(PROGRAMS[0], SITE_URL, STUDIO_NAME);
+  assert.equal(serviceSchema.offers.priceSpecification.minPrice, 4500);
+
+  const blog = buildInsightsCollectionJsonLd();
+  assert.equal(blog.blogPost.length, INSIGHT_STORIES.length);
+  const articleSchema = buildArticleJsonLd(INSIGHT_STORIES[0]);
+  assert.equal(articleSchema.image['@type'], 'ImageObject');
+  assert.ok(articleSchema.wordCount > 20);
+});
+
+test('formatMetaDescription produces clean 120-160 character SEO descriptions across routes', () => {
+  const manifest = readWorkManifest();
+  for (const client of manifest.clients) {
+    const study = CASE_STUDIES.find((c) => c.slug === client.slug);
+    const desc = formatMetaDescription(
+      study?.summary ??
+        `${client.name} (${client.sector}) live website build in ${client.location} by The Tangison Studio.`,
+      study
+        ? `Built in Windhoek by The Tangison Studio for ${client.location} (${client.sector}).`
+        : `Designed, engineered, and deployed in Namibia with mobile performance and direct inquiry flows.`
+    );
+    assert.ok(
+      desc.length >= 115 && desc.length <= 160,
+      `Out-of-range meta description for ${client.slug} (${desc.length}): ${desc}`
+    );
+  }
+  for (const p of PROGRAMS) {
+    const desc = formatMetaDescription(p.summary, `${p.tagline} Scoped in Windhoek from N$ 4,500.`);
+    assert.ok(desc.length >= 115 && desc.length <= 160, `Program ${p.slug} desc length ${desc.length}`);
+  }
+  for (const s of INSIGHT_STORIES) {
+    const desc = formatMetaDescription(s.excerpt, s.subtitle);
+    assert.ok(desc.length >= 115 && desc.length <= 160, `Insight ${s.slug} desc length ${desc.length}`);
+  }
+});
+

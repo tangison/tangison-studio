@@ -12,6 +12,7 @@ import {
   OPEN_CAREERS,
   TANGISON_CONTACT,
   WINDHOEK_STUDIO_PHOTO,
+  buildAboutPageAndPeopleJsonLd,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
 } from '@/lib/site';
@@ -21,6 +22,10 @@ export const metadata = buildPageMetadata({
   description:
     'Windhoek West design and engineering practice. Official joint venture of Tangison Technologies CC and Oryx Institute with verified team leads.',
   path: '/about',
+  imageUrl: WINDHOEK_STUDIO_PHOTO.url,
+  imageWidth: WINDHOEK_STUDIO_PHOTO.width,
+  imageHeight: WINDHOEK_STUDIO_PHOTO.height,
+  imageAlt: WINDHOEK_STUDIO_PHOTO.alt,
 });
 
 const WORKING_PRINCIPLES = [
@@ -41,6 +46,7 @@ const WORKING_PRINCIPLES = [
 export default function AboutPage() {
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
+      <JsonLd data={buildAboutPageAndPeopleJsonLd()} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },
@@ -148,15 +154,15 @@ export default function AboutPage() {
                 key={leader.id}
                 className="rounded-2xl overflow-hidden bg-white border border-[#e3e3dc] flex flex-col"
               >
-                <div className="aspect-[5/4] w-full overflow-hidden bg-[#eaeae4]">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#eaeae4]">
                   <Image
                     src={leader.imageUrl}
                     alt={leader.alt}
-                    width={800}
-                    height={640}
+                    width={960}
+                    height={720}
                     loading="lazy"
                     sizes="(max-width: 768px) 100vw, 360px"
-                    className="w-full h-full object-cover object-top"
+                    className="w-full h-full object-cover object-[50%_20%]"
                   />
                 </div>
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">

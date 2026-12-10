@@ -1,16 +1,27 @@
 import React from 'react';
 import Link from 'next/link';
-import { PROGRAM_FAQS, PROGRAMS, buildProgramsFaqJsonLd } from '@/content/programs';
+import {
+  PROGRAM_FAQS,
+  PROGRAMS,
+  buildProgramsCollectionJsonLd,
+  buildProgramsFaqJsonLd,
+} from '@/content/programs';
 import { CollinsArrow } from '@/components/CollinsArrow';
 import { ComponentErrorBoundary } from '@/components/ComponentErrorBoundary';
 import { JsonLd } from '@/components/JsonLd';
 import { ProgramsSearchList } from '@/components/ProgramsSearchList';
-import { PRICING_TIERS, buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import {
+  PRICING_TIERS,
+  SITE_URL,
+  STUDIO_NAME,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+} from '@/lib/site';
 
 export const metadata = buildPageMetadata({
   title: 'Capabilities & Pricing | The Tangison Studio',
   description:
-    'Eleven modular capabilities spanning brand identity and web software. Starting brackets From N$ 4,500 in Windhoek.',
+    'Eleven modular capabilities spanning brand identity, web software, and private AI. Starting brackets From N$ 4,500 in Windhoek, Namibia.',
   path: '/programs',
 });
 
@@ -24,6 +35,7 @@ export default async function ProgramsPage({
 
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
+      <JsonLd data={buildProgramsCollectionJsonLd(SITE_URL, STUDIO_NAME)} />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },

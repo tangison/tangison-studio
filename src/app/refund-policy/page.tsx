@@ -2,7 +2,12 @@ import React from 'react';
 import { JsonLd } from '@/components/JsonLd';
 import { LegalLayoutShell } from '@/components/LegalLayoutShell';
 import { LEGAL_POLICIES } from '@/content/legal';
-import { TANGISON_CONTACT, buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import {
+  TANGISON_CONTACT,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/site';
 
 export const metadata = buildPageMetadata({
   title: LEGAL_POLICIES['refund-policy'].pageTitle,
@@ -13,6 +18,14 @@ export const metadata = buildPageMetadata({
 export default function RefundPolicyPage() {
   return (
     <LegalLayoutShell activePolicy="refund-policy">
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path: '/refund-policy',
+          name: LEGAL_POLICIES['refund-policy'].pageTitle,
+          description: LEGAL_POLICIES['refund-policy'].description,
+          dateModified: LEGAL_POLICIES['refund-policy'].updatedAt,
+        })}
+      />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },

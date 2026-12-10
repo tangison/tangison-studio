@@ -4,7 +4,13 @@ import { CollinsArrow } from '@/components/CollinsArrow';
 import { ComponentErrorBoundary } from '@/components/ComponentErrorBoundary';
 import { FaqExplorer } from '@/components/FaqExplorer';
 import { JsonLd } from '@/components/JsonLd';
-import { STUDIO_FAQS, buildBreadcrumbJsonLd, buildFaqJsonLd, buildPageMetadata } from '@/lib/site';
+import {
+  STUDIO_FAQS,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildPageMetadata,
+  buildWebPageJsonLd,
+} from '@/lib/site';
 
 export const metadata = buildPageMetadata({
   title: 'Frequently Asked Questions | The Tangison Studio',
@@ -16,6 +22,15 @@ export const metadata = buildPageMetadata({
 export default function FaqPage() {
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
+      <JsonLd
+        data={buildWebPageJsonLd({
+          path: '/faq',
+          name: 'Frequently Asked Questions | The Tangison Studio',
+          description:
+            'Answers on project fees From N$ 4,500, sprint turnaround schedules, source code ownership, security headers, and the Oryx Institute joint venture.',
+          dateModified: '2026-12-10',
+        })}
+      />
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },
