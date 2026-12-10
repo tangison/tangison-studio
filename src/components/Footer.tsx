@@ -1,77 +1,76 @@
+'use client';
+
 import React from 'react';
-import { TANGISON_CONTACT } from '../data/studioData';
-import { AppRoute } from './Header';
-import { StudioModalType } from './MenuOverlay';
+import Link from 'next/link';
+import { JV_HOST, TANGISON_CONTACT } from '@/lib/site';
+import { useCookieConsent } from './CookieContext';
 import { WhatsAppStarter } from './WhatsAppStarter';
 
-interface FooterProps {
-  onNavigate: (route: AppRoute) => void;
-  onOpenModal: (modal: StudioModalType) => void;
-  onOpenCookieSettings: () => void;
-}
+export const Footer: React.FC = () => {
+  const { openPreferences } = useCookieConsent();
 
-export const Footer: React.FC<FooterProps> = ({
-  onNavigate,
-  onOpenModal,
-  onOpenCookieSettings,
-}) => {
   return (
-    <footer className="bg-[#140700] text-[#f8f8f7] pt-16 pb-10 sm:pt-24 sm:pb-12 px-4 sm:px-6 md:px-12 border-t border-white/10">
+    <footer
+      data-surface="dark-band"
+      className="bg-[#140700] text-[#f8f8f7] pt-14 pb-6 sm:pt-20 sm:pb-8 px-4 sm:px-6 md:px-12 border-t border-white/10"
+    >
       <div className="max-w-[1440px] mx-auto">
         <div className="flex flex-col items-center text-center">
           <nav
             aria-label="Footer navigation"
-            className="flex flex-col items-center gap-2 collins-sibling-dim"
+            className="flex flex-col items-center gap-0.5 collins-sibling-dim"
           >
-            <a
+            <Link
               href="/case-studies"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate({ page: 'case-studies' });
-              }}
-              className="font-editorial text-4xl sm:text-5xl md:text-[58px] leading-[1.1] tracking-[-0.03em] font-medium text-[#f8f8f7]"
+              className="font-editorial text-3xl sm:text-5xl md:text-[52px] leading-[1.1] tracking-[-0.03em] font-medium text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
             >
               Our Work
-            </a>
-            <a
+            </Link>
+            <Link
               href="/programs"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate({ page: 'programs' });
-              }}
-              className="font-editorial text-4xl sm:text-5xl md:text-[58px] leading-[1.1] tracking-[-0.03em] font-medium text-[#f8f8f7]"
+              className="font-editorial text-3xl sm:text-5xl md:text-[52px] leading-[1.1] tracking-[-0.03em] font-medium text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
             >
               Capabilities
-            </a>
-            <a
-              href="/arts-culture"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate({ page: 'arts-culture' });
-              }}
-              className="font-editorial text-4xl sm:text-5xl md:text-[58px] leading-[1.1] tracking-[-0.03em] font-medium text-[#f8f8f7]"
+            </Link>
+            <Link
+              href="/pricing"
+              className="font-editorial text-3xl sm:text-5xl md:text-[52px] leading-[1.1] tracking-[-0.03em] font-medium text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
+            >
+              Pricing
+            </Link>
+            <Link
+              href="/insights"
+              className="font-editorial text-3xl sm:text-5xl md:text-[52px] leading-[1.1] tracking-[-0.03em] font-medium text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
             >
               Insights
-            </a>
+            </Link>
           </nav>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8 mt-8 sm:mt-10">
-            <a
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-5 md:gap-7 mt-7 sm:mt-9">
+            <Link
               href="/contact"
-              onClick={(e) => {
-                e.preventDefault();
-                onOpenModal('inquiry');
-              }}
-              className="collins-btn px-6 py-2.5 rounded-full bg-[#f8f8f7] text-[#140700] text-sm font-medium hover:bg-[#0d9488] hover:text-white cursor-pointer"
+              className="collins-btn px-6 py-2.5 min-h-[44px] inline-flex items-center rounded-full bg-[#f8f8f7] text-[#140700] text-sm font-medium hover:bg-[#0f766e] hover:text-white"
             >
-              Work with us
-            </a>
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 sm:gap-6 md:gap-8 collins-sibling-dim">
+              Start a project brief
+            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-5 collins-sibling-dim text-sm text-[#f8f8f7]">
+              <Link href="/about" className="py-2 min-h-[44px] inline-flex items-center whitespace-nowrap">
+                About
+              </Link>
+              <Link href="/careers" className="py-2 min-h-[44px] inline-flex items-center whitespace-nowrap">
+                Careers
+              </Link>
+              <Link href="/faq" className="py-2 min-h-[44px] inline-flex items-center whitespace-nowrap">
+                FAQ
+              </Link>
+              <Link href="/contact#audit" className="py-2 min-h-[44px] inline-flex items-center whitespace-nowrap">
+                Free Audit
+              </Link>
               <a
                 href={TANGISON_CONTACT.parentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-[#f8f8f7] py-2"
+                className="py-2 min-h-[44px] inline-flex items-center whitespace-nowrap"
               >
                 tangison.com
               </a>
@@ -79,143 +78,80 @@ export const Footer: React.FC<FooterProps> = ({
                 href={TANGISON_CONTACT.oryxUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-sm text-[#f8f8f7] py-2"
+                className="py-2 min-h-[44px] inline-flex items-center whitespace-nowrap"
               >
                 oryxinstitute.org
-              </a>
-              <a
-                href="/about"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenModal('careers');
-                }}
-                className="text-sm text-[#f8f8f7] cursor-pointer py-2"
-              >
-                Careers
-              </a>
-              <a
-                href="/audit"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenModal('audit');
-                }}
-                className="text-sm text-[#f8f8f7] cursor-pointer py-2"
-              >
-                Free Audit
               </a>
             </div>
           </div>
         </div>
 
-        <div className="mt-14 sm:mt-24 pt-8 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+        <div className="mt-10 sm:mt-14 pt-5 border-t border-white/10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <WhatsAppStarter inputId="footer-whatsapp" variant="footer" />
 
-          <div className="flex flex-col lg:items-end gap-3 text-xs text-[#f8f8f7]">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 collins-sibling-dim">
-              <span className="text-[#f8f8f7]/75">
-                {TANGISON_CONTACT.location} · {TANGISON_CONTACT.hours}
-              </span>
-              <a
-                href="/brand"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenModal('brand');
-                }}
-                className="cursor-pointer"
-              >
-                Brand System
-              </a>
-              <a
-                href="/contact"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenModal('inquiry');
-                }}
-                className="cursor-pointer"
-              >
-                Contact
-              </a>
-              <a
-                href="/privacy"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate({ page: 'legal', slug: 'privacy' });
-                }}
-                className="cursor-pointer"
-              >
+          <div className="flex flex-col lg:items-end gap-1.5">
+            <div className="flex flex-wrap items-center lg:justify-end gap-x-3.5 gap-y-1 text-[11px] sm:text-xs text-[#f8f8f7]/75 collins-sibling-dim">
+              <Link href="/brand" className="whitespace-nowrap min-h-[28px] inline-flex items-center hover:text-white">
+                Brand
+              </Link>
+              <Link href="/sitemap" className="whitespace-nowrap min-h-[28px] inline-flex items-center hover:text-white">
+                Sitemap
+              </Link>
+              <Link href="/accessibility" className="whitespace-nowrap min-h-[28px] inline-flex items-center hover:text-white">
+                Accessibility
+              </Link>
+              <Link href="/privacy" className="whitespace-nowrap min-h-[28px] inline-flex items-center hover:text-white">
                 Privacy
-              </a>
-              <a
-                href="/terms"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate({ page: 'legal', slug: 'terms' });
-                }}
-                className="cursor-pointer"
-              >
+              </Link>
+              <Link href="/terms" className="whitespace-nowrap min-h-[28px] inline-flex items-center hover:text-white">
                 Terms
-              </a>
-              <a
-                href="/cookies"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate({ page: 'legal', slug: 'cookies' });
-                }}
-                className="cursor-pointer"
-              >
+              </Link>
+              <Link href="/cookies" className="whitespace-nowrap min-h-[28px] inline-flex items-center hover:text-white">
                 Cookies
-              </a>
-              <a
-                href="/refund-policy"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate({ page: 'legal', slug: 'refund-policy' });
-                }}
-                className="cursor-pointer"
-              >
-                Refund Policy
-              </a>
+              </Link>
+              <Link href="/refund-policy" className="whitespace-nowrap min-h-[28px] inline-flex items-center hover:text-white">
+                Refunds
+              </Link>
               <button
                 type="button"
-                onClick={onOpenCookieSettings}
-                className="cursor-pointer text-left hover:text-white"
+                onClick={openPreferences}
+                className="cursor-pointer whitespace-nowrap min-h-[44px] inline-flex items-center text-left hover:text-white"
               >
-                Cookie Settings
+                Cookie settings
               </button>
             </div>
-            <p className="text-xs text-[#f8f8f7]/70">
-              Joint venture of{' '}
+
+            <p className="text-[11px] text-[#f8f8f7]/65 leading-normal">
+              Windhoek ·{' '}
               <a
                 href={TANGISON_CONTACT.parentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#f8f8f7]/90 underline underline-offset-2 hover:text-white"
+                className="hover:text-[#f8f8f7] transition-colors"
               >
-                Tangison Technologies
+                Tangison
               </a>{' '}
-              &amp;{' '}
+              ×{' '}
               <a
                 href={TANGISON_CONTACT.oryxUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#f8f8f7]/90 underline underline-offset-2 hover:text-white"
+                className="hover:text-[#f8f8f7] transition-colors"
               >
                 Oryx Institute
-              </a>{' '}
-              ·{' '}
-              <a
-                href={TANGISON_CONTACT.studioUrl}
-                className="text-[#f8f8f7]/90 hover:text-white"
-              >
-                studio.tangison.com
-              </a>{' '}
-              &amp;{' '}
-              <a
-                href={TANGISON_CONTACT.oryxStudioUrl}
-                className="text-[#f8f8f7]/90 hover:text-white"
-              >
-                studio.oryxinstitute.org
               </a>
+              {JV_HOST.enabled && (
+                <span className="hidden sm:inline">
+                  {' '}·{' '}
+                  <a href={TANGISON_CONTACT.studioUrl} className="hover:text-[#f8f8f7] transition-colors">
+                    studio.tangison.com
+                  </a>{' '}
+                  /{' '}
+                  <a href={JV_HOST.url} className="hover:text-[#f8f8f7] transition-colors">
+                    studio.oryxinstitute.org
+                  </a>
+                </span>
+              )}
             </p>
           </div>
         </div>

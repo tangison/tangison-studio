@@ -1,24 +1,30 @@
 # The Tangison Studio
 
-> Brand systems, fast platforms, and private AI built in Windhoek, Namibia. A joint venture of [Tangison Technologies](https://tangison.com) and [Oryx Institute](https://oryxinstitute.org), published at https://studio.tangison.com and https://studio.oryxinstitute.org.
+> Brand systems and web engineering built in Windhoek, Namibia, alongside private AI systems. An official joint venture of [Tangison Technologies](https://tangison.com) and [Oryx Institute](https://oryxinstitute.org), published at https://studio.tangison.com and https://studio.oryxinstitute.org.
 
-## Core Practice Areas
-- **Brand Identity & Positioning**: Clear market positioning, typography systems, and commercial trust.
+## Core Practice Areas & Pricing Tiers
+- **Brand Identity & Positioning**: Positioning research and visual identity systems built for clear communication.
 - **Digital Platforms & Products**: Fast websites, operational portals, booking flows, and direct WhatsApp capture.
-- **Applied & Self-Hosted Intelligence**: Practical domain assistants, private search pipelines, and open-weight compute.
+- **Applied & Self-Hosted Intelligence**: Private search indexes and domain assistants hosted on infrastructure you control.
+- **Published Indicative Pricing**: Foundation / Sprint (From N$ 4,500), Growth / Full Build (From N$ 10,500), Scale / Platform (From N$ 24,000), Enterprise / Custom Systems (From N$ 45,000+).
 
 ## Primary Pages
-- [Home](https://studio.tangison.com/): Flagship overview, trusted clients, and studio practice.
-- [Selected Client Work](https://studio.tangison.com/case-studies): Ten case studies across hospitality, fintech, polytechnic research, supply chain, and engineering.
+- [Home](https://studio.tangison.com/): Studio overview, mechanism, process steps, FAQs, and client roster.
+- [Selected Client Work](https://studio.tangison.com/case-studies): Eleven featured case studies selected from over 25 live websites across hospitality, community relief, fintech, polytechnic research, supply chain, and engineering.
 - [Capabilities](https://studio.tangison.com/programs): Eleven modular scopes from brand positioning through private AI systems.
-- [Notes & Insights](https://studio.tangison.com/arts-culture): Essays on design craft, training cohorts, and engineering in Namibia.
-- [About & Joint Venture](https://studio.tangison.com/about): Windhoek studio operations backed by Tangison Technologies and Oryx Institute.
-- [Brand System](https://studio.tangison.com/brand): Warm Paper, Espresso Ink, Studio Teal, Space Grotesk Variable, and DM Sans Variable tokens.
-- [Work With Us / Contact](https://studio.tangison.com/contact): Direct project scoping and WhatsApp consultation desk.
-- [Privacy Policy](https://studio.tangison.com/privacy): Joint data stewardship commitments.
-- [Terms & Conditions](https://studio.tangison.com/terms): Engagement scoping terms and trademark notices.
-- [Cookie Policy](https://studio.tangison.com/cookies): Breakdown of essential storage and consent choices.
-- [Refund & Cancellation Policy](https://studio.tangison.com/refund-policy): Milestone billing, scope changes, and refund timelines.
+- [Pricing & Scope Tiers](https://studio.tangison.com/pricing): Full investment tiers, deliverable breakdowns, comparison table, and billing answers.
+- [Frequently Asked Questions](https://studio.tangison.com/faq): Searchable studio answers on fees, turnaround, repository ownership, and security headers.
+- [Notes & Insights](https://studio.tangison.com/insights): Filterable field notes on web engineering and technical training in Namibia.
+- [About & Joint Venture](https://studio.tangison.com/about): Windhoek West studio operations, leadership leads, and governance backed by Tangison Technologies CC and Oryx Institute.
+- [Careers & Open Roles](https://studio.tangison.com/careers): Team structure, benefits, listed roles, and direct open application form.
+- [Brand System](https://studio.tangison.com/brand): Warm Paper (#f8f8f7), Espresso Ink (#140700), Studio Teal AA (#0f766e), Muted Ink AA (#5e5855), and Inter (variable weights), single-family typography.
+- [Work With Us / Contact](https://studio.tangison.com/contact): Project scoping form, free site audit desk, Windhoek West directions, and direct WhatsApp routing.
+- [HTML Sitemap](https://studio.tangison.com/sitemap): Human-readable directory of all site routes and compliance documents.
+- [Accessibility Statement](https://studio.tangison.com/accessibility): WCAG 2.1 Level AA contrast targets and keyboard navigation standards.
+- [Privacy Policy](https://studio.tangison.com/privacy): Joint data stewardship, DPO contact, and export/deletion rights.
+- [Terms & Conditions](https://studio.tangison.com/terms): Scoping terms and joint venture contracting rules under Namibian law.
+- [Cookie Policy](https://studio.tangison.com/cookies): Cookie-free telemetry disclosure, strictly necessary storage, and browser consent preferences.
+- [Refund & Cancellation Policy](https://studio.tangison.com/refund-policy): Milestone billing rules, disclaimer, and refund timelines.
 
 ## Direct Contact
 - Primary Web: https://studio.tangison.com

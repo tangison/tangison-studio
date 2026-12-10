@@ -10,18 +10,22 @@
 - **Contact**: studio@tangison.com | WhatsApp +264 85 341 1522
 
 ## Application Stack
-- **Frontend**: React 19 + TypeScript + Vite 8 + Tailwind CSS v4
-- **Typography**: Self-hosted `@fontsource-variable/space-grotesk` and `@fontsource-variable/dm-sans`
-- **Routing**: History API clean routes (`/case-studies`, `/programs`, `/arts-culture`, `/about`, `/brand`, `/contact`, `/privacy`, `/terms`, `/cookies`, `/refund-policy`) with build-time semantic HTML shells and `/404.html` fallback.
+- **Frontend**: Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4 + Pagefind
+- **Typography**: Inter (variable weights), single family via `next/font/google` (`--font-inter`)
+- **Routing**: App Router clean routes (`/case-studies`, `/programs`, `/pricing`, `/faq`, `/insights`, `/about`, `/careers`, `/brand`, `/sitemap`, `/accessibility`, `/contact`, `/privacy`, `/terms`, `/cookies`, `/refund-policy`) with permanent 301/308 legacy redirects and branded `noindex` HTTP error pages (`/400` through `/504`).
 
 ## Canonical Endpoints
 - [Home](https://studio.tangison.com/)
 - [Selected Client Work](https://studio.tangison.com/case-studies)
 - [Capabilities](https://studio.tangison.com/programs)
-- [Notes & Insights](https://studio.tangison.com/arts-culture)
+- [Pricing & Scope Tiers](https://studio.tangison.com/pricing)
+- [Frequently Asked Questions](https://studio.tangison.com/faq)
+- [Notes & Insights](https://studio.tangison.com/insights)
 - [About & Joint Venture](https://studio.tangison.com/about)
+- [Careers & Open Roles](https://studio.tangison.com/careers)
 - [Brand System](https://studio.tangison.com/brand)
 - [Contact & Scoping](https://studio.tangison.com/contact)
+- [HTML Sitemap](https://studio.tangison.com/sitemap)
 - [Privacy Policy](https://studio.tangison.com/privacy)
 - [Terms & Conditions](https://studio.tangison.com/terms)
 - [Cookie Policy](https://studio.tangison.com/cookies)

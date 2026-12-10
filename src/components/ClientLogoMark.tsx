@@ -1,0 +1,60 @@
+import React from 'react';
+import Image from 'next/image';
+import { getLogoSurfaceClasses } from '@/lib/studioLogic';
+import type { WorkLogo } from '@/lib/workManifest';
+
+interface ClientLogoMarkProps {
+  name: string;
+  logo: WorkLogo;
+  size?: 'sm' | 'md' | 'lg';
+  grayscaleOnRest?: boolean;
+  decorative?: boolean;
+}
+
+export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({
+  name,
+  logo,
+  size = 'md',
+  grayscaleOnRest = false,
+  decorative = true,
+}) => {
+  const { surfaceClass } = getLogoSurfaceClasses(logo);
+
+  const boxDims =
+    size === 'sm'
+      ? 'h-10 px-2.5 py-1.5 max-w-[140px]'
+      : size === 'lg'
+      ? 'h-14 px-4 py-2 max-w-[220px]'
+      : 'h-12 px-3 py-1.5 max-w-[175px]';
+
+  if (!logo.found || !logo.path) {
+    return (
+      <span
+        className={`inline-flex items-center justify-center rounded-lg border px-3 py-1.5 text-xs font-semibold tracking-[-0.02em] bg-[#140700]/85 border-white/20 text-[#f8f8f7] ${
+          grayscaleOnRest ? 'opacity-80 group-hover:opacity-100 transition-opacity' : ''
+        }`}
+      >
+        {name}
+      </span>
+    );
+  }
+
+  return (
+    <span
+      className={`inline-flex items-center justify-center rounded-lg border shrink-0 transition-all duration-300 ${boxDims} ${surfaceClass}`}
+    >
+      <Image
+        src={logo.path}
+        alt={decorative ? '' : name}
+        width={logo.width}
+        height={logo.height}
+        unoptimized={logo.type === 'svg'}
+        className={`h-full w-auto max-w-full object-contain transition-all duration-300 ${
+          grayscaleOnRest
+            ? 'grayscale opacity-95 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100'
+            : ''
+        }`}
+      />
+    </span>
+  );
+};

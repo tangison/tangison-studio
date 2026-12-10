@@ -1,0 +1,1823 @@
+{
+  "generatedAt": "2026-12-09T16:42:30Z",
+  "studio": "The Tangison Studio",
+  "totalClients": 28,
+  "clients": [
+    {
+      "slug": "big-brother-guesthouse",
+      "name": "Big Brother Guesthouse",
+      "domain": "bigbrotherguesthouse.com",
+      "sourceUrl": "https://www.bigbrotherguesthouse.com/",
+      "sector": "Hospitality",
+      "location": "Usakos, Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/big-brother-guesthouse/logo.png",
+        "type": "png",
+        "width": 192,
+        "height": 179,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/big-brother-guesthouse/hero-1.webp",
+          "width": 1600,
+          "height": 1200,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://www.bigbrotherguesthouse.com/images/pool-umbrellas-lapas.jpg"
+        },
+        {
+          "path": "/work/big-brother-guesthouse/hero-2.webp",
+          "width": 1584,
+          "height": 786,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.bigbrotherguesthouse.com/images/building-main-yellow.jpg"
+        },
+        {
+          "path": "/work/big-brother-guesthouse/hero-3.webp",
+          "width": 1600,
+          "height": 720,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.bigbrotherguesthouse.com/images/hero-pool-gardens.jpg"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/big-brother-guesthouse/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/big-brother-guesthouse/full.webp",
+          "width": 1988,
+          "height": 16000
+        },
+        "mobileFull": {
+          "path": "/work/big-brother-guesthouse/mobile-full.webp",
+          "width": 578,
+          "height": 16000
+        }
+      },
+      "accentHex": "#08b8e8",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 179
+    },
+    {
+      "slug": "c4-restaurant",
+      "name": "C4 Restaurant & Bar",
+      "domain": "c4restaurant.com",
+      "sourceUrl": "https://www.c4restaurant.com/",
+      "sector": "Hospitality",
+      "location": "Swakopmund, Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/c4-restaurant/logo.svg",
+        "type": "svg",
+        "width": 1889,
+        "height": 585,
+        "luminance": "light",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/c4-restaurant/hero-1.webp",
+          "width": 1200,
+          "height": 906,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://www.c4restaurant.com/photos/hero-braai.webp"
+        },
+        {
+          "path": "/work/c4-restaurant/hero-2.webp",
+          "width": 1200,
+          "height": 903,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.c4restaurant.com/photos/hero-feast.webp"
+        },
+        {
+          "path": "/work/c4-restaurant/hero-3.webp",
+          "width": 1200,
+          "height": 901,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.c4restaurant.com/photos/hero-patio.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/c4-restaurant/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/c4-restaurant/full.webp",
+          "width": 2880,
+          "height": 5122
+        },
+        "mobileFull": {
+          "path": "/work/c4-restaurant/mobile-full.webp",
+          "width": 780,
+          "height": 7750
+        }
+      },
+      "accentHex": "#25d366",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 180
+    },
+    {
+      "slug": "gods-hope-kitchen",
+      "name": "God's Hope Children Kitchen",
+      "domain": "itsgodshope.org",
+      "sourceUrl": "https://itsgodshope.org/",
+      "sector": "Non-Profit",
+      "location": "Windhoek, Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/gods-hope-kitchen/logo.png",
+        "type": "png",
+        "width": 720,
+        "height": 267,
+        "luminance": "neutral",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/gods-hope-kitchen/hero-1.webp",
+          "width": 1200,
+          "height": 670,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://itsgodshope.org/assets/opt/hero-children-joyful.webp"
+        },
+        {
+          "path": "/work/gods-hope-kitchen/hero-2.webp",
+          "width": 1024,
+          "height": 768,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://itsgodshope.org/assets/opt/delivery-truck.webp"
+        },
+        {
+          "path": "/work/gods-hope-kitchen/hero-3.webp",
+          "width": 1024,
+          "height": 768,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://itsgodshope.org/assets/opt/red-dress-children-queue.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/gods-hope-kitchen/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/gods-hope-kitchen/full.webp",
+          "width": 2252,
+          "height": 16000
+        },
+        "mobileFull": {
+          "path": "/work/gods-hope-kitchen/mobile-full.webp",
+          "width": 423,
+          "height": 16000
+        }
+      },
+      "accentHex": "#5f6d54",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 168
+    },
+    {
+      "slug": "kalinasho",
+      "name": "Kalinasho",
+      "domain": "kalinasho.com",
+      "sourceUrl": "https://kalinasho.com/",
+      "sector": "Agriculture & Retail",
+      "location": "Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/kalinasho/logo.svg",
+        "type": "svg",
+        "width": 1024,
+        "height": 1024,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/kalinasho/hero-1.webp",
+          "width": 1100,
+          "height": 1016,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://kalinasho.com/images/site/about-wheat-field.webp"
+        },
+        {
+          "path": "/work/kalinasho/hero-2.webp",
+          "width": 1400,
+          "height": 933,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://kalinasho.com/images/site/group-range.webp"
+        },
+        {
+          "path": "/work/kalinasho/hero-3.webp",
+          "width": 667,
+          "height": 1000,
+          "role": "section",
+          "below800": true,
+          "sourceUrl": "https://kalinasho.com/images/products/mahangu-cookies.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/kalinasho/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/kalinasho/full.webp",
+          "width": 2880,
+          "height": 11862
+        },
+        "mobileFull": {
+          "path": "/work/kalinasho/mobile-full.webp",
+          "width": 633,
+          "height": 15999
+        }
+      },
+      "accentHex": "#355f17",
+      "capturedAt": "2026-12-09",
+      "notes": [
+        "Asset hero-3.webp is 667px wide (< 800px threshold)"
+      ],
+      "visualStrength": 161
+    },
+    {
+      "slug": "mendozer",
+      "name": "Mendozer Investments",
+      "domain": "mendozer.com",
+      "sourceUrl": "https://mendozer.com/",
+      "sector": "Engineering & Telecoms",
+      "location": "Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/mendozer/logo.svg",
+        "type": "svg",
+        "width": 1024,
+        "height": 401,
+        "luminance": "light",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/mendozer/hero-1.webp",
+          "width": 960,
+          "height": 540,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://mendozer.com/videos/hero/desert-loop-poster.webp"
+        },
+        {
+          "path": "/work/mendozer/hero-2.webp",
+          "width": 1054,
+          "height": 1400,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://mendozer.com/images/blog/shu-splush-promo.webp"
+        },
+        {
+          "path": "/work/mendozer/hero-3.webp",
+          "width": 810,
+          "height": 1080,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://mendozer.com/images/projects/cooling/IMG-20260808-WA0047.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/mendozer/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/mendozer/full.webp",
+          "width": 1834,
+          "height": 16000
+        },
+        "mobileFull": {
+          "path": "/work/mendozer/mobile-full.webp",
+          "width": 543,
+          "height": 15999
+        }
+      },
+      "accentHex": "#1c4e89",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 155
+    },
+    {
+      "slug": "mundesha",
+      "name": "Mundesha",
+      "domain": "mundesha.com",
+      "sourceUrl": "https://www.mundesha.com/",
+      "sector": "Engineering & Trades",
+      "location": "Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/mundesha/logo.svg",
+        "type": "svg",
+        "width": 3510,
+        "height": 1107,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/mundesha/hero-1.webp",
+          "width": 1400,
+          "height": 1464,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://www.mundesha.com/images/hero-ac-technician.webp"
+        },
+        {
+          "path": "/work/mundesha/hero-2.webp",
+          "width": 1280,
+          "height": 960,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.mundesha.com/images/gallery/white-prefab-building-new-pipework.webp"
+        },
+        {
+          "path": "/work/mundesha/hero-3.webp",
+          "width": 960,
+          "height": 1280,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.mundesha.com/images/gallery/split-ac-installation-ladder.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/mundesha/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/mundesha/full.webp",
+          "width": 2880,
+          "height": 12006
+        },
+        "mobileFull": {
+          "path": "/work/mundesha/mobile-full.webp",
+          "width": 512,
+          "height": 16000
+        }
+      },
+      "accentHex": "#e8c8a8",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 170
+    },
+    {
+      "slug": "oryx-institute",
+      "name": "Oryx Institute",
+      "domain": "oryxinstitute.org",
+      "sourceUrl": "https://oryxinstitute.org",
+      "sector": "Education & Research",
+      "location": "Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/oryx-institute/logo.svg",
+        "type": "svg",
+        "width": 646,
+        "height": 223,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/oryx-institute/hero-1.webp",
+          "width": 1200,
+          "height": 896,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://oryxinstitute.org/images/studio/namibia-horizon-collage.webp"
+        },
+        {
+          "path": "/work/oryx-institute/hero-2.webp",
+          "width": 1376,
+          "height": 768,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://oryxinstitute.org/images/oryx/oryx-plains.webp"
+        },
+        {
+          "path": "/work/oryx-institute/hero-3.webp",
+          "width": 1376,
+          "height": 768,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://oryxinstitute.org/images/oryx/oryx-twilight.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/oryx-institute/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/oryx-institute/full.webp",
+          "width": 2154,
+          "height": 16000
+        },
+        "mobileFull": {
+          "path": "/work/oryx-institute/mobile-full.webp",
+          "width": 470,
+          "height": 15999
+        }
+      },
+      "accentHex": "#71111f",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 180
+    },
+    {
+      "slug": "weca-offroad",
+      "name": "Weca Offroad",
+      "domain": "wecaoffroad.com",
+      "sourceUrl": "https://wecaoffroad.com/",
+      "sector": "Automotive & Retail",
+      "location": "Windhoek, Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/weca-offroad/logo.png",
+        "type": "png",
+        "width": 523,
+        "height": 477,
+        "luminance": "neutral",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/weca-offroad/hero-1.webp",
+          "width": 2400,
+          "height": 1792,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://wecaoffroad.com/images/hero/slide-2.webp"
+        },
+        {
+          "path": "/work/weca-offroad/hero-2.webp",
+          "width": 1440,
+          "height": 1080,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://wecaoffroad.com/images/gallery/rooftent_with_awning_01.webp"
+        },
+        {
+          "path": "/work/weca-offroad/hero-3.webp",
+          "width": 1080,
+          "height": 1080,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://wecaoffroad.com/images/gallery/awning_desert_01.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/weca-offroad/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/weca-offroad/full.webp",
+          "width": 2880,
+          "height": 10622
+        },
+        "mobileFull": {
+          "path": "/work/weca-offroad/mobile-full.webp",
+          "width": 780,
+          "height": 14206
+        }
+      },
+      "accentHex": "#e67e22",
+      "capturedAt": "2026-12-09",
+      "notes": [
+        "Site contains Coming Soon sections"
+      ],
+      "visualStrength": 155
+    },
+    {
+      "slug": "smarth2o",
+      "name": "Smart H2O",
+      "domain": "smarth2o.com.na",
+      "sourceUrl": "https://smarth2o.com.na/",
+      "sector": "Water Systems",
+      "location": "Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/smarth2o/logo.svg",
+        "type": "svg",
+        "width": 883,
+        "height": 253,
+        "luminance": "neutral",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/smarth2o/hero-1.webp",
+          "width": 1451,
+          "height": 810,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://smarth2o.com.na/images/smart-h2o-scene.webp"
+        },
+        {
+          "path": "/work/smarth2o/hero-2.webp",
+          "width": 1128,
+          "height": 624,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://smarth2o.com.na/videos/waterfall-hero-poster.webp"
+        },
+        {
+          "path": "/work/smarth2o/hero-3.webp",
+          "width": 960,
+          "height": 1280,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://smarth2o.com.na/images/machine-factory.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/smarth2o/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/smarth2o/full.webp",
+          "width": 2880,
+          "height": 9736
+        },
+        "mobileFull": {
+          "path": "/work/smarth2o/mobile-full.webp",
+          "width": 780,
+          "height": 10740
+        }
+      },
+      "accentHex": "#0868e8",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 181
+    },
+    {
+      "slug": "c4-student-stay",
+      "name": "C4 Student Stay",
+      "domain": "c4studentstay.com",
+      "sourceUrl": "https://c4studentstay.com/",
+      "sector": "Property & Housing",
+      "location": "Windhoek, Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/c4-student-stay/logo.svg",
+        "type": "svg",
+        "width": 1499,
+        "height": 362,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/c4-student-stay/hero-1.webp",
+          "width": 1492,
+          "height": 1565,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://c4studentstay.com/photos/exterior-garage.webp"
+        },
+        {
+          "path": "/work/c4-student-stay/hero-2.webp",
+          "width": 1188,
+          "height": 1166,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://c4studentstay.com/photos/exterior-entrance.webp"
+        },
+        {
+          "path": "/work/c4-student-stay/hero-3.webp",
+          "width": 1168,
+          "height": 1166,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://c4studentstay.com/photos/exterior-path.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/c4-student-stay/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/c4-student-stay/full.webp",
+          "width": 2880,
+          "height": 7906
+        },
+        "mobileFull": {
+          "path": "/work/c4-student-stay/mobile-full.webp",
+          "width": 780,
+          "height": 8422
+        }
+      },
+      "accentHex": "#044747",
+      "capturedAt": "2026-12-09",
+      "notes": [
+        "Site displays sample/preview notices"
+      ],
+      "visualStrength": 138
+    },
+    {
+      "slug": "hola-credit",
+      "name": "Hola Credit",
+      "domain": "hola.tangison.com",
+      "sourceUrl": "https://hola.tangison.com/",
+      "sector": "Fintech",
+      "location": "Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/hola-credit/logo.png",
+        "type": "png",
+        "width": 180,
+        "height": 180,
+        "luminance": "light",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/hola-credit/hero-1.webp",
+          "width": 1280,
+          "height": 640,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://hola.tangison.com/images/landing/hero-greeting.webp"
+        },
+        {
+          "path": "/work/hola-credit/hero-2.webp",
+          "width": 768,
+          "height": 384,
+          "role": "section",
+          "below800": true,
+          "sourceUrl": "https://hola.tangison.com/images/landing/market-dawn.webp"
+        },
+        {
+          "path": "/work/hola-credit/hero-3.webp",
+          "width": 448,
+          "height": 597,
+          "role": "section",
+          "below800": true,
+          "sourceUrl": "https://hola.tangison.com/images/landing/persona-freelancer.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/hola-credit/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/hola-credit/full.webp",
+          "width": 2880,
+          "height": 15000
+        },
+        "mobileFull": {
+          "path": "/work/hola-credit/mobile-full.webp",
+          "width": 652,
+          "height": 16000
+        }
+      },
+      "accentHex": "#f8d8b8",
+      "capturedAt": "2026-12-09",
+      "notes": [
+        "Asset hero-2.webp is 768px wide (< 800px threshold)",
+        "Asset hero-3.webp is 448px wide (< 800px threshold)"
+      ],
+      "visualStrength": 168
+    },
+    {
+      "slug": "bks-contractors",
+      "name": "BKS Contractors",
+      "domain": "bkscontractors.cc",
+      "sourceUrl": "https://bkscontractors.cc/",
+      "sector": "Construction & Trades",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/bks-contractors/logo.png",
+        "type": "png",
+        "width": 839,
+        "height": 297,
+        "luminance": "light",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/bks-contractors/hero-1.webp",
+          "width": 3000,
+          "height": 2000,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://sfile.chatglm.cn/images-ppt/41661bbfcdf4.jpg"
+        },
+        {
+          "path": "/work/bks-contractors/hero-2.webp",
+          "width": 1024,
+          "height": 1024,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://sfile.chatglm.cn/images-ppt/328b6a0551c4.jpg"
+        },
+        {
+          "path": "/work/bks-contractors/hero-3.webp",
+          "width": 2560,
+          "height": 1709,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://sfile.chatglm.cn/images-ppt/e5835b1a4fef.jpg"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/bks-contractors/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/bks-contractors/full.webp",
+          "width": 2880,
+          "height": 8726
+        },
+        "mobileFull": {
+          "path": "/work/bks-contractors/mobile-full.webp",
+          "width": 780,
+          "height": 12628
+        }
+      },
+      "accentHex": "#789838",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 90
+    },
+    {
+      "slug": "cluster-leaf-safaris",
+      "name": "Cluster Leaf Safaris",
+      "domain": "clusterleafsafaris.com",
+      "sourceUrl": "https://www.clusterleafsafaris.com/",
+      "sector": "Travel & Safaris",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/cluster-leaf-safaris/logo.png",
+        "type": "png",
+        "width": 3214,
+        "height": 1906,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/cluster-leaf-safaris/hero-1.webp",
+          "width": 1440,
+          "height": 810,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://www.clusterleafsafaris.com/assets/images/hero/hero-silhouette.jpg"
+        },
+        {
+          "path": "/work/cluster-leaf-safaris/hero-2.webp",
+          "width": 2400,
+          "height": 1348,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.clusterleafsafaris.com/assets/images/gallery/dead-vlei.webp"
+        },
+        {
+          "path": "/work/cluster-leaf-safaris/hero-3.webp",
+          "width": 2400,
+          "height": 1348,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.clusterleafsafaris.com/assets/images/gallery/leopard-at-khwai.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/cluster-leaf-safaris/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/cluster-leaf-safaris/full.webp",
+          "width": 2880,
+          "height": 10560
+        },
+        "mobileFull": {
+          "path": "/work/cluster-leaf-safaris/mobile-full.webp",
+          "width": 738,
+          "height": 16000
+        }
+      },
+      "accentHex": "#b0502f",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 71
+    },
+    {
+      "slug": "crescendo-namibia",
+      "name": "Crescendo Namibia",
+      "domain": "crescendona.com",
+      "sourceUrl": "https://www.crescendona.com/",
+      "sector": "Music Retail",
+      "location": "Windhoek, Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/crescendo-namibia/logo.png",
+        "type": "png",
+        "width": 2516,
+        "height": 2482,
+        "luminance": "light",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/crescendo-namibia/hero-1.webp",
+          "width": 1200,
+          "height": 1200,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://www.crescendona.com/wp-content/uploads/crescendo-products/guitars/cort-ad810-acoustic.webp"
+        },
+        {
+          "path": "/work/crescendo-namibia/hero-2.webp",
+          "width": 1024,
+          "height": 1024,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.crescendona.com/wp-content/uploads/2026/10/td73.jpg"
+        },
+        {
+          "path": "/work/crescendo-namibia/hero-3.webp",
+          "width": 1024,
+          "height": 576,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.crescendona.com/wp-content/themes/crescendo/assets/img/hero/tablet.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/crescendo-namibia/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/crescendo-namibia/full.webp",
+          "width": 2880,
+          "height": 7638
+        },
+        "mobileFull": {
+          "path": "/work/crescendo-namibia/mobile-full.webp",
+          "width": 780,
+          "height": 7910
+        }
+      },
+      "accentHex": "#29aeec",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 74
+    },
+    {
+      "slug": "dieselman-nam",
+      "name": "Dieselman Nam",
+      "domain": "dieselman-nam.com",
+      "sourceUrl": "https://dieselman-nam.com/",
+      "sector": "Automotive & Fleet",
+      "location": "Walvis Bay, Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/dieselman-nam/logo.svg",
+        "type": "svg",
+        "width": 800,
+        "height": 656,
+        "luminance": "neutral",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/dieselman-nam/hero-1.webp",
+          "width": 1672,
+          "height": 941,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://dieselman-nam.com/assets/images/full/service-undercarriage.png"
+        },
+        {
+          "path": "/work/dieselman-nam/hero-2.webp",
+          "width": 1536,
+          "height": 1024,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://dieselman-nam.com/assets/images/avif/support-tyre-tread-texture-1600.avif"
+        },
+        {
+          "path": "/work/dieselman-nam/hero-3.webp",
+          "width": 2172,
+          "height": 724,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://dieselman-nam.com/assets/images/full/banner-namib-road-wide.png"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/dieselman-nam/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/dieselman-nam/full.webp",
+          "width": 2539,
+          "height": 16000
+        },
+        "mobileFull": {
+          "path": "/work/dieselman-nam/mobile-full.webp",
+          "width": 643,
+          "height": 16000
+        }
+      },
+      "accentHex": "#785848",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 85
+    },
+    {
+      "slug": "enchanted-artistry",
+      "name": "Enchanted Artistry",
+      "domain": "enchantedna.com",
+      "sourceUrl": "https://enchantedna.com/",
+      "sector": "Beauty & Coaching",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/enchanted-artistry/logo.png",
+        "type": "png",
+        "width": 1035,
+        "height": 596,
+        "luminance": "light",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/enchanted-artistry/hero-1.webp",
+          "width": 1600,
+          "height": 800,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://enchantedna.com/images/hero-floral.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/enchanted-artistry/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/enchanted-artistry/full.webp",
+          "width": 2880,
+          "height": 11580
+        },
+        "mobileFull": {
+          "path": "/work/enchanted-artistry/mobile-full.webp",
+          "width": 1336,
+          "height": 16000
+        }
+      },
+      "accentHex": "#59374f",
+      "capturedAt": "2026-12-09",
+      "notes": [
+        "Only 1 editorial image >= 800px wide extracted; section icon assets omitted"
+      ],
+      "visualStrength": 72
+    },
+    {
+      "slug": "gifted-with-purpose",
+      "name": "Gifted With Purpose",
+      "domain": "giftedwithpurpose.net",
+      "sourceUrl": "https://www.giftedwithpurpose.net/",
+      "sector": "E-commerce & Apparel",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/gifted-with-purpose/logo.svg",
+        "type": "svg",
+        "width": 1024,
+        "height": 1014,
+        "luminance": "light",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/gifted-with-purpose/hero-1.webp",
+          "width": 800,
+          "height": 1200,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://www.giftedwithpurpose.net/assets/products/flyer-teacher-appreciation.jpg"
+        },
+        {
+          "path": "/work/gifted-with-purpose/hero-2.webp",
+          "width": 560,
+          "height": 627,
+          "role": "section",
+          "below800": true,
+          "sourceUrl": "https://www.giftedwithpurpose.net/assets/products/studio-self-love-355ml@sm.jpg"
+        },
+        {
+          "path": "/work/gifted-with-purpose/hero-3.webp",
+          "width": 560,
+          "height": 627,
+          "role": "section",
+          "below800": true,
+          "sourceUrl": "https://www.giftedwithpurpose.net/assets/products/studio-god-says-you-are-600ml@sm.jpg"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/gifted-with-purpose/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/gifted-with-purpose/full.webp",
+          "width": 2880,
+          "height": 14428
+        },
+        "mobileFull": {
+          "path": "/work/gifted-with-purpose/mobile-full.webp",
+          "width": 667,
+          "height": 16000
+        }
+      },
+      "accentHex": "#0b6b41",
+      "capturedAt": "2026-12-09",
+      "notes": [
+        "Site contains Coming Soon sections",
+        "Asset hero-2.webp is 560px wide (< 800px threshold)",
+        "Asset hero-3.webp is 560px wide (< 800px threshold)"
+      ],
+      "visualStrength": 4
+    },
+    {
+      "slug": "liger-tours",
+      "name": "Liger Tours Namibia",
+      "domain": "ligertours.com",
+      "sourceUrl": "https://ligertours.com/",
+      "sector": "Travel & Safaris",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/liger-tours/logo.svg",
+        "type": "svg",
+        "width": 2560,
+        "height": 841,
+        "luminance": "light",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/liger-tours/hero-1.webp",
+          "width": 2048,
+          "height": 1365,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://ligertours.com/imagery/web/safari-vehicle-red-sand.webp"
+        },
+        {
+          "path": "/work/liger-tours/hero-2.webp",
+          "width": 810,
+          "height": 1013,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://ligertours.com/imagery/crops/antelope-herd-savanna-4x5.webp"
+        },
+        {
+          "path": "/work/liger-tours/hero-3.webp",
+          "width": 2040,
+          "height": 1530,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://ligertours.com/imagery/web/deadvlei-blue-sky.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/liger-tours/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/liger-tours/full.webp",
+          "width": 1943,
+          "height": 16000
+        },
+        "mobileFull": {
+          "path": "/work/liger-tours/mobile-full.webp",
+          "width": 414,
+          "height": 16000
+        }
+      },
+      "accentHex": "#744642",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 97
+    },
+    {
+      "slug": "lr-clearing",
+      "name": "L&R Clearing Agency",
+      "domain": "lrclearing.com",
+      "sourceUrl": "https://www.lrclearing.com/",
+      "sector": "Logistics & Freight",
+      "location": "Walvis Bay, Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/lr-clearing/logo.png",
+        "type": "png",
+        "width": 669,
+        "height": 373,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/lr-clearing/hero-1.webp",
+          "width": 1200,
+          "height": 896,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://www.lrclearing.com/images/hero.jpeg"
+        },
+        {
+          "path": "/work/lr-clearing/hero-2.webp",
+          "width": 1920,
+          "height": 1080,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.lrclearing.com/images/borders/noordoewer-border.jpeg"
+        },
+        {
+          "path": "/work/lr-clearing/hero-3.webp",
+          "width": 1920,
+          "height": 1080,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.lrclearing.com/images/borders/wenela-border.jpeg"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/lr-clearing/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/lr-clearing/full.webp",
+          "width": 2880,
+          "height": 12844
+        },
+        "mobileFull": {
+          "path": "/work/lr-clearing/mobile-full.webp",
+          "width": 737,
+          "height": 16000
+        }
+      },
+      "accentHex": "#c9521f",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 70
+    },
+    {
+      "slug": "mi-way",
+      "name": "MI-WAY by Malu Investment",
+      "domain": "mi-way.org",
+      "sourceUrl": "https://mi-way.org/",
+      "sector": "Mobility & Services",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/mi-way/logo.png",
+        "type": "png",
+        "width": 432,
+        "height": 577,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/mi-way/hero-1.webp",
+          "width": 1200,
+          "height": 896,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://mi-way.org/assets/brand/brand-asset-05.webp"
+        },
+        {
+          "path": "/work/mi-way/hero-2.webp",
+          "width": 1200,
+          "height": 896,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://mi-way.org/assets/brand/brand-asset-04.webp"
+        },
+        {
+          "path": "/work/mi-way/hero-3.webp",
+          "width": 1200,
+          "height": 896,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://mi-way.org/assets/brand/brand-asset-07.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/mi-way/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/mi-way/full.webp",
+          "width": 2880,
+          "height": 11820
+        },
+        "mobileFull": {
+          "path": "/work/mi-way/mobile-full.webp",
+          "width": 780,
+          "height": 14880
+        }
+      },
+      "accentHex": "#f5a623",
+      "capturedAt": "2026-12-09",
+      "notes": [
+        "Site contains Coming Soon sections"
+      ],
+      "visualStrength": 35
+    },
+    {
+      "slug": "mm-engineering",
+      "name": "M&M Engineering",
+      "domain": "mmengineeringcc.com",
+      "sourceUrl": "https://www.mmengineeringcc.com/",
+      "sector": "Engineering & Construction",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/mm-engineering/logo.svg",
+        "type": "svg",
+        "width": 1750,
+        "height": 420,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/mm-engineering/hero-1.webp",
+          "width": 2400,
+          "height": 1600,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://www.mmengineeringcc.com/assets/hero-wide-2400.jpg"
+        },
+        {
+          "path": "/work/mm-engineering/hero-2.webp",
+          "width": 1600,
+          "height": 1066,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.mmengineeringcc.com/assets/telecom-1600.jpg"
+        },
+        {
+          "path": "/work/mm-engineering/hero-3.webp",
+          "width": 1600,
+          "height": 1066,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.mmengineeringcc.com/assets/structural-1600.jpg"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/mm-engineering/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/mm-engineering/full.webp",
+          "width": 1890,
+          "height": 16000
+        },
+        "mobileFull": {
+          "path": "/work/mm-engineering/mobile-full.webp",
+          "width": 522,
+          "height": 16000
+        }
+      },
+      "accentHex": "#25d366",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 100
+    },
+    {
+      "slug": "nalago-skincare",
+      "name": "Nalago Skincare",
+      "domain": "nalago-nam.com",
+      "sourceUrl": "https://nalago-nam.com/",
+      "sector": "Beauty & Commerce",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/nalago-skincare/logo.png",
+        "type": "png",
+        "width": 1509,
+        "height": 678,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/nalago-skincare/hero-1.webp",
+          "width": 2080,
+          "height": 2048,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://nalago-nam.com/images/hero/nalago-skincare-namibian-luxury-organic-warm-hero.webp"
+        },
+        {
+          "path": "/work/nalago-skincare/hero-2.webp",
+          "width": 1024,
+          "height": 1024,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://nalago-nam.com/images/results/skin-focus-smooth.png"
+        },
+        {
+          "path": "/work/nalago-skincare/hero-3.webp",
+          "width": 1024,
+          "height": 1024,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://nalago-nam.com/images/results/skin-focus-glow.png"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/nalago-skincare/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/nalago-skincare/full.webp",
+          "width": 2880,
+          "height": 14626
+        },
+        "mobileFull": {
+          "path": "/work/nalago-skincare/mobile-full.webp",
+          "width": 518,
+          "height": 16000
+        }
+      },
+      "accentHex": "#c9a962",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 90
+    },
+    {
+      "slug": "namproff-group",
+      "name": "NAMproff Group",
+      "domain": "namproff.com",
+      "sourceUrl": "https://namproff.com/",
+      "sector": "Enterprise Group",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/namproff-group/logo.png",
+        "type": "png",
+        "width": 1126,
+        "height": 915,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/namproff-group/hero-1.webp",
+          "width": 1280,
+          "height": 960,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://namproff.com/images/scenes/about-workspace.jpg"
+        },
+        {
+          "path": "/work/namproff-group/hero-2.webp",
+          "width": 1280,
+          "height": 549,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://namproff.com/images/scenes/hero-group.webp"
+        },
+        {
+          "path": "/work/namproff-group/hero-3.webp",
+          "width": 720,
+          "height": 720,
+          "role": "section",
+          "below800": true,
+          "sourceUrl": "https://namproff.com/images/cutouts/display/cutout-cleaning-caddy-transparent.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/namproff-group/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/namproff-group/full.webp",
+          "width": 1770,
+          "height": 16000
+        },
+        "mobileFull": {
+          "path": "/work/namproff-group/mobile-full.webp",
+          "width": 469,
+          "height": 16000
+        }
+      },
+      "accentHex": "#dc1b20",
+      "capturedAt": "2026-12-09",
+      "notes": [
+        "Site contains Coming Soon sections",
+        "Asset hero-3.webp is 720px wide (< 800px threshold)"
+      ],
+      "visualStrength": 37
+    },
+    {
+      "slug": "oom-carlos-investments",
+      "name": "Oom Carlo's Investments",
+      "domain": "oci.com.na",
+      "sourceUrl": "https://oci.com.na/",
+      "sector": "Enterprise & Logistics",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/oom-carlos-investments/logo.png",
+        "type": "png",
+        "width": 190,
+        "height": 88,
+        "luminance": "neutral",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/oom-carlos-investments/hero-1.webp",
+          "width": 1520,
+          "height": 704,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://oci.com.na/images/branded-truck-hero-namibia.webp"
+        },
+        {
+          "path": "/work/oom-carlos-investments/hero-2.webp",
+          "width": 800,
+          "height": 713,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://oci.com.na/images/gallery/fleet-of-vans-lineup.webp"
+        },
+        {
+          "path": "/work/oom-carlos-investments/hero-3.webp",
+          "width": 1408,
+          "height": 768,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://oci.com.na/images/route-pill.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/oom-carlos-investments/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/oom-carlos-investments/full.webp",
+          "width": 2288,
+          "height": 16000
+        },
+        "mobileFull": {
+          "path": "/work/oom-carlos-investments/mobile-full.webp",
+          "width": 564,
+          "height": 16000
+        }
+      },
+      "accentHex": "#e84e00",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 70
+    },
+    {
+      "slug": "proavia-travel",
+      "name": "ProAvia Travel & Tours",
+      "domain": "proaviainc.com",
+      "sourceUrl": "https://www.proaviainc.com/",
+      "sector": "Travel & Safaris",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/proavia-travel/logo.png",
+        "type": "png",
+        "width": 775,
+        "height": 322,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/proavia-travel/hero-1.webp",
+          "width": 1920,
+          "height": 1280,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://www.proaviainc.com/proavia-media/client-sandwich-harbour-dunes-aerial.webp"
+        },
+        {
+          "path": "/work/proavia-travel/hero-2.webp",
+          "width": 1280,
+          "height": 720,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.proaviainc.com/proavia-media/proavia-hero-video-poster.webp"
+        },
+        {
+          "path": "/work/proavia-travel/hero-3.webp",
+          "width": 850,
+          "height": 1275,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://www.proaviainc.com/proavia-media/client-spitzkoppe-rock-arch-man.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/proavia-travel/fold.webp",
+          "width": 1440,
+          "height": 900
+        },
+        "full": {
+          "path": "/work/proavia-travel/full.webp",
+          "width": 1078,
+          "height": 16000
+        },
+        "mobileFull": {
+          "path": "/work/proavia-travel/mobile-full.webp",
+          "width": 240,
+          "height": 16000
+        }
+      },
+      "accentHex": "#071b2b",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 84
+    },
+    {
+      "slug": "revive-auto-works",
+      "name": "Revive Auto Works",
+      "domain": "reviveautoworks.cc",
+      "sourceUrl": "https://reviveautoworks.cc/",
+      "sector": "Automotive & Fleet",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/revive-auto-works/logo.png",
+        "type": "png",
+        "width": 512,
+        "height": 512,
+        "luminance": "neutral",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/revive-auto-works/hero-1.webp",
+          "width": 2069,
+          "height": 1381,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://reviveautoworks.cc/images/hero-2560.webp"
+        },
+        {
+          "path": "/work/revive-auto-works/hero-2.webp",
+          "width": 2000,
+          "height": 1125,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://reviveautoworks.cc/images/engine-detail-2048.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/revive-auto-works/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/revive-auto-works/full.webp",
+          "width": 2880,
+          "height": 12326
+        },
+        "mobileFull": {
+          "path": "/work/revive-auto-works/mobile-full.webp",
+          "width": 634,
+          "height": 16000
+        }
+      },
+      "accentHex": "#1e90ff",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 88
+    },
+    {
+      "slug": "voye-arts",
+      "name": "Voye Arts & Designs",
+      "domain": "voyearts.com",
+      "sourceUrl": "https://voyearts.com/",
+      "sector": "Design & Print",
+      "location": "Swakopmund, Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/voye-arts/logo.svg",
+        "type": "svg",
+        "width": 570,
+        "height": 570,
+        "luminance": "neutral",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/voye-arts/hero-1.webp",
+          "width": 1800,
+          "height": 1449,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://voyearts.com/assets/aistudio/Text_blocks_in_the_press_85ba4467.jpg"
+        },
+        {
+          "path": "/work/voye-arts/hero-2.webp",
+          "width": 1800,
+          "height": 1350,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://voyearts.com/assets/aistudio/Resley_Calendar_A2_framed_8a8d458b.jpg"
+        },
+        {
+          "path": "/work/voye-arts/hero-3.webp",
+          "width": 1280,
+          "height": 960,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://voyearts.com/assets/aistudio/Planners_with_Voye_gift_cards_0528295c.jpg"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/voye-arts/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/voye-arts/full.webp",
+          "width": 2880,
+          "height": 8508
+        },
+        "mobileFull": {
+          "path": "/work/voye-arts/mobile-full.webp",
+          "width": 780,
+          "height": 13374
+        }
+      },
+      "accentHex": "#0e3b4a",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 96
+    },
+    {
+      "slug": "wildpath-adventures",
+      "name": "Wildpath Adventures",
+      "domain": "wildpathnamibia.com",
+      "sourceUrl": "https://wildpathnamibia.com/",
+      "sector": "Travel & Safaris",
+      "location": "Namibia",
+      "featured": false,
+      "logo": {
+        "path": "/work/wildpath-adventures/logo.png",
+        "type": "png",
+        "width": 180,
+        "height": 180,
+        "luminance": "light",
+        "variantRecommendation": "dark-on-light",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/wildpath-adventures/hero-1.webp",
+          "width": 1920,
+          "height": 1440,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://wildpathnamibia.com/images/photos/deadvlei-white-pan-red-dunes-1920.webp"
+        },
+        {
+          "path": "/work/wildpath-adventures/hero-2.webp",
+          "width": 1920,
+          "height": 1280,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://wildpathnamibia.com/images/places/etosha-detail-1920.webp"
+        },
+        {
+          "path": "/work/wildpath-adventures/hero-3.webp",
+          "width": 1920,
+          "height": 1280,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://wildpathnamibia.com/images/photos/caprivi-mokoro-golden-reeds-1920.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/wildpath-adventures/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/wildpath-adventures/full.webp",
+          "width": 2312,
+          "height": 15999
+        },
+        "mobileFull": {
+          "path": "/work/wildpath-adventures/mobile-full.webp",
+          "width": 639,
+          "height": 16000
+        }
+      },
+      "accentHex": "#3868a8",
+      "capturedAt": "2026-12-09",
+      "notes": [],
+      "visualStrength": 87
+    }
+  ]
+}
