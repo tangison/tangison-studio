@@ -60,7 +60,7 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ chapters }) => {
             <div
               key={chapter.id}
               aria-hidden={!isActive}
-              className={`absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`absolute inset-0 transition-opacity duration-500 ease-[var(--ease-out)] ${
                 isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
               }`}
             >

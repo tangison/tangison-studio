@@ -21,7 +21,7 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
       <MotionReveal y={24}>
         <div
           style={{ backgroundColor: currentStory.bannerBg }}
-          className="max-w-[1360px] mx-auto rounded-[14px] sm:rounded-[16px] overflow-hidden text-[#f8f8f7] transition-colors duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] border border-white/10"
+          className="max-w-[1360px] mx-auto rounded-[14px] sm:rounded-[16px] overflow-hidden text-[#f8f8f7] transition-colors duration-300 ease-[var(--ease-out)] border border-white/10"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[520px]">
             <div className="lg:col-span-5 p-6 sm:p-8 md:p-12 flex flex-col justify-between">

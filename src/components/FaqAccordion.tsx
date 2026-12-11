@@ -29,11 +29,11 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, defaultOpenId
               onClick={() => setOpenId(isOpen ? null : item.id)}
               className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
-              <span className="font-editorial text-lg sm:text-xl font-medium text-[#140700] group-hover:text-[#0f766e] transition-colors">
+              <span className="font-editorial text-lg sm:text-xl font-medium text-[#140700] group-hover:text-[#0f766e] transition-colors duration-200 ease-[var(--ease-out)]">
                 {item.question}
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-[#5e5855] shrink-0 transition-transform duration-200 ${
+                className={`w-5 h-5 text-[#5e5855] shrink-0 transition-transform duration-200 ease-[var(--ease-out)] ${
                   isOpen ? 'rotate-180 text-[#0f766e]' : ''
                 }`}
                 aria-hidden="true"
@@ -43,10 +43,16 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, defaultOpenId
               id={panelId}
               role="region"
               aria-labelledby={buttonId}
-              hidden={!isOpen}
-              className="pb-5 pr-6 text-sm sm:text-base text-[#5e5855] leading-relaxed"
+              aria-hidden={!isOpen}
+              className={`grid transition-[grid-template-rows,opacity] duration-[220ms] ease-[var(--ease-out)] motion-reduce:transition-opacity ${
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+              }`}
             >
-              {item.answer}
+              <div className="overflow-hidden">
+                <div className="pb-5 pr-6 text-sm sm:text-base text-[#5e5855] leading-relaxed">
+                  {item.answer}
+                </div>
+              </div>
             </div>
           </div>
         );

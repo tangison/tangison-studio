@@ -11,9 +11,9 @@ import {
 import { ArrowUp } from 'lucide-react';
 import { evaluateScrollToTopVisibility } from '@/lib/studioLogic';
 import { useCookieConsent } from './CookieContext';
+import { STUDIO_EASE } from './MotionReveal';
 
 const IDLE_PAUSE_MS = 350;
-const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const ScrollToTopButton: React.FC = () => {
   const [visible, setVisible] = useState(false);
@@ -53,10 +53,8 @@ export const ScrollToTopButton: React.FC = () => {
       window.clearTimeout(idleTimerRef.current);
     }
 
-    // Immediate hide if back in hero or near footer, or immediate show when reversing up
     syncVisibility(latest, scrollingUpRef.current, false);
 
-    // Reveal smoothly after brief scroll pause past the hero threshold
     idleTimerRef.current = window.setTimeout(() => {
       syncVisibility(window.scrollY, scrollingUpRef.current, true);
     }, IDLE_PAUSE_MS);
@@ -86,17 +84,17 @@ export const ScrollToTopButton: React.FC = () => {
           data-testid="scroll-to-top-button"
           aria-label="Scroll to top"
           onClick={handleScrollTop}
-          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 16, scale: 0.9 }}
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.94 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.9 }}
-          transition={{ duration: reducedMotion ? 0.01 : 0.25, ease: EASE_OUT }}
-          style={{ willChange: 'transform, opacity' }}
-          className={`group fixed right-4 sm:right-6 z-40 w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-[#140700]/92 backdrop-blur-[10px] text-[#f8f8f7] border border-white/15 shadow-[0_8px_24px_rgba(20,7,0,0.22)] hover:bg-[#0f766e] hover:border-[#0f766e] transition-[background-color,border-color,bottom] duration-200 flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f766e] ${
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.94 }}
+          transition={{ duration: reducedMotion ? 0.15 : 0.22, ease: STUDIO_EASE }}
+          style={{ willChange: reducedMotion ? 'opacity' : 'transform, opacity' }}
+          className={`group fixed right-4 sm:right-6 z-40 w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-[#140700]/92 backdrop-blur-[10px] text-[#f8f8f7] border border-white/15 shadow-[0_8px_24px_rgba(20,7,0,0.22)] hover:bg-[#0f766e] hover:border-[#0f766e] transition-[background-color,border-color,transform] duration-200 active:scale-[0.97] flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f766e] ${
             bannerOpen ? 'bottom-[196px] sm:bottom-[190px]' : 'bottom-5 sm:bottom-6'
           }`}
         >
           <ArrowUp
-            className="w-4 h-4 transition-transform duration-200 group-hover:-translate-y-0.5"
+            className="w-4 h-4 transition-transform duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5"
             aria-hidden="true"
           />
         </motion.button>

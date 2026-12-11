@@ -62,7 +62,7 @@ export const HomeCapabilitiesPreview: React.FC<HomeCapabilitiesPreviewProps> = (
                       style={{ opacity: dimmed ? 0.42 : 1 }}
                       className="group w-full py-5 sm:py-6 md:py-7 grid grid-cols-12 items-center gap-2 md:gap-6 text-left transition-opacity duration-200"
                     >
-                      <span className="col-span-10 md:col-span-5 text-lg sm:text-xl md:text-2xl font-normal text-[#140700] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] md:group-hover:translate-x-2">
+                      <span className="col-span-10 md:col-span-5 text-lg sm:text-xl md:text-2xl font-normal text-[#140700] transition-transform duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:md:group-hover:translate-x-2">
                         {program.title}
                       </span>
                       <span className="col-span-11 md:col-span-6 order-last md:order-none text-sm leading-snug text-[#5e5855]">

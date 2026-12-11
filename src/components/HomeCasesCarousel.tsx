@@ -87,7 +87,7 @@ export const HomeCasesCarousel: React.FC<HomeCasesCarouselProps> = ({ studies })
                   <CaseArtwork
                     study={study}
                     sizes="(max-width: 640px) 100vw, 320px"
-                    className="group-hover:scale-[1.03] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="[@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03] transition-transform duration-300 ease-[var(--ease-out)]"
                   />
                 </div>
                 <div className="p-4 sm:p-5 flex items-end justify-between gap-3 bg-[#1b1008]">

@@ -6,13 +6,12 @@ import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { Check } from 'lucide-react';
 import type { PricingTier } from '@/lib/site';
 import { CollinsArrow } from './CollinsArrow';
+import { STUDIO_EASE } from './MotionReveal';
 
 interface PricingTiersGridProps {
   tiers: PricingTier[];
   compact?: boolean;
 }
-
-const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export const PricingTiersGrid: React.FC<PricingTiersGridProps> = ({
   tiers,
@@ -24,19 +23,19 @@ export const PricingTiersGrid: React.FC<PricingTiersGridProps> = ({
     hidden: {},
     visible: {
       transition: {
-        staggerChildren: reducedMotion ? 0 : 0.08,
+        staggerChildren: reducedMotion ? 0 : 0.06,
       },
     },
   };
 
   const cardVariants: Variants = {
-    hidden: reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
+    hidden: reducedMotion ? { opacity: 0, y: 0 } : { opacity: 0, y: 18 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: reducedMotion ? 0.01 : 0.45,
-        ease: EASE_OUT,
+        duration: reducedMotion ? 0.18 : 0.45,
+        ease: STUDIO_EASE,
       },
     },
   };
@@ -54,7 +53,7 @@ export const PricingTiersGrid: React.FC<PricingTiersGridProps> = ({
     <motion.div
       data-testid="pricing-tiers-grid"
       variants={containerVariants}
-      initial={reducedMotion ? 'visible' : 'hidden'}
+      initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.12 }}
       className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-5"
@@ -70,7 +69,7 @@ export const PricingTiersGrid: React.FC<PricingTiersGridProps> = ({
             className={`${getSpanClass(
               idx,
               tiers.length
-            )} rounded-2xl bg-white p-6 flex flex-col justify-between gap-6 border transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(20,7,0,0.06)] ${
+            )} rounded-2xl bg-white p-6 flex flex-col justify-between gap-6 border transition-[transform,border-color,box-shadow] duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-1 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_14px_30px_rgba(20,7,0,0.06)] ${
               isStarter
                 ? 'border-[#0f766e]/40 border-t-2 border-t-[#0f766e] hover:border-[#0f766e]'
                 : 'border-[#e3e3dc] hover:border-[#0f766e]/50'

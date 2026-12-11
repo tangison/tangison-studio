@@ -81,7 +81,7 @@ export const WorkAssetGalleryLightbox: React.FC<WorkAssetGalleryLightboxProps> =
             type="button"
             onClick={() => setActiveIndex(idx)}
             aria-label={`Open full preview ${idx + 1} of ${clientName}`}
-            className="group relative aspect-[16/11] w-full rounded-xl overflow-hidden bg-[#1a130e] border border-white/12 hover:border-white/40 transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-white text-left"
+            className="group relative aspect-[16/11] w-full rounded-xl overflow-hidden bg-[#1a130e] border border-white/12 hover:border-white/40 transition-colors duration-200 ease-[var(--ease-out)] cursor-pointer focus-visible:outline-2 focus-visible:outline-white text-left"
           >
             <Image
               src={asset.path}
@@ -90,7 +90,7 @@ export const WorkAssetGalleryLightbox: React.FC<WorkAssetGalleryLightboxProps> =
               height={asset.height}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 370px"
               loading="lazy"
-              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="w-full h-full object-cover [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03] transition-transform duration-300 ease-[var(--ease-out)]"
             />
             <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100 transition-opacity">
               <Expand className="w-3 h-3" aria-hidden="true" />

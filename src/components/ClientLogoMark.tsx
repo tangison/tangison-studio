@@ -41,7 +41,7 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({
 
   return (
     <span
-      className={`inline-flex items-center justify-center rounded-lg border shrink-0 transition-all duration-300 ${boxDims} ${surfaceClass}`}
+      className={`inline-flex items-center justify-center rounded-lg border shrink-0 transition-[background-color,border-color,opacity] duration-200 ease-[var(--ease-out)] ${boxDims} ${surfaceClass}`}
     >
       <Image
         src={logo.path}
@@ -49,7 +49,7 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({
         width={logo.width}
         height={logo.height}
         unoptimized={logo.type === 'svg'}
-        className={`h-full w-auto max-w-full object-contain transition-all duration-300 ${
+        className={`h-full w-auto max-w-full object-contain transition-[filter,opacity] duration-200 ease-[var(--ease-out)] ${
           grayscaleOnRest
             ? 'grayscale opacity-95 group-hover:grayscale-0 group-hover:opacity-100 group-focus-visible:grayscale-0 group-focus-visible:opacity-100'
             : ''

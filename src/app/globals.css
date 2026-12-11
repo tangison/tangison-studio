@@ -11,7 +11,9 @@
   --color-teal-deep: #115e59;
   --grounding-border: #e3e3dc;
 
-  --ease-expo-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-expo-out: var(--ease-out);
   --ease-quad-out: cubic-bezier(0.215, 0.61, 0.355, 1);
   --ease-sine-inout: cubic-bezier(0.445, 0.05, 0.55, 0.95);
 }
@@ -122,65 +124,77 @@
 }
 
 .animate-collins-shake {
-  animation: collinsShake 0.2s ease 0s 1 normal none;
-}
-
-.group:hover .collins-arrow-head {
-  animation: arrowExpandA 0.55s var(--ease-expo-out);
-}
-
-.group:hover .collins-arrow-shaft {
-  animation: arrowExpandB 0.55s var(--ease-expo-out);
-}
-
-.group:hover .collins-forward-shaft {
-  stroke-dasharray: 18px 18px;
-  animation: arrowA 0.8s var(--ease-quad-out);
-}
-
-.group:hover .collins-forward-head {
-  animation: arrowB 0.5s var(--ease-quad-out) 0.08s;
+  animation: collinsShake 0.2s var(--ease-out) 0s 1 normal none;
 }
 
 .collins-sibling-dim > * {
-  transition: color 0.5s var(--ease-quad-out), opacity 0.5s var(--ease-quad-out);
-}
-
-.collins-sibling-dim:has(> *:hover) > *:not(:hover) {
-  opacity: 0.48;
+  transition: color 0.24s var(--ease-out), opacity 0.24s var(--ease-out);
 }
 
 .collins-nav-dim > * {
-  transition: color 0.4s var(--ease-quad-out), opacity 0.4s var(--ease-quad-out);
-}
-
-.collins-nav-dim:has(> *:hover) > *:not(:hover) {
-  opacity: 0.48;
+  transition: color 0.24s var(--ease-out), opacity 0.24s var(--ease-out);
 }
 
 .collins-btn {
   transition:
-    transform 0.22s var(--ease-expo-out),
-    background-color 0.18s var(--ease-sine-inout),
-    color 0.18s var(--ease-sine-inout),
-    border-color 0.2s var(--ease-sine-inout);
-}
-
-.collins-btn:hover {
-  transform: scale(1.02);
+    transform 0.16s var(--ease-out),
+    background-color 0.16s var(--ease-out),
+    color 0.16s var(--ease-out),
+    border-color 0.16s var(--ease-out);
 }
 
 .collins-btn:active {
-  transform: scale(0.98);
+  transform: scale(0.97);
+}
+
+/* Gate pointer-hover motion behind fine pointers to avoid sticky touch hovers */
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .collins-arrow-head {
+    animation: arrowExpandA 0.45s var(--ease-out);
+  }
+
+  .group:hover .collins-arrow-shaft {
+    animation: arrowExpandB 0.45s var(--ease-out);
+  }
+
+  .group:hover .collins-forward-shaft {
+    stroke-dasharray: 18px 18px;
+    animation: arrowA 0.55s var(--ease-out);
+  }
+
+  .group:hover .collins-forward-head {
+    animation: arrowB 0.4s var(--ease-out) 0.06s;
+  }
+
+  .collins-sibling-dim:has(> *:hover) > *:not(:hover) {
+    opacity: 0.48;
+  }
+
+  .collins-nav-dim:has(> *:hover) > *:not(:hover) {
+    opacity: 0.48;
+  }
+
+  .collins-btn:hover {
+    transform: scale(1.02);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+
+  .collins-btn:hover,
+  .collins-btn:active {
+    transform: none;
+  }
+
+  .group:hover .collins-arrow-head,
+  .group:hover .collins-arrow-shaft,
+  .group:hover .collins-forward-shaft,
+  .group:hover .collins-forward-head,
+  .animate-collins-shake {
+    animation: none;
   }
 }
