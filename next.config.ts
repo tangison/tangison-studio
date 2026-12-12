@@ -44,8 +44,18 @@ const SECURITY_HEADERS = isDev
       { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
     ];
 
+const allowedDevHosts = [
+  'localhost',
+  '127.0.0.1',
+  '*.run.app',
+  ...(process.env.NG_ALLOWED_HOSTS
+    ? process.env.NG_ALLOWED_HOSTS.split(',').map((host) => host.trim()).filter(Boolean)
+    : []),
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  allowedDevOrigins: allowedDevHosts,
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1280, 1440],
