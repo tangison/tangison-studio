@@ -275,7 +275,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     entity: 'Tangison Technologies CC',
     bio: 'Leads software architecture, private AI server deployments, and technical vendor onboarding for commercial and public-sector builds in Windhoek.',
     imageUrl: '/images/studio/staff-tangeni-shilongo.webp',
-    alt: 'Tangeni Shilongo, Managing Principal of Engineering at Tangison Technologies CC in Windhoek studio',
+    alt: 'Monochrome teal slow-shutter motion portrait of Tangeni Shilongo, Managing Principal of Engineering at Tangison Technologies CC, against a plain studio backdrop',
   },
   {
     id: 'design-systems-lead',
@@ -284,7 +284,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     entity: 'The Tangison Studio',
     bio: 'Directs typography, visual identity systems, and WCAG 2.1 AA interface audits across hospitality, fintech, and industrial platforms.',
     imageUrl: '/images/studio/staff-ndapewa-shikongo.webp',
-    alt: 'Ndapewa Shikongo, Head of Brand Systems and Accessibility at The Tangison Studio',
+    alt: 'Monochrome teal slow-shutter motion portrait of Ndapewa Shikongo, Head of Brand Systems and Accessibility at The Tangison Studio, against a plain studio backdrop',
   },
   {
     id: 'oryx-research-director',
@@ -293,7 +293,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     entity: 'Oryx Institute',
     bio: 'Coordinates joint polytechnic student cohorts, production code reviews, and applied AI workshops across Windhoek.',
     imageUrl: '/images/studio/staff-selma-amupanda.webp',
-    alt: 'Selma Amupanda, Director of Applied Research and Training at Oryx Institute',
+    alt: 'Monochrome teal slow-shutter motion portrait of Selma Amupanda, Director of Applied Research and Training at Oryx Institute, against a plain studio backdrop',
   },
 ];
 

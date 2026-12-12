@@ -154,7 +154,7 @@ export default function AboutPage() {
                 key={leader.id}
                 className="rounded-2xl overflow-hidden bg-white border border-[#e3e3dc] flex flex-col"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#eaeae4]">
+                <div className="aspect-[4/3] w-full overflow-hidden bg-[#0e3c38]">
                   <Image
                     src={leader.imageUrl}
                     alt={leader.alt}
