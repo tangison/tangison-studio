@@ -4,7 +4,6 @@ import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
 import type { ShowreelChapter } from '@/lib/site';
 import { HeroShowcase } from './HeroShowcase';
-import { MotionReveal } from './MotionReveal';
 
 interface HomeHeroSectionProps {
   headerContent: React.ReactNode;
@@ -48,22 +47,14 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
       className="bg-[#f8f8f7] text-[#140700] pt-32 sm:pt-44 lg:pt-[220px] pb-12 sm:pb-16 overflow-x-clip"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 md:px-12 flex flex-col items-center text-center">
-        <MotionReveal mount duration={0.5} y={16} className="flex flex-col items-center text-center w-full">
-          {headerContent}
-        </MotionReveal>
+        <div className="flex flex-col items-center text-center w-full">{headerContent}</div>
 
-        <MotionReveal
-          mount
-          delay={0.07}
-          duration={0.5}
-          y={14}
-          className="mt-14 sm:mt-20 lg:mt-[104px] w-full flex flex-col items-center"
-        >
+        <div className="mt-14 sm:mt-20 lg:mt-[104px] w-full flex flex-col items-center">
           {clientsContent}
-        </MotionReveal>
+        </div>
       </div>
 
-      <MotionReveal mount delay={0.14} duration={0.55} y={18} className="w-full mt-14 sm:mt-16 lg:mt-[88px]">
+      <div className="w-full mt-14 sm:mt-16 lg:mt-[88px]">
         <motion.div
           data-testid="hero-scale-wrapper"
           style={
@@ -79,7 +70,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
         >
           <HeroShowcase chapters={chapters} />
         </motion.div>
-      </MotionReveal>
+      </div>
     </section>
   );
 };

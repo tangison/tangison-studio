@@ -93,11 +93,11 @@ export function CookieProvider({ children }: { children: React.ReactNode }) {
         <aside
           role="region"
           aria-label="Cookie and storage preferences"
-          className="fixed bottom-3 right-3 left-3 sm:left-auto sm:bottom-5 sm:right-5 z-[45] sm:max-w-sm rounded-2xl bg-[#f8f8f7] text-[#140700] border border-[#d0d0c8] shadow-[0_12px_32px_rgba(20,7,0,0.14)] p-4"
+          className="fixed bottom-0 left-0 right-0 sm:bottom-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-[45] sm:w-max sm:max-w-[calc(100vw-2rem)] rounded-t-2xl sm:rounded-full bg-[#f8f8f7]/95 backdrop-blur-md text-[#140700] border-t sm:border border-[#d0d0c8] shadow-[0_12px_32px_rgba(20,7,0,0.14)] px-4 py-3 sm:py-2 sm:pl-5 sm:pr-2.5"
         >
-          <div className="flex flex-col gap-3">
-            <p className="text-[13px] leading-relaxed text-[#140700]">
-              We use essential browser storage and cookie-free Vercel telemetry, with zero ad trackers. Read our{' '}
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
+            <p className="text-xs leading-snug text-[#140700] whitespace-normal sm:whitespace-nowrap">
+              Essential storage &amp; cookie-free telemetry only.{' '}
               <Link
                 href="/cookies"
                 onClick={() => setBannerOverride('closed')}
@@ -108,7 +108,7 @@ export function CookieProvider({ children }: { children: React.ReactNode }) {
               .
             </p>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => updateDecision('accepted')}
@@ -127,7 +127,7 @@ export function CookieProvider({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setBannerOverride('closed')}
-                  className="ml-auto px-3 py-2 min-h-[44px] text-xs font-medium text-[#5e5855] hover:text-[#140700] cursor-pointer"
+                  className="ml-auto sm:ml-0 px-3 py-2 min-h-[44px] text-xs font-medium text-[#5e5855] hover:text-[#140700] cursor-pointer"
                 >
                   Dismiss
                 </button>

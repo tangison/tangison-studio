@@ -42,6 +42,7 @@ import {
   BRIEF_BUDGET_OPTIONS,
   HTTP_ERROR_SPECS,
   buildBriefWhatsAppSummary,
+  buildContactDispatchPayload,
   buildWhatsAppUrl,
   calculateScrollDurationSec,
   clampScrollOffset,
@@ -67,6 +68,7 @@ import {
   isLargeBentoTile,
   paginateItems,
   parseCookieConsentRecord,
+  pruneRateLimitBuckets,
   resolvePricingBudgetOption,
   sanitizeContactText,
   sortWorkByVisualStrength,
@@ -592,6 +594,54 @@ test('evaluateHeroExpansion interpolates scale from inset 0.80 to full-bleed 1.0
 
   assert.deepEqual(evaluateHeroExpansion(0.4), { scale: 1, borderRadiusPx: 0 });
   assert.deepEqual(evaluateHeroExpansion(1), { scale: 1, borderRadiusPx: 0 });
+});
+
+test('pruneRateLimitBuckets removes stale buckets and buildContactDispatchPayload formats all modes', () => {
+  const buckets = new Map<string, number[]>([
+    ['stale-ip', [1000, 2000]],
+    ['mixed-ip', [1000, 95_000]],
+  ]);
+  const removed = pruneRateLimitBuckets(buckets, 100_000, 60_000);
+  assert.equal(removed, 1);
+  assert.equal(buckets.has('stale-ip'), false);
+  assert.deepEqual(buckets.get('mixed-ip'), [95_000]);
+
+  const briefPayload = buildContactDispatchPayload({
+    mode: 'brief',
+    referenceId: 'BRF-123',
+    submittedAt: '2026-12-12T08:00:00.000Z',
+    brief: {
+      name: 'Kagiso',
+      email: 'kagiso@example.com',
+      organization: 'Oryx Labs',
+      projectType: 'launch-the-platform',
+      budget: 'Growth / Full Build: From N$ 10,500',
+      message: 'Need a multi-page launch with WhatsApp intake.',
+    },
+  });
+  assert.match(briefPayload.subject, /\[Project Brief BRF-123\] Launch the Platform/);
+  assert.match(briefPayload.textBody, /Oryx Labs/);
+
+  const auditPayload = buildContactDispatchPayload({
+    mode: 'audit',
+    referenceId: 'AUD-456',
+    submittedAt: '2026-12-12T08:00:00.000Z',
+    auditUrl: 'https://studio.tangison.com/',
+    focus: 'Speed and Technical SEO',
+  });
+  assert.match(auditPayload.subject, /\[Free Audit AUD-456\]/);
+
+  const careerPayload = buildContactDispatchPayload({
+    mode: 'career',
+    referenceId: 'CAR-789',
+    submittedAt: '2026-12-12T08:00:00.000Z',
+    name: 'Tangi',
+    email: 'tangi@example.com',
+    role: 'Frontend Engineer',
+    portfolioUrl: 'https://github.com/tangison',
+    note: 'Shipped multi-page studio web systems.',
+  });
+  assert.match(careerPayload.subject, /\[Career CAR-789\] Frontend Engineer — Tangi/);
 });
 
 

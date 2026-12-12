@@ -17,6 +17,7 @@ export const OpenApplicationForm: React.FC = () => {
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [referenceId, setReferenceId] = useState('');
+  const [delivered, setDelivered] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,6 +43,7 @@ export const OpenApplicationForm: React.FC = () => {
       const payload = (await res.json()) as {
         ok?: boolean;
         referenceId?: string;
+        delivered?: boolean;
         errors?: Record<string, string>;
         error?: string;
       };
@@ -54,6 +56,7 @@ export const OpenApplicationForm: React.FC = () => {
         return;
       }
 
+      setDelivered(Boolean(payload.delivered));
       setReferenceId(payload.referenceId ?? 'CAR-OK');
     } catch {
       setServerError(
@@ -80,13 +83,21 @@ export const OpenApplicationForm: React.FC = () => {
         >
           <div className="inline-flex items-center gap-2 text-xs font-medium text-[#0f766e]">
             <Check className="w-4 h-4" aria-hidden="true" />
-            <span>Application logged · Reference {referenceId}</span>
+            <span>
+              {delivered
+                ? `Application delivered · Reference ${referenceId}`
+                : `Application prepared · Reference ${referenceId}`}
+            </span>
           </div>
           <p className="text-sm text-[#5e5855] leading-relaxed">
-            Recorded your note for <strong className="text-[#140700]">{role}</strong>, {name}. You can also follow up directly at{' '}
+            {delivered ? 'Sent your note for ' : 'Prepared your note for '}
+            <strong className="text-[#140700]">{role}</strong>, {name}.{' '}
+            {delivered ? 'You can also follow up directly at ' : 'Click to send via email to '}
             <a
               href={`mailto:${TANGISON_CONTACT.email}?subject=${encodeURIComponent(
                 `Application (${referenceId}): ${role}`
+              )}&body=${encodeURIComponent(
+                `Name: ${name}\nEmail: ${email}\nPortfolio: ${portfolioUrl}\n\n${note}`
               )}`}
               className="underline text-[#0f766e] font-medium"
             >

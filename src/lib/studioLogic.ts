@@ -656,4 +656,160 @@ export function evaluateHeroExpansion(
   return { scale, borderRadiusPx };
 }
 
+export function pruneRateLimitBuckets(
+  buckets: Map<string, number[]>,
+  nowMs: number,
+  windowMs: number = 60_000
+): number {
+  const cutoff = nowMs - windowMs;
+  let removed = 0;
+  for (const [key, timestamps] of buckets.entries()) {
+    const active = timestamps.filter((ts) => ts > cutoff);
+    if (active.length === 0) {
+      buckets.delete(key);
+      removed++;
+    } else if (active.length !== timestamps.length) {
+      buckets.set(key, active);
+    }
+  }
+  return removed;
+}
+
+export type ContactDispatchPayload =
+  | {
+      mode: 'brief';
+      referenceId: string;
+      submittedAt: string;
+      name: string;
+      email: string;
+      organization: string;
+      projectType: string;
+      budget: string;
+      message: string;
+      subject: string;
+      textBody: string;
+    }
+  | {
+      mode: 'audit';
+      referenceId: string;
+      submittedAt: string;
+      auditUrl: string;
+      focus: string;
+      subject: string;
+      textBody: string;
+    }
+  | {
+      mode: 'career';
+      referenceId: string;
+      submittedAt: string;
+      name: string;
+      email: string;
+      role: string;
+      portfolioUrl: string;
+      note: string;
+      subject: string;
+      textBody: string;
+    };
+
+export function buildContactDispatchPayload(
+  input:
+    | {
+        mode: 'brief';
+        referenceId: string;
+        submittedAt: string;
+        brief: ProjectBriefInput;
+      }
+    | {
+        mode: 'audit';
+        referenceId: string;
+        submittedAt: string;
+        auditUrl: string;
+        focus: string;
+      }
+    | {
+        mode: 'career';
+        referenceId: string;
+        submittedAt: string;
+        name: string;
+        email: string;
+        role: string;
+        portfolioUrl: string;
+        note: string;
+      }
+): ContactDispatchPayload {
+  if (input.mode === 'audit') {
+    const subject = `[Free Audit ${input.referenceId}] ${input.auditUrl}`;
+    const textBody = [
+      `Reference: ${input.referenceId}`,
+      `Mode: Free Site Audit`,
+      `URL: ${input.auditUrl}`,
+      `Primary Focus: ${input.focus}`,
+      `Submitted At: ${input.submittedAt}`,
+    ].join('\n');
+    return {
+      mode: 'audit',
+      referenceId: input.referenceId,
+      submittedAt: input.submittedAt,
+      auditUrl: input.auditUrl,
+      focus: input.focus,
+      subject,
+      textBody,
+    };
+  }
+
+  if (input.mode === 'career') {
+    const subject = `[Career ${input.referenceId}] ${input.role} — ${input.name}`;
+    const textBody = [
+      `Reference: ${input.referenceId}`,
+      `Mode: Open Application`,
+      `Role: ${input.role}`,
+      `Name: ${input.name}`,
+      `Email: ${input.email}`,
+      `Portfolio URL: ${input.portfolioUrl}`,
+      `Shipped Work Note: ${input.note}`,
+      `Submitted At: ${input.submittedAt}`,
+    ].join('\n');
+    return {
+      mode: 'career',
+      referenceId: input.referenceId,
+      submittedAt: input.submittedAt,
+      name: input.name,
+      email: input.email,
+      role: input.role,
+      portfolioUrl: input.portfolioUrl,
+      note: input.note,
+      subject,
+      textBody,
+    };
+  }
+
+  const program = getProgramBySlug(input.brief.projectType);
+  const programLabel = program ? program.title : input.brief.projectType;
+  const subject = `[Project Brief ${input.referenceId}] ${programLabel} (${input.brief.budget})`;
+  const textBody = [
+    `Reference: ${input.referenceId}`,
+    `Mode: Project Scoping Brief`,
+    `Capability: ${programLabel}`,
+    `Budget: ${input.brief.budget}`,
+    `Name: ${input.brief.name}`,
+    `Email: ${input.brief.email}`,
+    `Organization: ${input.brief.organization || 'Not provided'}`,
+    `Message: ${input.brief.message}`,
+    `Submitted At: ${input.submittedAt}`,
+  ].join('\n');
+  return {
+    mode: 'brief',
+    referenceId: input.referenceId,
+    submittedAt: input.submittedAt,
+    name: input.brief.name,
+    email: input.brief.email,
+    organization: input.brief.organization,
+    projectType: programLabel,
+    budget: input.brief.budget,
+    message: input.brief.message,
+    subject,
+    textBody,
+  };
+}
+
 export { STUDIO_FAQS };

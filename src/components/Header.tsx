@@ -222,7 +222,7 @@ export const Header: React.FC = () => {
               aria-expanded={menuOpen}
               aria-controls="site-navigation-dialog"
               onClick={() => setMenuOpen((prev) => !prev)}
-              className={`group collins-btn inline-flex items-center gap-3 px-4 py-2 min-h-[44px] rounded-full text-[13px] font-medium tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`md:hidden group collins-btn inline-flex items-center gap-3 px-4 py-2 min-h-[44px] rounded-full text-[13px] font-medium tracking-[-0.01em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current cursor-pointer whitespace-nowrap shrink-0 ${
                 isDark
                   ? 'bg-white/12 text-[#f8f8f7] hover:bg-white hover:text-[#140700]'
                   : 'bg-[#140700]/[0.06] text-[#140700] hover:bg-[#140700] hover:text-[#f8f8f7]'

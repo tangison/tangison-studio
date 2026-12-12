@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { TANGISON_CONTACT } from '@/lib/site';
 import {
+  ContactDispatchPayload,
+  buildContactDispatchPayload,
   evaluateSlidingWindowRateLimit,
   isHoneypotTriggered,
+  pruneRateLimitBuckets,
   sanitizeContactText,
   validateAuditInput,
   validateProjectBrief,
@@ -50,6 +54,73 @@ function generateReferenceId(prefix: string): string {
   return `${prefix}-${stamp}-${rand}`;
 }
 
+async function deliverContactSubmission(payload: ContactDispatchPayload): Promise<{
+  delivered: boolean;
+  deliveryChannel: 'email' | 'webhook' | 'email+webhook' | 'handoff';
+}> {
+  const channels: Array<'email' | 'webhook'> = [];
+  const webhookUrl = process.env.CONTACT_WEBHOOK_URL?.trim();
+  const resendKey = process.env.RESEND_API_KEY?.trim();
+
+  if (webhookUrl) {
+    try {
+      const parsed = new URL(webhookUrl);
+      if (parsed.protocol === 'https:' || parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') {
+        const res = await fetch(parsed.toString(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(4500),
+        });
+        if (res.ok) {
+          channels.push('webhook');
+        }
+      }
+    } catch {
+      // Optional webhook failure falls back cleanly to email or direct client handoff
+    }
+  }
+
+  if (resendKey) {
+    try {
+      const toEmail = process.env.CONTACT_NOTIFICATION_EMAIL?.trim() || TANGISON_CONTACT.email;
+      const fromEmail =
+        process.env.RESEND_FROM_EMAIL?.trim() || 'The Tangison Studio <onboarding@resend.dev>';
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${resendKey}`,
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [toEmail],
+          ...(payload.mode !== 'audit' ? { reply_to: payload.email } : {}),
+          subject: payload.subject,
+          text: payload.textBody,
+        }),
+        signal: AbortSignal.timeout(4500),
+      });
+      if (res.ok) {
+        channels.push('email');
+      }
+    } catch {
+      // Optional email transport failure falls back cleanly to WhatsApp / mailto handoff
+    }
+  }
+
+  if (channels.includes('email') && channels.includes('webhook')) {
+    return { delivered: true, deliveryChannel: 'email+webhook' };
+  }
+  if (channels.includes('email')) {
+    return { delivered: true, deliveryChannel: 'email' };
+  }
+  if (channels.includes('webhook')) {
+    return { delivered: true, deliveryChannel: 'webhook' };
+  }
+  return { delivered: false, deliveryChannel: 'handoff' };
+}
+
 export async function POST(req: NextRequest) {
   if (!isAllowedOrigin(req)) {
     return NextResponse.json(
@@ -58,12 +129,15 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const nowMs = Date.now();
+  pruneRateLimitBuckets(RATE_LIMIT_BUCKETS, nowMs, 60_000);
   if (RATE_LIMIT_BUCKETS.size > 500) {
-    RATE_LIMIT_BUCKETS.clear();
+    const oldestKey = RATE_LIMIT_BUCKETS.keys().next().value;
+    if (oldestKey) RATE_LIMIT_BUCKETS.delete(oldestKey);
   }
 
   const clientKey = resolveClientKey(req);
-  const limit = evaluateSlidingWindowRateLimit(RATE_LIMIT_BUCKETS, clientKey, Date.now(), 8, 60_000);
+  const limit = evaluateSlidingWindowRateLimit(RATE_LIMIT_BUCKETS, clientKey, nowMs, 8, 60_000);
   if (!limit.allowed) {
     return NextResponse.json(
       {
@@ -94,6 +168,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       ok: true,
       referenceId: 'TS-FILTERED',
+      delivered: false,
+      deliveryChannel: 'handoff',
       submittedAt: new Date().toISOString(),
     });
   }
@@ -111,12 +187,23 @@ export async function POST(req: NextRequest) {
         { status: 400 }
       );
     }
+    const referenceId = generateReferenceId('AUD');
+    const dispatchPayload = buildContactDispatchPayload({
+      mode: 'audit',
+      referenceId,
+      submittedAt,
+      auditUrl: check.normalizedUrl,
+      focus,
+    });
+    const delivery = await deliverContactSubmission(dispatchPayload);
     return NextResponse.json({
       ok: true,
       mode: 'audit',
-      referenceId: generateReferenceId('AUD'),
+      referenceId,
       normalizedUrl: check.normalizedUrl,
       focus,
+      delivered: delivery.delivered,
+      deliveryChannel: delivery.deliveryChannel,
       submittedAt,
     });
   }
@@ -139,11 +226,25 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, errors, error: 'Review the highlighted fields.' }, { status: 400 });
     }
 
+    const referenceId = generateReferenceId('CAR');
+    const dispatchPayload = buildContactDispatchPayload({
+      mode: 'career',
+      referenceId,
+      submittedAt,
+      name,
+      email,
+      role,
+      portfolioUrl: urlCheck.normalizedUrl,
+      note,
+    });
+    const delivery = await deliverContactSubmission(dispatchPayload);
     return NextResponse.json({
       ok: true,
       mode: 'career',
-      referenceId: generateReferenceId('CAR'),
+      referenceId,
       role,
+      delivered: delivery.delivered,
+      deliveryChannel: delivery.deliveryChannel,
       submittedAt,
     });
   }
@@ -165,10 +266,21 @@ export async function POST(req: NextRequest) {
     );
   }
 
+  const referenceId = generateReferenceId('BRF');
+  const dispatchPayload = buildContactDispatchPayload({
+    mode: 'brief',
+    referenceId,
+    submittedAt,
+    brief: briefInput,
+  });
+  const delivery = await deliverContactSubmission(dispatchPayload);
+
   return NextResponse.json({
     ok: true,
     mode: 'brief',
-    referenceId: generateReferenceId('BRF'),
+    referenceId,
+    delivered: delivery.delivered,
+    deliveryChannel: delivery.deliveryChannel,
     submittedAt,
   });
 }

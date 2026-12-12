@@ -43,12 +43,17 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
   const [serverError, setServerError] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submittedRefId, setSubmittedRefId] = useState('');
+  const [briefDelivered, setBriefDelivered] = useState(false);
 
   const [auditUrl, setAuditUrl] = useState('');
   const [auditFocus, setAuditFocus] = useState('Conversion and Mobile UX');
   const [auditError, setAuditError] = useState('');
   const [auditSubmitting, setAuditSubmitting] = useState(false);
-  const [auditResult, setAuditResult] = useState<{ url: string; refId: string } | null>(null);
+  const [auditResult, setAuditResult] = useState<{
+    url: string;
+    refId: string;
+    delivered: boolean;
+  } | null>(null);
 
   const handleBriefSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -77,6 +82,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
       const payload = (await response.json()) as {
         ok?: boolean;
         referenceId?: string;
+        delivered?: boolean;
         error?: string;
         errors?: Partial<Record<keyof ProjectBriefInput, string>>;
       };
@@ -107,6 +113,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
         budget: form.budget,
       });
 
+      setBriefDelivered(Boolean(payload.delivered));
       setSubmittedRefId(payload.referenceId ?? 'BRF-OK');
     } catch {
       setServerError(
@@ -144,6 +151,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
         ok?: boolean;
         referenceId?: string;
         normalizedUrl?: string;
+        delivered?: boolean;
         error?: string;
       };
 
@@ -155,6 +163,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
       setAuditResult({
         url: payload.normalizedUrl ?? check.normalizedUrl,
         refId: payload.referenceId ?? 'AUD-OK',
+        delivered: Boolean(payload.delivered),
       });
       trackStudioEvent('brief_submit', { projectType: 'free-site-audit', focus: auditFocus });
     } catch {
@@ -175,7 +184,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
           Project scoping brief
         </h2>
         <p className="text-sm text-[#5e5855] mt-2">
-          Complete the fields below to log your scoping brief and launch a structured WhatsApp or email thread. Replies arrive within one business day.
+          Complete the fields below to validate your scoping brief and launch a structured WhatsApp or email thread. Replies arrive within one business day.
         </p>
 
         {submittedRefId ? (
@@ -185,14 +194,19 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
           >
             <div className="inline-flex items-center gap-2 text-xs font-medium text-[#0f766e]">
               <Check className="w-4 h-4" aria-hidden="true" />
-              <span>Brief logged · Reference {submittedRefId}</span>
+              <span>
+                {briefDelivered
+                  ? `Delivered to studio desk · Reference ${submittedRefId}`
+                  : `Brief prepared · Reference ${submittedRefId}`}
+              </span>
             </div>
             <h3 className="font-editorial text-2xl font-medium text-[#140700]">
               Ready to continue, {form.name}.
             </h3>
             <p className="text-sm text-[#5e5855] leading-relaxed">
-              Logged <strong className="text-[#140700]">{selectedProgramTitle}</strong> ({form.budget})
-              {form.organization.trim() ? ` for ${form.organization.trim()}` : ''}. Open your prefilled WhatsApp thread or email{' '}
+              {briefDelivered ? 'Sent ' : 'Prepared '}
+              <strong className="text-[#140700]">{selectedProgramTitle}</strong> ({form.budget})
+              {form.organization.trim() ? ` for ${form.organization.trim()}` : ''}. Click below to send via WhatsApp or email{' '}
               <a
                 href={`mailto:${TANGISON_CONTACT.email}?subject=${encodeURIComponent(
                   `Project Brief (${submittedRefId}): ${selectedProgramTitle}`
@@ -464,7 +478,9 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
         {auditResult ? (
           <div aria-live="polite" className="mt-5 p-5 rounded-xl bg-[#f8f8f7] border border-[#d0d0c8] space-y-3">
             <p className="text-xs font-medium text-[#0f766e]">
-              Audit logged · Reference {auditResult.refId}
+              {auditResult.delivered
+                ? `Audit delivered · Reference ${auditResult.refId}`
+                : `Audit prepared · Reference ${auditResult.refId}`}
             </p>
             <p className="text-sm font-medium text-[#140700]">
               Prepared for <strong>{auditResult.url}</strong> ({auditFocus}).
