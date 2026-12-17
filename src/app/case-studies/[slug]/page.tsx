@@ -10,7 +10,14 @@ import { ClientLogoMark } from '@/components/ClientLogoMark';
 import { CollinsArrow } from '@/components/CollinsArrow';
 import { JsonLd } from '@/components/JsonLd';
 import { WorkAssetGalleryLightbox } from '@/components/WorkAssetGalleryLightbox';
-import { buildBreadcrumbJsonLd, buildPageMetadata, buildWebPageJsonLd, formatMetaDescription } from '@/lib/site';
+import {
+  SITE_URL,
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildSchemaGraphJsonLd,
+  buildWebPageJsonLd,
+  formatMetaDescription,
+} from '@/lib/site';
 import { getRelatedWorkClients, getWorkHeroMedia, sortWorkByVisualStrength } from '@/lib/studioLogic';
 import { readWorkManifest } from '@/lib/workManifest';
 
@@ -119,23 +126,25 @@ export default async function CaseStudyDetailPage({
 
   return (
     <article className="bg-[#140700] text-[#f8f8f7] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-32 md:pb-24 px-4 sm:px-6 md:px-12">
-      <JsonLd data={buildWorkClientJsonLd(client, editorialStudy)} />
       <JsonLd
-        data={buildWebPageJsonLd({
-          path: `/case-studies/${client.slug}`,
-          name: `${client.name} | Our Work | The Tangison Studio`,
-          description: pageDescription,
-          imagePath: rasterHero?.path,
-          imageWidth: rasterHero?.width,
-          imageHeight: rasterHero?.height,
-          dateModified: editorialStudy?.updatedAt ?? client.capturedAt,
-        })}
-      />
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Our Work', path: '/case-studies' },
-          { name: client.name, path: `/case-studies/${client.slug}` },
+        data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: `/case-studies/${client.slug}`,
+            name: `${client.name} | Our Work | The Tangison Studio`,
+            description: pageDescription,
+            imagePath: rasterHero?.path,
+            imageWidth: rasterHero?.width,
+            imageHeight: rasterHero?.height,
+            includeBreadcrumb: true,
+            mainEntity: { '@id': `${SITE_URL}/case-studies/${client.slug}#work` },
+            dateModified: editorialStudy?.updatedAt ?? client.capturedAt,
+          }),
+          buildWorkClientJsonLd(client, editorialStudy),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Our Work', path: '/case-studies' },
+            { name: client.name, path: `/case-studies/${client.slug}` },
+          ]),
         ])}
       />
 

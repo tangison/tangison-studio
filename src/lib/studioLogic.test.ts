@@ -20,6 +20,7 @@ import {
   JOINT_VENTURE_PARTNERS,
   JV_HOST,
   LEADERSHIP_PROFILES,
+  OPEN_CAREERS,
   PRICING_SPEC_MATRIX,
   PRICING_TIERS,
   SHOWREEL_CHAPTERS,
@@ -29,10 +30,16 @@ import {
   TANGISON_CONTACT,
   TRUSTED_CLIENTS,
   buildAboutPageAndPeopleJsonLd,
+  buildBreadcrumbJsonLd,
+  buildFaqJsonLd,
+  buildHowToJsonLd,
+  buildJobPostingsJsonLd,
   buildLocalBusinessJsonLd,
   buildOrganizationJsonLd,
   buildPricingCatalogJsonLd,
   buildRootSchemaGraphJsonLd,
+  buildSchemaGraphJsonLd,
+  buildWebPageJsonLd,
   buildWebsiteJsonLd,
   formatMetaDescription,
   getSameAsUrls,
@@ -658,4 +665,81 @@ test('Pricing page is hidden from header, footer, search, and XML sitemap while 
   assert.equal(xmlSitemapSrc.includes('/pricing'), false);
   assert.equal(htmlSitemapSrc.includes('href="/pricing"'), true);
   assert.equal(pricingPageSrc.includes('noindex: true'), true);
+});
+
+test('Unified @graph, HowTo, JobPosting, and enriched Rich Result schema builders match page content', () => {
+  const aboutMerged = buildSchemaGraphJsonLd([
+    buildAboutPageAndPeopleJsonLd(),
+    buildBreadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about' },
+    ]),
+  ]);
+  assert.equal(aboutMerged['@context'], 'https://schema.org');
+  assert.equal(aboutMerged['@graph'].length, 2 + LEADERSHIP_PROFILES.length);
+  for (const node of aboutMerged['@graph']) {
+    assert.equal('@context' in node, false);
+  }
+  const personNode = aboutMerged['@graph'].find((n) => n['@type'] === 'Person') as Record<
+    string,
+    unknown
+  >;
+  assert.equal((personNode.image as Record<string, unknown>)['@type'], 'ImageObject');
+  assert.ok(((personNode.worksFor as Record<string, unknown>).url as string).startsWith('https://'));
+
+  const howTo = buildHowToJsonLd({
+    path: '/',
+    name: 'How The Tangison Studio delivers brand systems and web software',
+    description: 'Three stages from fixed-fee scoping to handoff.',
+    steps: [
+      { name: 'Scope under fixed fees', text: 'Agree deliverables in writing.' },
+      { name: 'Build in weekly sprints', text: 'Ship weekly builds directly.' },
+      { name: 'Transfer full source ownership', text: 'Hand off all tokens and repos.' },
+    ],
+  });
+  assert.equal(howTo['@type'], 'HowTo');
+  assert.equal(howTo.step.length, 3);
+  assert.equal(howTo.step[0].position, 1);
+  assert.equal(howTo.step[2].url, `${SITE_URL}/#delivery-step-3`);
+
+  const jobs = buildJobPostingsJsonLd();
+  assert.equal(jobs.length, OPEN_CAREERS.length);
+  for (const job of jobs) {
+    assert.equal(job['@type'], 'JobPosting');
+    assert.match(job.datePosted, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(job.validThrough, /^\d{4}-\d{2}-\d{2}$/);
+    assert.equal(job.hiringOrganization.name, STUDIO_NAME);
+  }
+  const remoteJobs = jobs.filter((j) => 'jobLocationType' in j);
+  const onsiteJobs = jobs.filter((j) => 'jobLocation' in j);
+  assert.ok(remoteJobs.length >= 1 && onsiteJobs.length >= 1);
+
+  const localBiz = buildLocalBusinessJsonLd();
+  assert.equal(localBiz.priceRange, 'N$ 2,200 - N$ 45,000+');
+  assert.equal(localBiz.currenciesAccepted, 'NAD');
+
+  const serviceSchema = buildProgramServiceJsonLd(PROGRAMS[0], SITE_URL, STUDIO_NAME);
+  assert.equal(serviceSchema.hasOfferCatalog['@type'], 'OfferCatalog');
+  assert.ok(serviceSchema.hasOfferCatalog.itemListElement.length >= 3);
+
+  const faqHome = buildFaqJsonLd(STUDIO_FAQS.slice(0, 4), '/');
+  assert.equal(faqHome['@id'], `${SITE_URL}/#faq`);
+  assert.equal(faqHome.url, `${SITE_URL}/`);
+
+  const webPage = buildWebPageJsonLd({
+    path: '/contact',
+    type: 'ContactPage',
+    name: 'Contact',
+    description: 'Contact The Tangison Studio',
+    includeBreadcrumb: true,
+    mainEntity: { '@id': `${SITE_URL}/contact#localbusiness` },
+  });
+  assert.deepEqual(webPage.breadcrumb, { '@id': `${SITE_URL}/contact#breadcrumb` });
+
+  const blog = buildInsightsCollectionJsonLd();
+  for (const post of blog.blogPost) {
+    assert.ok(post.author.name);
+    assert.equal(post.image['@type'], 'ImageObject');
+    assert.ok(post.image.width > 0);
+  }
 });

@@ -4,7 +4,12 @@ import { CASE_STUDIES } from '@/content/cases';
 import { INSIGHT_STORIES } from '@/content/insights';
 import { PROGRAMS } from '@/content/programs';
 import { JsonLd } from '@/components/JsonLd';
-import { buildBreadcrumbJsonLd, buildPageMetadata, buildWebPageJsonLd } from '@/lib/site';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildSchemaGraphJsonLd,
+  buildWebPageJsonLd,
+} from '@/lib/site';
 
 export const metadata = buildPageMetadata({
   title: 'HTML Sitemap | The Tangison Studio',
@@ -17,19 +22,20 @@ export default function HtmlSitemapPage() {
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
       <JsonLd
-        data={buildWebPageJsonLd({
-          path: '/sitemap',
-          type: 'CollectionPage',
-          name: 'HTML Sitemap | The Tangison Studio',
-          description:
-            'Complete directory of pages, case studies, modular capabilities, studio notes, pricing, FAQs, and legal documents on The Tangison Studio.',
-          dateModified: '2026-12-10',
-        })}
-      />
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Sitemap', path: '/sitemap' },
+        data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: '/sitemap',
+            type: 'CollectionPage',
+            name: 'HTML Sitemap | The Tangison Studio',
+            description:
+              'Complete directory of pages, case studies, modular capabilities, studio notes, pricing, FAQs, and legal documents on The Tangison Studio.',
+            includeBreadcrumb: true,
+            dateModified: '2026-12-17',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Sitemap', path: '/sitemap' },
+          ]),
         ])}
       />
 

@@ -445,6 +445,7 @@ export function buildCaseStudyJsonLd(study: CaseStudyItem) {
     dateModified: study.updatedAt,
     inLanguage: 'en-NA',
     url: `${SITE_URL}/case-studies/${study.slug}`,
+    mainEntityOfPage: { '@id': `${SITE_URL}/case-studies/${study.slug}#webpage` },
     image: {
       '@type': 'ImageObject',
       url: `${SITE_URL}${study.imageUrl}`,
@@ -452,6 +453,11 @@ export function buildCaseStudyJsonLd(study: CaseStudyItem) {
       height: study.imageHeight,
     },
     creator: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    locationCreated: {
+      '@type': 'Place',
+      name: 'Windhoek, Namibia',
+    },
     about: {
       '@type': 'Organization',
       name: study.client,
@@ -495,6 +501,7 @@ export function buildWorkClientJsonLd(
     dateModified: client.capturedAt,
     inLanguage: 'en-NA',
     url: `${SITE_URL}/case-studies/${client.slug}`,
+    mainEntityOfPage: { '@id': `${SITE_URL}/case-studies/${client.slug}#webpage` },
     image: {
       '@type': 'ImageObject',
       url: imageUrl,
@@ -502,6 +509,11 @@ export function buildWorkClientJsonLd(
       height,
     },
     creator: { '@id': `${SITE_URL}/#organization` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    locationCreated: {
+      '@type': 'Place',
+      name: client.location,
+    },
     about: {
       '@type': 'Organization',
       name: client.name,
@@ -534,6 +546,7 @@ export function buildCaseStudiesCollectionJsonLd(
     inLanguage: 'en-NA',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#organization` },
+    breadcrumb: { '@id': `${SITE_URL}/case-studies#breadcrumb` },
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: clients.length,

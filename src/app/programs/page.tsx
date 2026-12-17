@@ -17,6 +17,7 @@ import {
   STUDIO_NAME,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  buildSchemaGraphJsonLd,
 } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
@@ -36,14 +37,16 @@ export default async function ProgramsPage({
 
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
-      <JsonLd data={buildProgramsCollectionJsonLd(SITE_URL, STUDIO_NAME)} />
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Capabilities', path: '/programs' },
+        data={buildSchemaGraphJsonLd([
+          buildProgramsCollectionJsonLd(SITE_URL, STUDIO_NAME),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Capabilities', path: '/programs' },
+          ]),
+          buildProgramsFaqJsonLd(),
         ])}
       />
-      <JsonLd data={buildProgramsFaqJsonLd()} />
 
       <div className="max-w-[1160px] mx-auto">
         <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#5e5855] flex items-center gap-2">

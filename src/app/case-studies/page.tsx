@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { WorkVisualGallery } from '@/components/WorkVisualGallery';
 import { buildCaseStudiesCollectionJsonLd } from '@/content/cases';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import { buildBreadcrumbJsonLd, buildPageMetadata, buildSchemaGraphJsonLd } from '@/lib/site';
 import { sortWorkByVisualStrength } from '@/lib/studioLogic';
 import { readWorkManifest } from '@/lib/workManifest';
 
@@ -20,11 +20,13 @@ export default function CaseStudiesPage() {
 
   return (
     <section className="bg-[#140700] text-[#f8f8f7] pt-24 pb-16 sm:pt-28 sm:pb-24 md:pt-32 md:pb-28 px-4 sm:px-6 md:px-12 min-h-[80vh]">
-      <JsonLd data={buildCaseStudiesCollectionJsonLd(orderedClients)} />
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Our Work', path: '/case-studies' },
+        data={buildSchemaGraphJsonLd([
+          buildCaseStudiesCollectionJsonLd(orderedClients),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Our Work', path: '/case-studies' },
+          ]),
         ])}
       />
 

@@ -193,6 +193,10 @@ export function buildArticleJsonLd(story: InsightStoryItem) {
     articleSection: story.kicker,
     wordCount,
     keywords: `${story.kicker}, Windhoek, ${story.location}, ${STUDIO_NAME}`,
+    locationCreated: {
+      '@type': 'Place',
+      name: story.location,
+    },
     image: {
       '@type': 'ImageObject',
       url: `${SITE_URL}${story.imageUrl}`,
@@ -209,6 +213,7 @@ export function buildArticleJsonLd(story: InsightStoryItem) {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
       name: STUDIO_NAME,
+      url: `${SITE_URL}/`,
       logo: {
         '@type': 'ImageObject',
         url: `${SITE_URL}/icon-512.png`,
@@ -220,6 +225,7 @@ export function buildArticleJsonLd(story: InsightStoryItem) {
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': `${SITE_URL}/insights/${story.slug}`,
+      breadcrumb: { '@id': `${SITE_URL}/insights/${story.slug}#breadcrumb` },
     },
   };
 }
@@ -236,14 +242,27 @@ export function buildInsightsCollectionJsonLd() {
     inLanguage: 'en-NA',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     publisher: { '@id': `${SITE_URL}/#organization` },
+    breadcrumb: { '@id': `${SITE_URL}/insights#breadcrumb` },
     blogPost: INSIGHT_STORIES.map((story) => ({
       '@type': 'BlogPosting',
       '@id': `${SITE_URL}/insights/${story.slug}#article`,
       headline: story.title,
+      description: story.excerpt,
       datePublished: story.publishedIso,
       dateModified: story.updatedAt,
       url: `${SITE_URL}/insights/${story.slug}`,
-      image: `${SITE_URL}${story.imageUrl}`,
+      author: {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: story.author,
+      },
+      publisher: { '@id': `${SITE_URL}/#organization` },
+      image: {
+        '@type': 'ImageObject',
+        url: `${SITE_URL}${story.imageUrl}`,
+        width: story.imageWidth,
+        height: story.imageHeight,
+      },
     })),
   };
 }

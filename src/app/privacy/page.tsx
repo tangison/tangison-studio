@@ -6,6 +6,7 @@ import {
   TANGISON_CONTACT,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  buildSchemaGraphJsonLd,
   buildWebPageJsonLd,
 } from '@/lib/site';
 
@@ -19,17 +20,18 @@ export default function PrivacyPage() {
   return (
     <LegalLayoutShell activePolicy="privacy">
       <JsonLd
-        data={buildWebPageJsonLd({
-          path: '/privacy',
-          name: LEGAL_POLICIES.privacy.pageTitle,
-          description: LEGAL_POLICIES.privacy.description,
-          dateModified: LEGAL_POLICIES.privacy.updatedAt,
-        })}
-      />
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Privacy policy', path: '/privacy' },
+        data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: '/privacy',
+            name: LEGAL_POLICIES.privacy.pageTitle,
+            description: LEGAL_POLICIES.privacy.description,
+            includeBreadcrumb: true,
+            dateModified: LEGAL_POLICIES.privacy.updatedAt,
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Privacy policy', path: '/privacy' },
+          ]),
         ])}
       />
 

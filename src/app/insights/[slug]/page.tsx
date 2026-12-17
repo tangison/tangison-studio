@@ -7,7 +7,12 @@ import { CollinsArrow } from '@/components/CollinsArrow';
 import { StoryArtwork } from '@/components/EditorialArtwork';
 import { JsonLd } from '@/components/JsonLd';
 import { ShareArticleActions } from '@/components/ShareArticleActions';
-import { buildBreadcrumbJsonLd, buildPageMetadata, formatMetaDescription } from '@/lib/site';
+import {
+  buildBreadcrumbJsonLd,
+  buildPageMetadata,
+  buildSchemaGraphJsonLd,
+  formatMetaDescription,
+} from '@/lib/site';
 
 export function generateStaticParams() {
   return INSIGHT_STORIES.map((story) => ({ slug: story.slug }));
@@ -66,12 +71,14 @@ export default async function InsightDetailPage({
 
   return (
     <article className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
-      <JsonLd data={buildArticleJsonLd(story)} />
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Insights', path: '/insights' },
-          { name: story.title, path: `/insights/${story.slug}` },
+        data={buildSchemaGraphJsonLd([
+          buildArticleJsonLd(story),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Insights', path: '/insights' },
+            { name: story.title, path: `/insights/${story.slug}` },
+          ]),
         ])}
       />
 

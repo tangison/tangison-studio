@@ -6,6 +6,7 @@ import {
   TANGISON_CONTACT,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  buildSchemaGraphJsonLd,
   buildWebPageJsonLd,
 } from '@/lib/site';
 
@@ -19,17 +20,18 @@ export default function RefundPolicyPage() {
   return (
     <LegalLayoutShell activePolicy="refund-policy">
       <JsonLd
-        data={buildWebPageJsonLd({
-          path: '/refund-policy',
-          name: LEGAL_POLICIES['refund-policy'].pageTitle,
-          description: LEGAL_POLICIES['refund-policy'].description,
-          dateModified: LEGAL_POLICIES['refund-policy'].updatedAt,
-        })}
-      />
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Refund and cancellation policy', path: '/refund-policy' },
+        data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: '/refund-policy',
+            name: LEGAL_POLICIES['refund-policy'].pageTitle,
+            description: LEGAL_POLICIES['refund-policy'].description,
+            includeBreadcrumb: true,
+            dateModified: LEGAL_POLICIES['refund-policy'].updatedAt,
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Refund and cancellation policy', path: '/refund-policy' },
+          ]),
         ])}
       />
 

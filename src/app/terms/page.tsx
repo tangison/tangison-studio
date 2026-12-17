@@ -6,6 +6,7 @@ import {
   PRICING_TIERS,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  buildSchemaGraphJsonLd,
   buildWebPageJsonLd,
 } from '@/lib/site';
 
@@ -19,17 +20,18 @@ export default function TermsPage() {
   return (
     <LegalLayoutShell activePolicy="terms">
       <JsonLd
-        data={buildWebPageJsonLd({
-          path: '/terms',
-          name: LEGAL_POLICIES.terms.pageTitle,
-          description: LEGAL_POLICIES.terms.description,
-          dateModified: LEGAL_POLICIES.terms.updatedAt,
-        })}
-      />
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Terms and conditions', path: '/terms' },
+        data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: '/terms',
+            name: LEGAL_POLICIES.terms.pageTitle,
+            description: LEGAL_POLICIES.terms.description,
+            includeBreadcrumb: true,
+            dateModified: LEGAL_POLICIES.terms.updatedAt,
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Terms and conditions', path: '/terms' },
+          ]),
         ])}
       />
 

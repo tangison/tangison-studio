@@ -298,6 +298,8 @@ export function buildProgramsFaqJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    '@id': 'https://studio.tangison.com/programs#faq',
+    isPartOf: { '@id': 'https://studio.tangison.com/programs#collection' },
     mainEntity: PROGRAM_FAQS.map((item) => ({
       '@type': 'Question',
       name: item.question,
@@ -321,6 +323,7 @@ export function buildProgramsCollectionJsonLd(siteUrl: string, studioName: strin
     inLanguage: 'en-NA',
     isPartOf: { '@id': `${siteUrl}/#website` },
     about: { '@id': `${siteUrl}/#organization` },
+    breadcrumb: { '@id': `${siteUrl}/programs#breadcrumb` },
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: PROGRAMS.length,
@@ -350,12 +353,25 @@ export function buildProgramServiceJsonLd(program: ProgramItem, siteUrl: string,
       height: program.imageHeight,
     },
     provider: {
+      '@type': 'Organization',
       '@id': `${siteUrl}/#organization`,
       name: studioName,
     },
     areaServed: ['NA', 'ZA', 'BW'],
     inLanguage: 'en-NA',
     url: `${siteUrl}/programs/${program.slug}`,
+    mainEntityOfPage: { '@id': `${siteUrl}/programs/${program.slug}#webpage` },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${program.title} Deliverables`,
+      itemListElement: program.deliverables.map((deliverable) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: deliverable.replace(/^\d+\.\s*/, ''),
+        },
+      })),
+    },
     offers: {
       '@type': 'Offer',
       priceCurrency: 'NAD',

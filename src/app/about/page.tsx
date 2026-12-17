@@ -15,6 +15,7 @@ import {
   buildAboutPageAndPeopleJsonLd,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  buildSchemaGraphJsonLd,
 } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
@@ -46,11 +47,13 @@ const WORKING_PRINCIPLES = [
 export default function AboutPage() {
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
-      <JsonLd data={buildAboutPageAndPeopleJsonLd()} />
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'About', path: '/about' },
+        data={buildSchemaGraphJsonLd([
+          buildAboutPageAndPeopleJsonLd(),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'About', path: '/about' },
+          ]),
         ])}
       />
 

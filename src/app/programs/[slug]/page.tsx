@@ -13,6 +13,7 @@ import {
   STUDIO_NAME,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  buildSchemaGraphJsonLd,
   buildWebPageJsonLd,
   formatMetaDescription,
 } from '@/lib/site';
@@ -73,22 +74,24 @@ export default async function ProgramDetailPage({
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
       <JsonLd
-        data={buildWebPageJsonLd({
-          path: `/programs/${program.slug}`,
-          name: `${program.title} | Capabilities | The Tangison Studio`,
-          description: pageDescription,
-          imagePath: program.imageUrl,
-          imageWidth: program.imageWidth,
-          imageHeight: program.imageHeight,
-          dateModified: program.updatedAt,
-        })}
-      />
-      <JsonLd data={buildProgramServiceJsonLd(program, SITE_URL, STUDIO_NAME)} />
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Capabilities', path: '/programs' },
-          { name: program.title, path: `/programs/${program.slug}` },
+        data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: `/programs/${program.slug}`,
+            name: `${program.title} | Capabilities | The Tangison Studio`,
+            description: pageDescription,
+            imagePath: program.imageUrl,
+            imageWidth: program.imageWidth,
+            imageHeight: program.imageHeight,
+            includeBreadcrumb: true,
+            mainEntity: { '@id': `${SITE_URL}/programs/${program.slug}#service` },
+            dateModified: program.updatedAt,
+          }),
+          buildProgramServiceJsonLd(program, SITE_URL, STUDIO_NAME),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Capabilities', path: '/programs' },
+            { name: program.title, path: `/programs/${program.slug}` },
+          ]),
         ])}
       />
 

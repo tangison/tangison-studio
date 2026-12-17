@@ -7,6 +7,7 @@ import {
   TANGISON_CONTACT,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
+  buildSchemaGraphJsonLd,
   buildWebPageJsonLd,
 } from '@/lib/site';
 
@@ -21,18 +22,19 @@ export default function AccessibilityPage() {
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
       <JsonLd
-        data={buildWebPageJsonLd({
-          path: '/accessibility',
-          name: 'Accessibility statement | The Tangison Studio',
-          description:
-            'WCAG 2.1 Level AA accessibility statement covering color contrast ratios, keyboard support, reduced motion, and barrier reporting.',
-          dateModified: '2026-12-08',
-        })}
-      />
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Accessibility statement', path: '/accessibility' },
+        data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: '/accessibility',
+            name: 'Accessibility statement | The Tangison Studio',
+            description:
+              'WCAG 2.1 Level AA accessibility statement covering color contrast ratios, keyboard support, reduced motion, and barrier reporting.',
+            includeBreadcrumb: true,
+            dateModified: '2026-12-08',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Accessibility statement', path: '/accessibility' },
+          ]),
         ])}
       />
 

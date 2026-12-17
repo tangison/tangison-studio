@@ -729,6 +729,7 @@ export function buildOrganizationJsonLd(includeContext = true) {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Project Inquiries',
+      url: `${SITE_URL}/contact`,
       email: TANGISON_CONTACT.email,
       telephone: '+264853411522',
       areaServed: ['NA', 'ZA', 'BW'],
@@ -748,8 +749,30 @@ export function buildWebsiteJsonLd(includeContext = true) {
     description:
       'Brand systems, web software, and private AI engineering in Windhoek by Tangison Technologies and Oryx Institute.',
     publisher: { '@id': `${SITE_URL}/#organization` },
+    copyrightHolder: { '@id': `${SITE_URL}/#organization` },
     inLanguage: 'en-NA',
-    dateModified: '2026-12-10',
+    dateModified: '2026-12-17',
+  };
+}
+
+export function buildSchemaGraphJsonLd(nodes: Array<Record<string, unknown>>) {
+  const flattened: Array<Record<string, unknown>> = [];
+  for (const node of nodes) {
+    if (Array.isArray(node['@graph'])) {
+      for (const child of node['@graph'] as Array<Record<string, unknown>>) {
+        const rest = { ...child };
+        delete rest['@context'];
+        flattened.push(rest);
+      }
+    } else {
+      const rest = { ...node };
+      delete rest['@context'];
+      flattened.push(rest);
+    }
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@graph': flattened,
   };
 }
 
@@ -769,6 +792,8 @@ export function buildWebPageJsonLd(options: {
   imageWidth?: number;
   imageHeight?: number;
   dateModified?: string;
+  includeBreadcrumb?: boolean;
+  mainEntity?: { '@id': string } | Record<string, unknown>;
 }) {
   const url = options.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${options.path}`;
   const img = options.imagePath ?? OG_IMAGE_PATH;
@@ -783,6 +808,8 @@ export function buildWebPageJsonLd(options: {
     inLanguage: 'en-NA',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#organization` },
+    ...(options.includeBreadcrumb ? { breadcrumb: { '@id': `${url}#breadcrumb` } } : {}),
+    ...(options.mainEntity ? { mainEntity: options.mainEntity } : {}),
     ...(options.dateModified ? { dateModified: options.dateModified } : {}),
     primaryImageOfPage: {
       '@type': 'ImageObject',
@@ -794,9 +821,12 @@ export function buildWebPageJsonLd(options: {
 }
 
 export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
+  const last = items[items.length - 1];
+  const lastUrl = !last || last.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${last.path}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${lastUrl}#breadcrumb`,
     itemListElement: items.map((item, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
@@ -806,10 +836,14 @@ export function buildBreadcrumbJsonLd(items: { name: string; path: string }[]) {
   };
 }
 
-export function buildFaqJsonLd(faqs: FaqEntry[] = STUDIO_FAQS) {
+export function buildFaqJsonLd(faqs: FaqEntry[] = STUDIO_FAQS, path = '/faq') {
+  const url = path === '/' ? `${SITE_URL}/` : `${SITE_URL}${path}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    '@id': `${url}#faq`,
+    url,
+    isPartOf: { '@id': `${url}#webpage` },
     mainEntity: faqs.map((item) => ({
       '@type': 'Question',
       name: item.question,
@@ -819,6 +853,76 @@ export function buildFaqJsonLd(faqs: FaqEntry[] = STUDIO_FAQS) {
       },
     })),
   };
+}
+
+export function buildHowToJsonLd(options: {
+  path: string;
+  name: string;
+  description: string;
+  steps: Array<{ name: string; text: string }>;
+}) {
+  const url = options.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${options.path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    '@id': `${url}#howto`,
+    name: options.name,
+    description: options.description,
+    inLanguage: 'en-NA',
+    step: options.steps.map((step, idx) => ({
+      '@type': 'HowToStep',
+      position: idx + 1,
+      name: step.name,
+      text: step.text,
+      url: `${url}#delivery-step-${idx + 1}`,
+    })),
+  };
+}
+
+export function buildJobPostingsJsonLd() {
+  return OPEN_CAREERS.map((role) => {
+    const isRemote = role.studio.toLowerCase() === 'remote';
+    const isContractOption = role.type.toLowerCase().includes('contract');
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'JobPosting',
+      '@id': `${SITE_URL}/careers#${role.id}`,
+      title: role.title,
+      description: `${role.title} (${role.department}) at The Tangison Studio (${role.studio}, ${role.type}). Jointly operated by Tangison Technologies CC and Oryx Institute building TypeScript web platforms, brand systems, and applied AI tools.`,
+      datePosted: '2026-12-01',
+      validThrough: '2027-06-30',
+      employmentType: isContractOption ? ['FULL_TIME', 'CONTRACTOR'] : 'FULL_TIME',
+      directApply: true,
+      url: `${SITE_URL}/careers#${role.id}`,
+      hiringOrganization: {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: STUDIO_NAME,
+        sameAs: `${SITE_URL}/`,
+        logo: `${SITE_URL}/icon-512.png`,
+      },
+      ...(isRemote
+        ? {
+            jobLocationType: 'TELECOMMUTE',
+            applicantLocationRequirements: {
+              '@type': 'Country',
+              name: 'Namibia',
+            },
+          }
+        : {
+            jobLocation: {
+              '@type': 'Place',
+              address: {
+                '@type': 'PostalAddress',
+                streetAddress: TANGISON_CONTACT.streetAddress,
+                addressLocality: TANGISON_CONTACT.city,
+                addressRegion: 'Khomas',
+                addressCountry: TANGISON_CONTACT.countryCode,
+              },
+            },
+          }),
+    };
+  });
 }
 
 export function buildLocalBusinessJsonLd() {
@@ -838,9 +942,17 @@ export function buildLocalBusinessJsonLd() {
     },
     email: TANGISON_CONTACT.email,
     telephone: '+264853411522',
-    priceRange: 'N$ 4,500 - N$ 45,000+',
+    priceRange: 'N$ 2,200 - N$ 45,000+',
+    currenciesAccepted: 'NAD',
+    paymentAccepted: 'Bank Transfer, EFT, Milestone Invoice',
     areaServed: ['NA', 'ZA', 'BW'],
     sameAs: getSameAsUrls(),
+    knowsAbout: [
+      'Brand Identity Systems',
+      'Custom Next.js Web Engineering',
+      'Private AI Infrastructure',
+      'WCAG 2.1 AA Accessibility',
+    ],
     address: {
       '@type': 'PostalAddress',
       streetAddress: TANGISON_CONTACT.streetAddress,
@@ -879,6 +991,7 @@ export function buildAboutPageAndPeopleJsonLd() {
         inLanguage: 'en-NA',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
+        breadcrumb: { '@id': `${SITE_URL}/about#breadcrumb` },
         primaryImageOfPage: {
           '@type': 'ImageObject',
           url: WINDHOEK_STUDIO_PHOTO.url,
@@ -895,12 +1008,23 @@ export function buildAboutPageAndPeopleJsonLd() {
         name: leader.name,
         jobTitle: leader.role,
         description: leader.bio,
-        image: leader.imageUrl.startsWith('http')
-          ? leader.imageUrl
-          : `${SITE_URL}${leader.imageUrl}`,
+        image: {
+          '@type': 'ImageObject',
+          url: leader.imageUrl.startsWith('http')
+            ? leader.imageUrl
+            : `${SITE_URL}${leader.imageUrl}`,
+          width: 960,
+          height: 720,
+        },
         worksFor: {
           '@type': leader.entity === 'Oryx Institute' ? 'EducationalOrganization' : 'Organization',
           name: leader.entity,
+          url:
+            leader.entity === 'Oryx Institute'
+              ? 'https://oryxinstitute.org'
+              : leader.entity === 'Tangison Technologies CC'
+              ? 'https://tangison.com'
+              : `${SITE_URL}/`,
         },
         workLocation: {
           '@type': 'Place',

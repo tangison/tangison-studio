@@ -7,11 +7,13 @@ import { PricingTiersGrid } from '@/components/PricingTiersGrid';
 import {
   PRICING_SPEC_MATRIX,
   PRICING_TIERS,
+  SITE_URL,
   STUDIO_FAQS,
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildPageMetadata,
   buildPricingCatalogJsonLd,
+  buildSchemaGraphJsonLd,
   buildWebPageJsonLd,
 } from '@/lib/site';
 
@@ -31,22 +33,24 @@ export default function PricingPage() {
   return (
     <section data-pagefind-ignore="all" className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
       <JsonLd
-        data={buildWebPageJsonLd({
-          path: '/pricing',
-          name: 'Pricing & Scope Tiers | The Tangison Studio',
-          description:
-            'Transparent starting brackets in Namibian Dollars: SME Pack Starting at N$ 2,200, From N$ 4,500 sprints, From N$ 10,500 full builds, and AI platforms.',
-          dateModified: '2026-12-10',
-        })}
-      />
-      <JsonLd data={buildPricingCatalogJsonLd()} />
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Pricing', path: '/pricing' },
+        data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: '/pricing',
+            name: 'Pricing & Scope Tiers | The Tangison Studio',
+            description:
+              'Transparent starting brackets in Namibian Dollars: SME Pack Starting at N$ 2,200, From N$ 4,500 sprints, From N$ 10,500 full builds, and AI platforms.',
+            includeBreadcrumb: true,
+            mainEntity: { '@id': `${SITE_URL}/pricing#catalog` },
+            dateModified: '2026-12-17',
+          }),
+          buildPricingCatalogJsonLd(),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Pricing', path: '/pricing' },
+          ]),
+          buildFaqJsonLd(billingFaqs, '/pricing'),
         ])}
       />
-      <JsonLd data={buildFaqJsonLd(billingFaqs)} />
 
       <div className="max-w-[1160px] mx-auto">
         <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#5e5855] flex items-center gap-2">

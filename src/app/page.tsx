@@ -15,10 +15,13 @@ import { JsonLd } from '@/components/JsonLd';
 import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/MotionReveal';
 import {
   SHOWREEL_CHAPTERS,
+  SITE_URL,
   STUDIO_FAQS,
   TRUSTED_CLIENTS,
   buildFaqJsonLd,
+  buildHowToJsonLd,
   buildPageMetadata,
+  buildSchemaGraphJsonLd,
   buildWebPageJsonLd,
 } from '@/lib/site';
 
@@ -54,15 +57,28 @@ export default function HomePage() {
   return (
     <>
       <JsonLd
-        data={buildWebPageJsonLd({
-          path: '/',
-          name: 'The Tangison Studio: Brand Systems, Platforms & AI',
-          description:
-            'Design and web engineering built in Windhoek under written fixed fees. Official joint venture of Tangison Technologies and Oryx Institute.',
-          dateModified: '2026-12-10',
-        })}
+        data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: '/',
+            name: 'The Tangison Studio: Brand Systems, Platforms & AI',
+            description:
+              'Design and web engineering built in Windhoek under written fixed fees. Official joint venture of Tangison Technologies and Oryx Institute.',
+            mainEntity: { '@id': `${SITE_URL}/#howto` },
+            dateModified: '2026-12-17',
+          }),
+          buildHowToJsonLd({
+            path: '/',
+            name: 'How The Tangison Studio delivers brand systems and web software',
+            description:
+              'Three clear stages from written fixed-fee discovery to weekly engineering sprints and full source ownership handoff.',
+            steps: STUDIO_STEPS.map((item) => ({
+              name: item.title,
+              text: item.body,
+            })),
+          }),
+          buildFaqJsonLd(homeFaqs, '/'),
+        ])}
       />
-      <JsonLd data={buildFaqJsonLd(homeFaqs)} />
 
       {/* 1. Attention: Single Collins-style heading, client logo island, and scroll-to-full-bleed showcase */}
       <ComponentErrorBoundary sectionLabel="studio hero">
@@ -175,9 +191,12 @@ export default function HomePage() {
             </MotionReveal>
 
             <MotionStagger className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {STUDIO_STEPS.map((item) => (
+              {STUDIO_STEPS.map((item, idx) => (
                 <MotionStaggerItem key={item.step}>
-                  <div className="p-6 rounded-2xl bg-white/[0.04] border border-white/12 space-y-2.5 h-full">
+                  <div
+                    id={`delivery-step-${idx + 1}`}
+                    className="scroll-mt-24 p-6 rounded-2xl bg-white/[0.04] border border-white/12 space-y-2.5 h-full"
+                  >
                     <p className="text-xs font-medium text-[#5eead4] tabular-nums">{item.step}</p>
                     <h3 className="font-editorial text-xl font-medium text-white">{item.title}</h3>
                     <p className="text-sm text-white/75 leading-relaxed">{item.body}</p>

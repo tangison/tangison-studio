@@ -5,10 +5,12 @@ import { ComponentErrorBoundary } from '@/components/ComponentErrorBoundary';
 import { FaqExplorer } from '@/components/FaqExplorer';
 import { JsonLd } from '@/components/JsonLd';
 import {
+  SITE_URL,
   STUDIO_FAQS,
   buildBreadcrumbJsonLd,
   buildFaqJsonLd,
   buildPageMetadata,
+  buildSchemaGraphJsonLd,
   buildWebPageJsonLd,
 } from '@/lib/site';
 
@@ -23,21 +25,23 @@ export default function FaqPage() {
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
       <JsonLd
-        data={buildWebPageJsonLd({
-          path: '/faq',
-          name: 'Frequently Asked Questions | The Tangison Studio',
-          description:
-            'Answers on project fees From N$ 4,500, sprint turnaround schedules, source code ownership, security headers, and the Oryx Institute joint venture.',
-          dateModified: '2026-12-10',
-        })}
-      />
-      <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'FAQ', path: '/faq' },
+        data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: '/faq',
+            name: 'Frequently Asked Questions | The Tangison Studio',
+            description:
+              'Answers on project fees From N$ 4,500, sprint turnaround schedules, source code ownership, security headers, and the Oryx Institute joint venture.',
+            includeBreadcrumb: true,
+            mainEntity: { '@id': `${SITE_URL}/faq#faq` },
+            dateModified: '2026-12-17',
+          }),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'FAQ', path: '/faq' },
+          ]),
+          buildFaqJsonLd(STUDIO_FAQS, '/faq'),
         ])}
       />
-      <JsonLd data={buildFaqJsonLd(STUDIO_FAQS)} />
 
       <div className="max-w-[1040px] mx-auto">
         <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#5e5855] flex items-center gap-2">

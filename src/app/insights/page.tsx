@@ -4,7 +4,7 @@ import { INSIGHT_STORIES, buildInsightsCollectionJsonLd } from '@/content/insigh
 import { ComponentErrorBoundary } from '@/components/ComponentErrorBoundary';
 import { InsightsFilterList } from '@/components/InsightsFilterList';
 import { JsonLd } from '@/components/JsonLd';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/site';
+import { buildBreadcrumbJsonLd, buildPageMetadata, buildSchemaGraphJsonLd } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
   title: 'Notes & Insights | The Tangison Studio',
@@ -16,11 +16,13 @@ export const metadata = buildPageMetadata({
 export default function InsightsPage() {
   return (
     <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
-      <JsonLd data={buildInsightsCollectionJsonLd()} />
       <JsonLd
-        data={buildBreadcrumbJsonLd([
-          { name: 'Home', path: '/' },
-          { name: 'Insights', path: '/insights' },
+        data={buildSchemaGraphJsonLd([
+          buildInsightsCollectionJsonLd(),
+          buildBreadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'Insights', path: '/insights' },
+          ]),
         ])}
       />
 
