@@ -14,7 +14,7 @@ import {
   STUDIO_NAME,
   buildRootSchemaGraphJsonLd,
 } from '@/lib/site';
-import { inter } from './fonts';
+import { jetbrainsMono, plusJakartaSans, radley } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -65,8 +65,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
-      <body className="font-sans min-h-screen bg-[#f8f8f7] text-[#140700] antialiased selection:bg-[#0f766e] selection:text-white">
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${radley.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="font-sans font-light min-h-screen bg-[#f8f8f7] text-[#140700] antialiased selection:bg-[#0f766e] selection:text-white">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#140700] focus:text-[#f8f8f7] focus:text-xs focus:font-medium focus:shadow-lg"

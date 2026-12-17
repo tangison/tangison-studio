@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 
-export const STUDIO_EASE: [number, number, number, number] = [0.23, 1, 0.32, 1];
+export const STUDIO_EASE: [number, number, number, number] = [0.5, 0.3, 0, 1];
 
 interface MotionRevealProps {
   children: React.ReactNode;
@@ -18,8 +18,8 @@ export const MotionReveal: React.FC<MotionRevealProps> = ({
   children,
   className = '',
   delay = 0,
-  duration = 0.5,
-  y = 20,
+  duration = 0.65,
+  y = 24,
   mount = false,
 }) => {
   const reducedMotion = useReducedMotion();
@@ -44,7 +44,7 @@ export const MotionReveal: React.FC<MotionRevealProps> = ({
     <motion.div
       initial={{ opacity: 0, y: effectiveY }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.14 }}
+      viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: effectiveDuration, delay: reducedMotion ? 0 : delay, ease: STUDIO_EASE }}
       style={{ willChange: reducedMotion ? 'opacity' : 'transform, opacity' }}
       className={className}
@@ -65,7 +65,7 @@ interface MotionStaggerProps {
 export const MotionStagger: React.FC<MotionStaggerProps> = ({
   children,
   className = '',
-  staggerDelay = 0.06,
+  staggerDelay = 0.08,
   delayChildren = 0,
   amount = 0.12,
 }) => {
@@ -104,8 +104,8 @@ interface MotionStaggerItemProps {
 export const MotionStaggerItem: React.FC<MotionStaggerItemProps> = ({
   children,
   className = '',
-  y = 18,
-  duration = 0.45,
+  y = 22,
+  duration = 0.6,
 }) => {
   const reducedMotion = useReducedMotion();
 

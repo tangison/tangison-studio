@@ -55,13 +55,13 @@ export default function FaqPage() {
         </nav>
 
         <div className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
+          <p className="text-sm font-light text-[#5e5855]">
             Studio knowledge base
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium mt-2">
+          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.03] tracking-[-0.02em] font-normal mt-2">
             Frequently asked questions.
           </h1>
-          <p className="text-base text-[#5e5855] mt-4 leading-relaxed">
+          <p className="text-base font-light text-[#5e5855] mt-4 leading-relaxed">
             Clear answers covering Namibian Dollar pricing brackets, turnaround schedules, repository handoff, and security standards.
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function FaqPage() {
 
         <div className="mt-14 p-6 sm:p-8 rounded-2xl bg-white border border-[#e3e3dc] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="font-editorial text-xl font-medium text-[#140700]">
+            <h2 className="font-editorial text-xl font-normal text-[#140700]">
               Have a project-specific question?
             </h2>
             <p className="text-sm text-[#5e5855] mt-1">

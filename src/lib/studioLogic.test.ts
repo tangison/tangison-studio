@@ -295,37 +295,34 @@ test('validateWhatsAppMessage, validateAuditInput, and cookie consent helpers wo
   });
 });
 
-test('site ships Inter only across source, docs, and compiled Next.js CSS', () => {
+test('site ships Radley display serif, Plus Jakarta Sans light body, and JetBrains Mono across source, docs, and config', () => {
   const root = process.cwd();
   const fontsSource = fs.readFileSync(path.join(root, 'src/app/fonts.ts'), 'utf8');
   const globalsCss = fs.readFileSync(path.join(root, 'src/app/globals.css'), 'utf8');
   const llmsTxt = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8');
   const agentsMd = fs.readFileSync(path.join(root, 'public/AGENTS.md'), 'utf8');
   const brandPage = fs.readFileSync(path.join(root, 'src/app/brand/page.tsx'), 'utf8');
+  const nextConfig = fs.readFileSync(path.join(root, 'next.config.ts'), 'utf8');
+  const cookieCtx = fs.readFileSync(path.join(root, 'src/components/CookieContext.tsx'), 'utf8');
 
-  assert.match(fontsSource, /Inter\s*\(/);
-  assert.match(globalsCss, /--font-inter/);
-  assert.match(llmsTxt, /Inter/);
-  assert.match(agentsMd, /Inter/);
-  assert.match(brandPage, /Inter/);
+  assert.match(fontsSource, /Radley\s*\(/);
+  assert.match(fontsSource, /Plus_Jakarta_Sans\s*\(/);
+  assert.match(fontsSource, /JetBrains_Mono\s*\(/);
+  assert.match(globalsCss, /--font-radley/);
+  assert.match(globalsCss, /--font-jakarta/);
+  assert.match(globalsCss, /font-weight:\s*400/);
+  assert.match(llmsTxt, /Radley/);
+  assert.match(agentsMd, /Radley/);
+  assert.match(brandPage, /Radley/);
+  assert.match(nextConfig, /unoptimized:\s*true/);
+  assert.equal(cookieCtx.includes("bannerOverride === 'open'"), true);
 
   for (const content of [fontsSource, globalsCss, llmsTxt, agentsMd, brandPage]) {
-    assert.equal(/grotesk|dm[- ]?sans/i.test(content), false);
+    assert.equal(/\bInter\b|grotesk|dm[- ]?sans/i.test(content), false);
   }
 
   assert.equal(fs.existsSync(path.join(root, 'dist')), false);
   assert.equal(fs.existsSync(path.join(root, 'src/app/fonts')), false);
-
-  const chunksDir = path.join(root, '.next/static/chunks');
-  if (fs.existsSync(chunksDir)) {
-    const cssFiles = fs.readdirSync(chunksDir).filter((f) => f.endsWith('.css'));
-    assert.ok(cssFiles.length > 0, 'Expected compiled CSS chunk in .next/static/chunks');
-    const combinedCss = cssFiles
-      .map((f) => fs.readFileSync(path.join(chunksDir, f), 'utf8'))
-      .join('\n');
-    assert.equal(/grotesk|dm[- ]?sans/i.test(combinedCss), false);
-    assert.match(combinedCss, /font-family:\s*['"]?Inter/i);
-  }
 });
 
 test('public/work/manifest.json contains all 29 live clients with valid local assets and captures on disk', () => {

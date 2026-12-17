@@ -60,7 +60,7 @@ export default async function ProgramsPage({
         </nav>
 
         <div className="max-w-2xl pb-8 border-b border-[#d0d0c8]">
-          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
+          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-normal">
             Eleven ways we build brands and software.
           </h1>
           <p className="text-base text-[#5e5855] mt-4 leading-relaxed">
@@ -79,7 +79,7 @@ export default async function ProgramsPage({
             </p>
             <h2
               id="pricing-heading"
-              className="font-editorial text-2xl sm:text-4xl font-medium tracking-[-0.025em] mt-2"
+              className="font-editorial text-2xl sm:text-4xl font-normal tracking-[-0.025em] mt-2"
             >
               Clear starting tiers before we talk.
             </h2>
@@ -112,13 +112,13 @@ export default async function ProgramsPage({
         </section>
 
         <section aria-labelledby="faq-heading" className="mt-16 sm:mt-20 pt-12 border-t border-[#d0d0c8]">
-          <h2 id="faq-heading" className="font-editorial text-2xl sm:text-3xl font-medium tracking-[-0.025em]">
+          <h2 id="faq-heading" className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.025em]">
             Frequently asked questions
           </h2>
           <dl className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {PROGRAM_FAQS.map((item) => (
               <div key={item.question} className="p-6 rounded-2xl bg-white border border-[#e3e3dc]">
-                <dt className="font-editorial text-lg font-medium text-[#140700]">
+                <dt className="font-editorial text-lg font-normal text-[#140700]">
                   {item.question}
                 </dt>
                 <dd className="text-sm text-[#5e5855] mt-2.5 leading-relaxed">{item.answer}</dd>

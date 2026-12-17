@@ -38,10 +38,10 @@ export default function InsightsPage() {
         </nav>
 
         <div className="max-w-xl">
-          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
+          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.03] tracking-[-0.02em] font-normal">
             Notes from the studio.
           </h1>
-          <p className="text-base text-[#5e5855] mt-4 leading-relaxed">
+          <p className="text-base font-light text-[#5e5855] mt-4 leading-relaxed">
             {INSIGHT_STORIES.length} practical field notes covering our Times Studio Namibia tourism and hunting consulting launch, .na domains, and applied AI work with Oryx Institute.
           </p>
         </div>

@@ -58,6 +58,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   allowedDevOrigins: allowedDevHosts,
   images: {
+    unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1280, 1440],
     imageSizes: [64, 128, 160, 256, 384, 480],

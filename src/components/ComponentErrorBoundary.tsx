@@ -40,7 +40,7 @@ export class ComponentErrorBoundary extends React.Component<
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
             Section fallback
           </p>
-          <h3 className="font-editorial text-xl font-medium">
+          <h3 className="font-editorial text-xl font-normal">
             {this.props.sectionLabel
               ? `Could not display ${this.props.sectionLabel}.`
               : 'This section ran into an unexpected error.'}

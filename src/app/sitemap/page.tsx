@@ -51,7 +51,7 @@ export default function HtmlSitemapPage() {
             </span>
           </nav>
 
-          <h1 className="font-editorial text-3xl sm:text-5xl font-medium tracking-[-0.03em]">
+          <h1 className="font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.03em]">
             Site directory
           </h1>
           <p className="text-sm sm:text-base text-[#5e5855] mt-3">
@@ -61,7 +61,7 @@ export default function HtmlSitemapPage() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 text-sm">
           <div>
-            <h2 className="font-editorial text-xl font-medium text-[#140700] mb-3">Studio pages</h2>
+            <h2 className="font-editorial text-xl font-normal text-[#140700] mb-3">Studio pages</h2>
             <ul className="space-y-2 text-[#0f766e]">
               <li><Link href="/" className="underline underline-offset-4">Home</Link></li>
               <li><Link href="/case-studies" className="underline underline-offset-4">Our Work ({CASE_STUDIES.length})</Link></li>
@@ -77,7 +77,7 @@ export default function HtmlSitemapPage() {
           </div>
 
           <div>
-            <h2 className="font-editorial text-xl font-medium text-[#140700] mb-3">
+            <h2 className="font-editorial text-xl font-normal text-[#140700] mb-3">
               Case studies ({CASE_STUDIES.length})
             </h2>
             <ul className="space-y-2 text-[#0f766e]">
@@ -92,7 +92,7 @@ export default function HtmlSitemapPage() {
           </div>
 
           <div>
-            <h2 className="font-editorial text-xl font-medium text-[#140700] mb-3">
+            <h2 className="font-editorial text-xl font-normal text-[#140700] mb-3">
               Capabilities ({PROGRAMS.length})
             </h2>
             <ul className="space-y-2 text-[#0f766e]">
@@ -107,7 +107,7 @@ export default function HtmlSitemapPage() {
           </div>
 
           <div>
-            <h2 className="font-editorial text-xl font-medium text-[#140700] mb-3">
+            <h2 className="font-editorial text-xl font-normal text-[#140700] mb-3">
               Studio notes ({INSIGHT_STORIES.length})
             </h2>
             <ul className="space-y-2 text-[#0f766e]">
@@ -122,7 +122,7 @@ export default function HtmlSitemapPage() {
           </div>
 
           <div>
-            <h2 className="font-editorial text-xl font-medium text-[#140700] mb-3">
+            <h2 className="font-editorial text-xl font-normal text-[#140700] mb-3">
               Legal and compliance
             </h2>
             <ul className="space-y-2 text-[#0f766e]">
@@ -135,7 +135,7 @@ export default function HtmlSitemapPage() {
           </div>
 
           <div>
-            <h2 className="font-editorial text-xl font-medium text-[#140700] mb-3">
+            <h2 className="font-editorial text-xl font-normal text-[#140700] mb-3">
               Machine-readable index
             </h2>
             <ul className="space-y-2 text-[#0f766e]">

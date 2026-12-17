@@ -65,9 +65,7 @@ export function CookieProvider({ children }: { children: React.ReactNode }) {
 
   const decision: CookieConsentDecision | null =
     stored === 'accepted' || stored === 'declined' ? stored : null;
-  const bannerOpen =
-    stored !== 'ssr' &&
-    (bannerOverride === 'open' || (bannerOverride === null && stored === 'none'));
+  const bannerOpen = stored !== 'ssr' && bannerOverride === 'open';
 
   const updateDecision = (next: CookieConsentDecision) => {
     setBannerOverride('closed');

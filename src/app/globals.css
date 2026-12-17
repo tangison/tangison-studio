@@ -11,18 +11,19 @@
   --color-teal-deep: #115e59;
   --grounding-border: #e3e3dc;
 
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --view-transition-easing: cubic-bezier(0.5, 0.3, 0, 1);
+  --ease-out: cubic-bezier(0.5, 0.3, 0, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-expo-out: var(--ease-out);
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-quad-out: cubic-bezier(0.215, 0.61, 0.355, 1);
   --ease-sine-inout: cubic-bezier(0.445, 0.05, 0.55, 0.95);
 }
 
 @theme {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: var(--font-inter), var(--font-sans);
-  --font-serif: var(--font-inter), var(--font-sans);
-  --font-mono: var(--font-inter), var(--font-sans);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-radley), Georgia, serif;
+  --font-serif: var(--font-radley), Georgia, serif;
+  --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
 
   --color-espresso: #140700;
   --color-espresso-soft: #1d1d1d;
@@ -36,18 +37,24 @@
 @layer base {
   html,
   body {
-    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+    font-weight: 300;
     scroll-behavior: smooth;
     background-color: #f8f8f7;
     color: #140700;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1,
   h2,
+  h3,
   .font-editorial {
-    font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: var(--font-radley), Georgia, serif;
+    font-weight: 400;
+    font-synthesis-weight: none;
     text-wrap: balance;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -71,7 +78,7 @@
     stroke-dasharray: 14px, 14px;
     stroke-dashoffset: 0px;
     transform: translate(0px);
-    stroke-width: 1.75px;
+    stroke-width: 1.5px;
   }
 }
 
@@ -86,7 +93,7 @@
     stroke-dasharray: 14px, 14px;
     stroke-dashoffset: 0px;
     transform: translate(0px);
-    stroke-width: 1.75px;
+    stroke-width: 1.5px;
   }
 }
 
@@ -124,23 +131,23 @@
 }
 
 .animate-collins-shake {
-  animation: collinsShake 0.2s var(--ease-out) 0s 1 normal none;
+  animation: collinsShake 0.2s var(--view-transition-easing) 0s 1 normal none;
 }
 
 .collins-sibling-dim > * {
-  transition: color 0.24s var(--ease-out), opacity 0.24s var(--ease-out);
+  transition: color 0.35s var(--view-transition-easing), opacity 0.35s var(--view-transition-easing);
 }
 
 .collins-nav-dim > * {
-  transition: color 0.24s var(--ease-out), opacity 0.24s var(--ease-out);
+  transition: color 0.35s var(--view-transition-easing), opacity 0.35s var(--view-transition-easing);
 }
 
 .collins-btn {
   transition:
-    transform 0.16s var(--ease-out),
-    background-color 0.16s var(--ease-out),
-    color 0.16s var(--ease-out),
-    border-color 0.16s var(--ease-out);
+    transform 0.2s var(--view-transition-easing),
+    background-color 0.2s var(--view-transition-easing),
+    color 0.2s var(--view-transition-easing),
+    border-color 0.2s var(--view-transition-easing);
 }
 
 .collins-btn:active {
@@ -150,28 +157,28 @@
 /* Gate pointer-hover motion behind fine pointers to avoid sticky touch hovers */
 @media (hover: hover) and (pointer: fine) {
   .group:hover .collins-arrow-head {
-    animation: arrowExpandA 0.45s var(--ease-out);
+    animation: arrowExpandA 0.45s var(--view-transition-easing);
   }
 
   .group:hover .collins-arrow-shaft {
-    animation: arrowExpandB 0.45s var(--ease-out);
+    animation: arrowExpandB 0.45s var(--view-transition-easing);
   }
 
   .group:hover .collins-forward-shaft {
     stroke-dasharray: 18px 18px;
-    animation: arrowA 0.55s var(--ease-out);
+    animation: arrowA 0.55s var(--view-transition-easing);
   }
 
   .group:hover .collins-forward-head {
-    animation: arrowB 0.4s var(--ease-out) 0.06s;
+    animation: arrowB 0.4s var(--view-transition-easing) 0.06s;
   }
 
   .collins-sibling-dim:has(> *:hover) > *:not(:hover) {
-    opacity: 0.48;
+    opacity: 0.42;
   }
 
   .collins-nav-dim:has(> *:hover) > *:not(:hover) {
-    opacity: 0.48;
+    opacity: 0.42;
   }
 
   .collins-btn:hover {

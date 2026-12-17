@@ -36,7 +36,7 @@ export default function PrivacyPage() {
       />
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           1. Personal information we collect
         </h2>
         <p>
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           2. Lawful basis and third-party processors
         </h2>
         <p>
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           3. Retention windows and access controls
         </h2>
         <p>
@@ -66,7 +66,7 @@ export default function PrivacyPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           4. Your rights and data protection contact
         </h2>
         <p>

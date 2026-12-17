@@ -120,7 +120,7 @@ export default async function ProgramDetailPage({
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-7">
-            <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium">
+            <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-normal">
               {program.title}
             </h1>
             <p className="font-editorial text-lg sm:text-xl md:text-2xl font-normal tracking-[-0.015em] text-[#5e5855] mt-3 sm:mt-4">
@@ -197,7 +197,7 @@ export default async function ProgramDetailPage({
                     <p className="text-xs text-white/75 mb-1 tabular-nums">
                       {linkedCase.discipline} · {linkedCase.year}
                     </p>
-                    <p className="font-editorial text-xl sm:text-2xl font-medium">
+                    <p className="font-editorial text-xl sm:text-2xl font-normal">
                       {linkedCase.title}
                     </p>
                   </div>

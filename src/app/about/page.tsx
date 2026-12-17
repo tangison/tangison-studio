@@ -69,10 +69,10 @@ export default function AboutPage() {
         </nav>
 
         <div className="pb-10 border-b border-[#d0d0c8] max-w-3xl">
-          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
+          <p className="text-sm font-light text-[#5e5855]">
             Windhoek West, Namibia
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium mt-2">
+          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.03] tracking-[-0.02em] font-normal mt-2">
             The people who scope the work build and ship it.
           </h1>
           <p className="text-base sm:text-lg text-[#5e5855] mt-5 leading-relaxed">
@@ -114,13 +114,13 @@ export default function AboutPage() {
         {/* Origin Story & Operating Principles */}
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5">
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
+            <p className="text-sm font-light text-[#5e5855]">
               Studio origin
             </p>
-            <h2 className="font-editorial text-2xl sm:text-3xl font-medium tracking-[-0.025em] mt-2">
+            <h2 className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.02em] mt-2">
               Built to connect commercial web engineering with local technical training.
             </h2>
-            <p className="text-sm sm:text-base text-[#5e5855] mt-4 leading-relaxed">
+            <p className="text-sm sm:text-base font-light text-[#5e5855] mt-4 leading-relaxed">
               Tangison Technologies CC began building infrastructure and custom software in Windhoek before joining forces with Oryx Institute. Running one combined studio lets commercial teams access senior product engineering while applied cohorts work on live codebase standards.
             </p>
           </div>
@@ -130,8 +130,8 @@ export default function AboutPage() {
                 key={item.title}
                 className="p-5 rounded-2xl bg-white border border-[#e3e3dc] space-y-2"
               >
-                <h3 className="font-editorial text-lg font-medium text-[#140700]">{item.title}</h3>
-                <p className="text-xs sm:text-sm text-[#5e5855] leading-relaxed">{item.body}</p>
+                <h3 className="font-editorial text-lg font-normal text-[#140700]">{item.title}</h3>
+                <p className="text-xs sm:text-sm font-light text-[#5e5855] leading-relaxed">{item.body}</p>
               </div>
             ))}
           </div>
@@ -140,12 +140,12 @@ export default function AboutPage() {
         {/* Practice Leads */}
         <section aria-labelledby="leadership-heading" className="mt-14 sm:mt-16 pt-12 border-t border-[#d0d0c8]">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
+            <p className="text-sm font-light text-[#5e5855]">
               Studio leadership
             </p>
             <h2
               id="leadership-heading"
-              className="font-editorial text-2xl sm:text-4xl font-medium tracking-[-0.025em] mt-2"
+              className="font-editorial text-3xl sm:text-4xl font-normal tracking-[-0.02em] mt-2"
             >
               Principals guiding engineering, design, and research.
             </h2>
@@ -171,7 +171,7 @@ export default function AboutPage() {
                 <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
                   <div>
                     <p className="text-xs font-medium text-[#0f766e]">{leader.entity}</p>
-                    <h3 className="font-editorial text-xl font-medium text-[#140700] mt-1">
+                    <h3 className="font-editorial text-xl font-normal text-[#140700] mt-1">
                       {leader.name}
                     </h3>
                     <p className="text-xs font-medium text-[#5e5855] mt-0.5">{leader.role}</p>
@@ -188,7 +188,7 @@ export default function AboutPage() {
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-[#0f766e] shrink-0 mt-0.5" aria-hidden="true" />
             <div>
-              <h2 className="font-editorial text-xl font-medium text-[#140700]">
+              <h2 className="font-editorial text-xl font-normal text-[#140700]">
                 Backed by Tangison Technologies CC and Oryx Institute
               </h2>
               <p className="text-sm text-[#5e5855] mt-2 leading-relaxed">
@@ -236,7 +236,7 @@ export default function AboutPage() {
             <div>
               <h2
                 id="careers-heading"
-                className="font-editorial text-2xl sm:text-4xl font-medium tracking-[-0.025em]"
+                className="font-editorial text-2xl sm:text-4xl font-normal tracking-[-0.025em]"
               >
                 Open roles ({OPEN_CAREERS.length})
               </h2>

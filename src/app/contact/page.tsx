@@ -67,7 +67,7 @@ export default async function ContactPage({
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
             Windhoek web and brand desk
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium mt-2">
+          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-normal mt-2">
             Start a scoped project brief.
           </h1>
           <p className="text-base sm:text-lg text-[#5e5855] mt-4 leading-relaxed">
@@ -93,7 +93,7 @@ export default async function ContactPage({
 
           <aside className="lg:col-span-4 space-y-6">
             <div className="p-6 rounded-2xl bg-white border border-[#e3e3dc] space-y-5">
-              <h2 className="font-editorial text-xl font-medium text-[#140700]">
+              <h2 className="font-editorial text-xl font-normal text-[#140700]">
                 Direct channels
               </h2>
 

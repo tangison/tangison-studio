@@ -61,7 +61,7 @@ export default function AccessibilityPage() {
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
             Accessibility and standards
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] font-medium mt-2">
+          <h1 className="font-editorial text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] font-normal mt-2">
             Accessibility statement
           </h1>
           <p className="text-[13px] text-[#5e5855] mt-3 tabular-nums">
@@ -71,7 +71,7 @@ export default function AccessibilityPage() {
 
         <article className="mt-10 space-y-8 text-[15px] leading-[1.75] text-[#140700]/85">
           <section className="space-y-2.5">
-            <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+            <h2 className="font-editorial text-2xl font-normal text-[#140700]">
               1. Design and contrast benchmarks
             </h2>
             <p>
@@ -80,7 +80,7 @@ export default function AccessibilityPage() {
           </section>
 
           <section className="space-y-2.5">
-            <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+            <h2 className="font-editorial text-2xl font-normal text-[#140700]">
               2. Keyboard navigation and assistive technologies
             </h2>
             <ul className="list-disc pl-5 space-y-2">
@@ -97,7 +97,7 @@ export default function AccessibilityPage() {
           </section>
 
           <section className="space-y-2.5">
-            <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+            <h2 className="font-editorial text-2xl font-normal text-[#140700]">
               3. Known limitations and feedback channel
             </h2>
             <p>

@@ -180,7 +180,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
   return (
     <div className="space-y-12">
       <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#e3e3dc]">
-        <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#140700]">
           Project scoping brief
         </h2>
         <p className="text-sm text-[#5e5855] mt-2">
@@ -200,7 +200,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                   : `Brief prepared · Reference ${submittedRefId}`}
               </span>
             </div>
-            <h3 className="font-editorial text-2xl font-medium text-[#140700]">
+            <h3 className="font-editorial text-2xl font-normal text-[#140700]">
               Ready to continue, {form.name}.
             </h3>
             <p className="text-sm text-[#5e5855] leading-relaxed">
@@ -468,7 +468,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
         <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
           Free teardown
         </p>
-        <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-[#140700] mt-2">
+        <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#140700] mt-2">
           Free site and brand audit
         </h2>
         <p className="text-sm text-[#5e5855] mt-2">

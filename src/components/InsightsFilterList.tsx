@@ -111,7 +111,7 @@ export const InsightsFilterList: React.FC<InsightsFilterListProps> = ({ stories 
                       {story.kicker} · <time dateTime={story.publishedIso}>{story.dateLabel}</time> ·{' '}
                       {story.readTime}
                     </p>
-                    <h2 className="font-editorial text-xl sm:text-2xl md:text-3xl font-medium tracking-[-0.02em] text-[#140700] group-hover:opacity-75 transition-opacity">
+                    <h2 className="font-editorial text-xl sm:text-2xl md:text-3xl font-normal tracking-[-0.02em] text-[#140700] group-hover:opacity-75 transition-opacity">
                       {story.title}
                     </h2>
                     <p className="text-sm text-[#5e5855] mt-2 leading-relaxed line-clamp-2">

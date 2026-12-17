@@ -20,7 +20,7 @@ export const HttpErrorView: React.FC<HttpErrorViewProps> = ({ code, onReset }) =
           HTTP {spec.code} · {spec.title}
         </p>
 
-        <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.06] tracking-[-0.03em] font-medium mt-3 max-w-2xl">
+        <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.06] tracking-[-0.03em] font-normal mt-3 max-w-2xl">
           {spec.heading}
         </h1>
 

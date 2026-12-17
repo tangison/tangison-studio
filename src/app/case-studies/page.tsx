@@ -43,10 +43,10 @@ export default function CaseStudiesPage() {
 
         <div className="pb-6 sm:pb-8 border-b border-white/12 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.03] tracking-[-0.03em] font-medium text-white">
+            <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.02] tracking-[-0.02em] font-normal text-white">
               Client work in production.
             </h1>
-            <p className="text-sm sm:text-base text-[#f8f8f7]/80 mt-3 leading-relaxed">
+            <p className="text-sm sm:text-base font-light text-[#f8f8f7]/80 mt-3 leading-relaxed">
               Real visual builds captured directly from {manifest.totalClients} live client websites hosted across Namibia.
             </p>
           </div>

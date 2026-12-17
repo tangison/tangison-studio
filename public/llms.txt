@@ -17,7 +17,7 @@
 - [Notes & Insights](https://studio.tangison.com/insights): Five field notes including the transition to Times Studio Namibia, our tourism-first magazine, and the hunting and tourism consulting wing funded by Tangison Technologies CC and C4 Tours and Safaris and managed by Oryx Polytechnic Institute.
 - [About & Joint Venture](https://studio.tangison.com/about): Windhoek West studio operations, leadership leads, and governance backed by Tangison Technologies CC and Oryx Institute.
 - [Careers & Open Roles](https://studio.tangison.com/careers): Team structure, benefits, listed roles, and direct open application form.
-- [Brand System](https://studio.tangison.com/brand): Warm Paper (#f8f8f7), Espresso Ink (#140700), Studio Teal AA (#0f766e), Muted Ink AA (#5e5855), and Inter (variable weights), single-family typography.
+- [Brand System](https://studio.tangison.com/brand): Warm Paper (#f8f8f7), Espresso Ink (#140700), Studio Teal AA (#0f766e), Muted Ink AA (#5e5855), Radley (weight 400 serif headings) paired with Plus Jakarta Sans and JetBrains Mono.
 - [Work With Us / Contact](https://studio.tangison.com/contact): Project scoping form, free site audit desk, Windhoek West directions, and direct WhatsApp routing.
 - [HTML Sitemap](https://studio.tangison.com/sitemap): Human-readable directory of all site routes and compliance documents.
 - [Accessibility Statement](https://studio.tangison.com/accessibility): WCAG 2.1 Level AA contrast targets and keyboard navigation standards.

@@ -13,7 +13,6 @@ import {
 } from '@/lib/studioLogic';
 import type { WorkManifestClient } from '@/lib/workManifest';
 import { ClientLogoMark } from './ClientLogoMark';
-import { CollinsArrow } from './CollinsArrow';
 
 interface WorkVisualGalleryProps {
   clients: WorkManifestClient[];
@@ -33,7 +32,7 @@ export const WorkVisualGallery: React.FC<WorkVisualGalleryProps> = ({ clients })
       {/* Live Client Logo Strip: grayscale at rest, full colour on hover/focus */}
       <section aria-label="Verified live client logos" className="pt-6 sm:pt-8">
         <div className="flex items-center justify-between gap-4 mb-4">
-          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#f8f8f7]/70">
+          <p className="text-sm font-light text-[#f8f8f7]/75">
             {clients.length} verified live client sites
           </p>
         </div>
@@ -194,12 +193,6 @@ export const WorkVisualGallery: React.FC<WorkVisualGalleryProps> = ({ clients })
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/45 to-black/10"
                 />
 
-                {/* Hover / focus / touch reveal pill */}
-                <div className="pointer-events-none absolute top-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#140700]/80 border border-white/20 text-[11px] font-medium text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100 transition-opacity duration-200">
-                  <span>View case study</span>
-                  <CollinsArrow direction="up-right" className="w-3 h-3" />
-                </div>
-
                 {/* Bottom identity lockup: logo + name + 1 line sector */}
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 flex items-end justify-between gap-3">
                   <div className="min-w-0 space-y-2">
@@ -207,17 +200,18 @@ export const WorkVisualGallery: React.FC<WorkVisualGalleryProps> = ({ clients })
                       name={client.name}
                       logo={client.logo}
                       size="sm"
+                      grayscaleOnRest
                       decorative
                     />
                     <div className="min-w-0">
                       <h2
-                        className={`font-editorial font-medium text-white leading-tight truncate ${
+                        className={`font-editorial font-normal text-white leading-tight truncate ${
                           isLarge ? 'text-xl sm:text-2xl' : 'text-base sm:text-lg'
                         }`}
                       >
                         {client.name}
                       </h2>
-                      <p className="text-xs text-white/80 truncate mt-0.5">
+                      <p className="text-xs font-light text-white/80 truncate mt-0.5">
                         {client.sector}
                       </p>
                     </div>

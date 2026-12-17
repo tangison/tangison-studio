@@ -11,7 +11,7 @@
 
 ## Application Stack
 - **Frontend**: Next.js 16 App Router + React 19 + TypeScript + Tailwind CSS v4 + Pagefind
-- **Typography**: Inter (variable weights), single family via `next/font/google` (`--font-inter`)
+- **Typography**: Radley (weight 400 editorial display headings via `--font-radley`) paired with Plus Jakarta Sans (weights 300–500 body via `--font-jakarta`) and JetBrains Mono (`--font-mono-code`) via `next/font/google`.
 - **Routing**: App Router clean routes (`/case-studies`, `/programs`, `/pricing`, `/faq`, `/insights`, `/about`, `/careers`, `/brand`, `/sitemap`, `/accessibility`, `/contact`, `/privacy`, `/terms`, `/cookies`, `/refund-policy`) with permanent 301/308 legacy redirects and branded `noindex` HTTP error pages (`/400` through `/504`).
 
 ## Canonical Endpoints

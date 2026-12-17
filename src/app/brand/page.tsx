@@ -17,7 +17,7 @@ import {
 export const metadata = buildPageMetadata({
   title: 'Brand System & Joint Venture | The Tangison Studio',
   description:
-    'Live WCAG AA design tokens (#0f766e Teal, #5e5855 Muted Ink), Inter variable typography, and Tangison × Oryx JV guidelines in Windhoek.',
+    'Live WCAG AA design tokens (#0f766e Teal, #5e5855 Muted Ink), Radley serif display typography paired with Plus Jakarta Sans, and Tangison × Oryx JV guidelines.',
   path: '/brand',
 });
 
@@ -68,7 +68,7 @@ export default function BrandPage() {
             path: '/brand',
             name: 'Brand System & Joint Venture | The Tangison Studio',
             description:
-              'Live WCAG AA design tokens (#0f766e Teal, #5e5855 Muted Ink), Inter variable typography, and Tangison × Oryx JV guidelines in Windhoek.',
+              'Live WCAG AA design tokens (#0f766e Teal, #5e5855 Muted Ink), Radley serif display typography paired with Plus Jakarta Sans, and Tangison × Oryx JV guidelines.',
             includeBreadcrumb: true,
             dateModified: '2026-12-17',
           }),
@@ -91,10 +91,10 @@ export default function BrandPage() {
             </span>
           </nav>
 
-          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
-            Design Tokens &amp; Typography
+          <p className="text-sm text-[#5e5855]">
+            Design tokens and typography
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium mt-2">
+          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.02em] font-normal mt-2">
             Brand System
           </h1>
           <p className="text-base text-[#5e5855] mt-3 max-w-2xl">
@@ -138,21 +138,21 @@ export default function BrandPage() {
 
         {/* Studio Manifesto Wallpaper (preserved from homepage H1 per ST-008) */}
         <div className="p-6 sm:p-10 rounded-2xl bg-[#140700] text-[#f8f8f7] border border-[#140700]">
-          <p className="text-xs uppercase tracking-[0.12em] text-[#f8f8f7]/70">
+          <p className="text-xs text-[#f8f8f7]/70">
             Studio wallpaper lockup
           </p>
-          <p className="font-editorial text-[clamp(26px,5vw,64px)] leading-[1.04] tracking-[-0.04em] font-medium uppercase mt-3">
-            REBUILD YOUR WORTH.
+          <p className="font-editorial text-[clamp(28px,5vw,64px)] leading-[1.02] tracking-[-0.02em] font-normal mt-3">
+            Brand systems that ship.
           </p>
-          <p className="text-sm text-[#f8f8f7]/80 mt-4 max-w-xl">
-            Inter (variable weights), single family: display headings (<code className="text-[#f8f8f7]">--font-display</code>) and body text (<code className="text-[#f8f8f7]">--font-sans</code>) resolve through <code className="text-[#f8f8f7]">--font-inter</code> via <code className="text-[#f8f8f7]">next/font</code> with zero runtime CDN requests.
+          <p className="text-sm font-light text-[#f8f8f7]/80 mt-4 max-w-xl">
+            Editorial display headings resolve through <code className="text-[#f8f8f7]">Radley</code> (<code className="text-[#f8f8f7]">--font-radley</code>, weight 400), body prose uses <code className="text-[#f8f8f7]">Plus Jakarta Sans</code> (<code className="text-[#f8f8f7]">--font-jakarta</code>, weights 300–500), and tabular figures resolve through <code className="text-[#f8f8f7]">JetBrains Mono</code> via <code className="text-[#f8f8f7]">next/font</code>.
           </p>
         </div>
 
         {/* JV Partner Logos */}
         <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#e3e3dc] space-y-5">
           <div>
-            <p className="text-xs uppercase tracking-[0.12em] text-[#5e5855]">
+            <p className="text-xs text-[#5e5855]">
               Joint venture governance
             </p>
             <p className="text-sm text-[#140700]/85 mt-2 leading-relaxed">

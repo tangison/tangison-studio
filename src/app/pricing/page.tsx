@@ -67,7 +67,7 @@ export default function PricingPage() {
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
             Investment brackets
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium mt-2">
+          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-normal mt-2">
             Clear starting pricing before we scope.
           </h1>
           <p className="text-base text-[#5e5855] mt-4 leading-relaxed">
@@ -87,7 +87,7 @@ export default function PricingPage() {
           <div className="max-w-xl mb-6">
             <h2
               id="matrix-heading"
-              className="font-editorial text-2xl sm:text-3xl font-medium tracking-[-0.025em]"
+              className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.025em]"
             >
               Scope specification comparison
             </h2>
@@ -135,7 +135,7 @@ export default function PricingPage() {
             <div className="lg:col-span-4 space-y-3">
               <h2
                 id="pricing-faq-heading"
-                className="font-editorial text-2xl sm:text-3xl font-medium tracking-[-0.025em]"
+                className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.025em]"
               >
                 Billing and contract questions
               </h2>

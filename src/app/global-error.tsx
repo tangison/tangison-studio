@@ -3,7 +3,7 @@
 import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { TANGISON_CONTACT } from '@/lib/site';
-import { inter } from './fonts';
+import { jetbrainsMono, plusJakartaSans, radley } from './fonts';
 import './globals.css';
 
 export default function GlobalError({
@@ -18,13 +18,16 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="font-sans min-h-screen bg-[#f8f8f7] text-[#140700] antialiased flex items-center px-6 py-20">
+    <html
+      lang="en"
+      className={`${radley.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="font-sans font-light min-h-screen bg-[#f8f8f7] text-[#140700] antialiased flex items-center px-6 py-20">
         <div className="max-w-[720px] mx-auto w-full space-y-5">
-          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
+          <p className="text-sm font-light text-[#5e5855]">
             HTTP 500 · Application Error
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl font-medium tracking-[-0.03em]">
+          <h1 className="font-editorial text-4xl sm:text-5xl font-normal tracking-[-0.02em]">
             The studio interface ran into an unexpected fault.
           </h1>
           <p className="text-sm sm:text-base text-[#5e5855] leading-relaxed">

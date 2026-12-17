@@ -77,7 +77,7 @@ export default function CareersPage() {
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
             Work with us
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-medium mt-2">
+          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-normal mt-2">
             Build production software and identity systems in Windhoek.
           </h1>
           <p className="text-base text-[#5e5855] mt-4 max-w-2xl leading-relaxed">
@@ -88,7 +88,7 @@ export default function CareersPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {BENEFITS.map((item) => (
             <div key={item.title} className="p-6 rounded-2xl bg-white border border-[#e3e3dc] space-y-2">
-              <h2 className="font-editorial text-lg font-medium text-[#140700]">{item.title}</h2>
+              <h2 className="font-editorial text-lg font-normal text-[#140700]">{item.title}</h2>
               <p className="text-sm text-[#5e5855] leading-relaxed">{item.body}</p>
             </div>
           ))}
@@ -97,7 +97,7 @@ export default function CareersPage() {
         <div>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <h2 className="font-editorial text-2xl sm:text-3xl font-medium tracking-[-0.025em]">
+              <h2 className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.025em]">
                 Open roles ({OPEN_CAREERS.length})
               </h2>
               <p className="text-sm text-[#5e5855] mt-1">

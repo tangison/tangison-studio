@@ -44,7 +44,7 @@ export const LegalLayoutShell: React.FC<LegalLayoutShellProps> = ({
           <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
             Compliance &amp; Joint Venture Governance
           </p>
-          <h1 className="font-editorial text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] font-medium mt-2">
+          <h1 className="font-editorial text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] font-normal mt-2">
             {meta.title}
           </h1>
           <p className="text-[13px] text-[#5e5855] mt-3 tabular-nums">

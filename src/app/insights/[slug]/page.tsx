@@ -120,7 +120,7 @@ export default async function InsightDetailPage({
           <span>All insights</span>
         </Link>
 
-        <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.06] tracking-[-0.03em] font-medium">
+        <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.06] tracking-[-0.03em] font-normal">
           {story.title}
         </h1>
         <p className="text-sm text-[#5e5855] mt-3 tabular-nums">
@@ -163,7 +163,7 @@ export default async function InsightDetailPage({
 
             {story.essay.map((paragraph, idx) => (
               <section key={idx} id={`section-${idx + 1}`} className="scroll-mt-24 space-y-2.5">
-                <h2 className="font-editorial text-xl sm:text-2xl font-medium text-[#140700]">
+                <h2 className="font-editorial text-xl sm:text-2xl font-normal text-[#140700]">
                   {story.sectionTitles?.[idx] ?? SECTION_LABELS[idx] ?? `Section ${idx + 1}`}
                 </h2>
                 <p className="text-base leading-[1.75] text-[#140700]/90">{paragraph}</p>
@@ -174,7 +174,7 @@ export default async function InsightDetailPage({
               <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
                 About the authors
               </p>
-              <p className="font-editorial text-lg font-medium text-[#140700]">{story.author}</p>
+              <p className="font-editorial text-lg font-normal text-[#140700]">{story.author}</p>
               <p className="text-sm text-[#5e5855] leading-relaxed">
                 Written by our Windhoek West design and software engineering team alongside applied researchers at Oryx Institute.{' '}
                 <Link href="/about" className="underline text-[#0f766e] font-medium">
@@ -216,7 +216,7 @@ export default async function InsightDetailPage({
         </div>
 
         <section aria-labelledby="related-notes-heading" className="mt-16 pt-10 border-t border-[#d0d0c8]">
-          <h2 id="related-notes-heading" className="font-editorial text-2xl sm:text-3xl font-medium">
+          <h2 id="related-notes-heading" className="font-editorial text-2xl sm:text-3xl font-normal">
             Related notes
           </h2>
           <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -230,7 +230,7 @@ export default async function InsightDetailPage({
                   <p className="text-xs text-[#0f766e] font-medium">
                     {rel.kicker} · {rel.readTime}
                   </p>
-                  <h3 className="font-editorial text-xl font-medium text-[#140700] mt-1.5 group-hover:text-[#0f766e] transition-colors">
+                  <h3 className="font-editorial text-xl font-normal text-[#140700] mt-1.5 group-hover:text-[#0f766e] transition-colors">
                     {rel.title}
                   </h3>
                   <p className="text-sm text-[#5e5855] mt-2 line-clamp-2">{rel.excerpt}</p>

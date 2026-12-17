@@ -36,7 +36,7 @@ export default function TermsPage() {
       />
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           1. Website usage and intellectual property
         </h2>
         <p>
@@ -45,7 +45,7 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           2. Quotes, pricing brackets, and joint venture contracting
         </h2>
         <p>
@@ -57,7 +57,7 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           3. Client duties and 14-day launch warranty
         </h2>
         <p>
@@ -66,7 +66,7 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           4. Limitation of liability, indemnification, and governing law
         </h2>
         <p>

@@ -36,14 +36,14 @@ export default function CookiesPage() {
       />
 
       <section className="space-y-3">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           Your current storage preference
         </h2>
         <CookiePreferenceWidget />
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           1. Strictly necessary browser storage
         </h2>
         <p>
@@ -52,7 +52,7 @@ export default function CookiesPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           2. Performance telemetry and marketing tracker policy
         </h2>
         <p>
@@ -64,7 +64,7 @@ export default function CookiesPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           3. Browser settings and updating consent
         </h2>
         <p>

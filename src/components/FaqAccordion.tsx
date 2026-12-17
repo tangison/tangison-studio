@@ -29,7 +29,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, defaultOpenId
               onClick={() => setOpenId(isOpen ? null : item.id)}
               className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
-              <span className="font-editorial text-lg sm:text-xl font-medium text-[#140700] group-hover:text-[#0f766e] transition-colors duration-200 ease-[var(--ease-out)]">
+              <span className="font-editorial text-lg sm:text-xl font-normal text-[#140700] group-hover:text-[#0f766e] transition-colors duration-200 ease-[var(--ease-out)]">
                 {item.question}
               </span>
               <ChevronDown

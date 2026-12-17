@@ -199,7 +199,7 @@ export default async function CaseStudyDetailPage({
               <div className="space-y-3 max-w-2xl">
                 <ClientLogoMark name={client.name} logo={client.logo} size="lg" decorative />
                 <div>
-                  <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.03] tracking-[-0.03em] font-medium text-white">
+                  <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.03] tracking-[-0.03em] font-normal text-white">
                     {client.name}
                   </h1>
                   <p className="text-sm sm:text-base text-white/85 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -232,7 +232,7 @@ export default async function CaseStudyDetailPage({
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2
                 id="live-preview-heading"
-                className="font-editorial text-2xl sm:text-3xl font-medium text-white"
+                className="font-editorial text-2xl sm:text-3xl font-normal text-white"
               >
                 Live site walkthrough
               </h2>
@@ -257,7 +257,7 @@ export default async function CaseStudyDetailPage({
           <section aria-labelledby="asset-gallery-heading" className="space-y-4">
             <h2
               id="asset-gallery-heading"
-              className="font-editorial text-2xl sm:text-3xl font-medium text-white"
+              className="font-editorial text-2xl sm:text-3xl font-normal text-white"
             >
               Production visuals
             </h2>
@@ -274,7 +274,7 @@ export default async function CaseStudyDetailPage({
             <div className="lg:col-span-5 space-y-5">
               <h2
                 id="project-facts-heading"
-                className="font-editorial text-2xl sm:text-3xl font-medium text-white"
+                className="font-editorial text-2xl sm:text-3xl font-normal text-white"
               >
                 Project facts
               </h2>
@@ -383,7 +383,7 @@ export default async function CaseStudyDetailPage({
           <div className="flex items-center justify-between gap-4">
             <h2
               id="related-work-heading"
-              className="font-editorial text-2xl sm:text-3xl font-medium text-white"
+              className="font-editorial text-2xl sm:text-3xl font-normal text-white"
             >
               Related client work
             </h2>
@@ -428,7 +428,7 @@ export default async function CaseStudyDetailPage({
                   <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">
                     <div className="min-w-0 space-y-1.5">
                       <ClientLogoMark name={related.name} logo={related.logo} size="sm" decorative />
-                      <h3 className="font-editorial text-base sm:text-lg font-medium text-white truncate">
+                      <h3 className="font-editorial text-base sm:text-lg font-normal text-white truncate">
                         {related.name}
                       </h3>
                       <p className="text-xs text-white/80 truncate">{related.sector}</p>

@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
     <footer
       data-surface="dark-band"
       data-testid="site-footer"
-      className="bg-[#140700] text-[#f8f8f7] pt-20 pb-8 sm:pt-28 sm:pb-10 md:pt-32 md:pb-12 px-4 sm:px-6 md:px-12 min-h-[72dvh] flex flex-col justify-between"
+      className="bg-[#140700] text-[#f8f8f7] pt-20 pb-8 sm:pt-28 sm:pb-10 md:pt-32 md:pb-12 px-5 sm:px-8 md:px-14 lg:px-[98px] min-h-[78dvh] flex flex-col justify-between"
     >
       <div className="max-w-[1440px] w-full mx-auto flex-1 flex flex-col justify-between gap-16 sm:gap-20">
         {/* Centered COLLINS-style editorial monument navigation */}
@@ -24,33 +24,33 @@ export const Footer: React.FC = () => {
           >
             <Link
               href="/case-studies"
-              className="font-editorial text-4xl sm:text-5xl md:text-[58px] leading-[1.12] tracking-[-0.03em] font-medium text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
+              className="font-editorial text-4xl sm:text-5xl md:text-[62px] leading-[1.08] tracking-[-0.02em] font-normal text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
             >
-              Our Work
+              Case Studies
             </Link>
             <Link
               href="/programs"
-              className="font-editorial text-4xl sm:text-5xl md:text-[58px] leading-[1.12] tracking-[-0.03em] font-medium text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
+              className="font-editorial text-4xl sm:text-5xl md:text-[62px] leading-[1.08] tracking-[-0.02em] font-normal text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
             >
               Capabilities
             </Link>
             <Link
               href="/insights"
-              className="font-editorial text-4xl sm:text-5xl md:text-[58px] leading-[1.12] tracking-[-0.03em] font-medium text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
+              className="font-editorial text-4xl sm:text-5xl md:text-[62px] leading-[1.08] tracking-[-0.02em] font-normal text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
             >
               Insights
             </Link>
           </nav>
 
-          {/* Centered primary pill CTA + secondary studio links */}
+          {/* Centered primary CTA + secondary studio links */}
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8 mt-8 sm:mt-10">
             <Link
               href="/contact"
-              className="collins-btn px-6 py-2.5 min-h-[44px] inline-flex items-center rounded-full bg-[#f8f8f7] text-[#140700] text-sm font-medium hover:bg-[#0f766e] hover:text-white whitespace-nowrap"
+              className="collins-btn px-7 py-3 min-h-[44px] inline-flex items-center rounded-full bg-[#f8f8f7] text-[#140700] text-[13px] font-normal hover:bg-[#0f766e] hover:text-white whitespace-nowrap"
             >
               Work with us
             </Link>
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:gap-6 collins-sibling-dim text-sm text-[#f8f8f7]">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:gap-7 collins-sibling-dim text-sm font-light text-[#f8f8f7]">
               <Link href="/about" className="py-2 min-h-[44px] inline-flex items-center whitespace-nowrap">
                 About
               </Link>
@@ -83,12 +83,12 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom row: left pill input matching COLLINS, right clean horizontal links */}
+        {/* Bottom row: left input matching COLLINS, right clean horizontal links */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <WhatsAppStarter inputId="footer-whatsapp" variant="footer" />
 
           <div className="flex flex-col lg:items-end gap-2">
-            <div className="flex flex-wrap items-center lg:justify-end gap-x-4 gap-y-1 text-xs text-[#f8f8f7]/80 collins-sibling-dim">
+            <div className="flex flex-wrap items-center lg:justify-end gap-x-4 gap-y-1 text-xs font-light text-[#f8f8f7]/80 collins-sibling-dim">
               <Link href="/brand" className="whitespace-nowrap min-h-[32px] inline-flex items-center hover:text-white">
                 Brand
               </Link>
@@ -119,7 +119,7 @@ export const Footer: React.FC = () => {
               </button>
             </div>
 
-            <p className="text-[11px] text-[#f8f8f7]/60 leading-normal">
+            <p className="text-[11px] font-light text-[#f8f8f7]/60 leading-normal">
               Windhoek ·{' '}
               <a
                 href={TANGISON_CONTACT.parentUrl}

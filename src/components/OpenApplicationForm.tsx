@@ -69,7 +69,7 @@ export const OpenApplicationForm: React.FC = () => {
 
   return (
     <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#e3e3dc]">
-      <h2 className="font-editorial text-2xl sm:text-3xl font-medium text-[#140700]">
+      <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#140700]">
         Open application
       </h2>
       <p className="text-sm text-[#5e5855] mt-2">

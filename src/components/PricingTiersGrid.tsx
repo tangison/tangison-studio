@@ -88,11 +88,11 @@ export const PricingTiersGrid: React.FC<PricingTiersGridProps> = ({
                   </p>
                 </div>
 
-                <h2 className="font-editorial text-xl font-medium text-[#140700] mt-2">
+                <h2 className="font-editorial text-xl font-normal text-[#140700] mt-2">
                   {tier.name}
                 </h2>
 
-                <p className="font-editorial text-2xl sm:text-[26px] font-semibold text-[#0f766e] mt-3 tabular-nums">
+                <p className="font-editorial text-2xl sm:text-[26px] font-normal text-[#0f766e] mt-3 tabular-nums">
                   {tier.priceLabel}
                 </p>
 

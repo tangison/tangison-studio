@@ -36,7 +36,7 @@ export default function RefundPolicyPage() {
       />
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           1. Scoping deposits and milestone billing
         </h2>
         <p>
@@ -45,7 +45,7 @@ export default function RefundPolicyPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           2. Cancellations and scope changes
         </h2>
         <p>
@@ -54,7 +54,7 @@ export default function RefundPolicyPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           3. Defect warranty and refund timelines
         </h2>
         <p>
@@ -63,7 +63,7 @@ export default function RefundPolicyPage() {
       </section>
 
       <section id="disclaimer" className="space-y-2.5 pt-2">
-        <h2 className="font-editorial text-2xl font-medium text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
           4. Service disclaimer
         </h2>
         <p>
