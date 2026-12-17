@@ -4,10 +4,8 @@
 Migrated **The Tangison Studio** (`studio.tangison.com`) from a client-rendered Vite/React SPA to **Next.js 16 App Router** (strict TypeScript, React Server Components, static prerendering via `generateStaticParams`, Tailwind CSS v4, Pagefind static search, and Vercel Web Analytics + Speed Insights), resolving issues `ST-001` through `ST-022` from the 2026-12-07 site audit.
 
 ## Locked Owner Decisions Applied
-1. **§6.1 Joint Venture Domain (`studio.oryxinstitute.org`)**:
-   - `JV_HOST` in `src/lib/site.ts` is `{ enabled: true, url: 'https://studio.oryxinstitute.org' }`.
-   - `"official joint venture"` wording and `studio.oryxinstitute.org` references are preserved across `src/lib/site.ts`, JSON-LD `sameAs`, `public/llms.txt`, `Footer`, `/brand`, `/about`, and Legal pages.
-   - **Pending DNS Action Before Production Cutover**: Configure DNS for `studio.oryxinstitute.org` (`CNAME studio -> 6490183ce249b87a.vercel-dns-017.com` and `TXT _vercel.oryxinstitute.org`) in the Oryx Institute DNS registrar so `studio.oryxinstitute.org` resolves cleanly alongside `studio.tangison.com`.
+1. **§6.1 Canonical Studio Domain (`studio.tangison.com`)**:
+   - `JV_HOST` in `src/lib/site.ts` is `{ enabled: false, url: '' }`, keeping `https://studio.tangison.com` as the sole studio host across all links, metadata, and JSON-LD `sameAs` (while preserving parent partner domains `tangison.com` and `oryxinstitute.org`).
 2. **§7.2 Case Study Outcomes & Client Quotes**:
    - All 10 case studies in `src/content/cases.ts` publish `Withheld — reference on file` across structured outcome slots and `quote: null` with zero fabricated KPIs or unverified testimonials.
 3. **§7.6 Pricing Brackets (~70% Reduction, Standardized "From N$")**:
@@ -55,7 +53,7 @@ Migrated **The Tangison Studio** (`studio.tangison.com`) from a client-rendered 
 - **PWA & Favicon Assets**: `src/app/icon.svg`, `src/app/icon.png` (`32×32`), `src/app/apple-icon.png` (`180×180`), `public/favicon.ico`, `public/icon-192.png`, `public/icon-512.png`, `public/manifest.webmanifest`.
 
 ## Cutover & Rollback Plan
-1. Point DNS for `studio.oryxinstitute.org` (`CNAME` + `_vercel` TXT).
+1. Keep canonical production host on `https://studio.tangison.com`.
 2. Merge feature/migration branch to `main` after owner sign-off and confirm Vercel Framework Preset = **Next.js** (using `npm run build`).
 3. Verify live preview headers, Vercel Analytics realtime events (`brief_submit`, `wa_click`, `apply_click`, `case_view`), and Google Rich Results Test on `/`, `/programs`, `/case-studies/mendozer`, `/insights/tangison-oryx-institute-training-partnership`, and `/contact`.
 4. **Rollback**: Promote the previous Vite production deployment in the Vercel dashboard (`Instant Rollback`), or revert the merge commit on `main`.
