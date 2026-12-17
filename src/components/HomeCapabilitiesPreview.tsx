@@ -67,7 +67,14 @@ export const HomeCapabilitiesPreview: React.FC<HomeCapabilitiesPreviewProps> = (
         </div>
 
         <MotionStagger staggerDelay={0.06} className="mt-12 sm:mt-16 border-b border-[#dcdbd3]">
-          <ul onMouseLeave={() => setActiveSlug(null)}>
+          <ul
+            onMouseLeave={() => setActiveSlug(null)}
+            onBlur={(e) => {
+              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                setActiveSlug(null);
+              }
+            }}
+          >
             {programs.map((program) => {
               const dimmed = activeSlug !== null && activeSlug !== program.slug;
               return (
@@ -77,7 +84,6 @@ export const HomeCapabilitiesPreview: React.FC<HomeCapabilitiesPreviewProps> = (
                       href={`/programs/${program.slug}`}
                       onMouseEnter={() => setActiveSlug(program.slug)}
                       onFocus={() => setActiveSlug(program.slug)}
-                      onBlur={() => setActiveSlug(null)}
                       style={{ opacity: dimmed ? 0.42 : 1 }}
                       className="group w-full py-6 sm:py-7 grid grid-cols-12 items-center gap-2 md:gap-6 text-left transition-opacity duration-300 ease-[var(--view-transition-easing)]"
                     >

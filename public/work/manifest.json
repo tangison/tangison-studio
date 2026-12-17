@@ -672,7 +672,7 @@
         "type": "png",
         "width": 180,
         "height": 180,
-        "luminance": "light",
+        "luminance": "dark",
         "variantRecommendation": "dark-on-light",
         "found": true
       },
@@ -1767,7 +1767,7 @@
         "type": "png",
         "width": 180,
         "height": 180,
-        "luminance": "light",
+        "luminance": "dark",
         "variantRecommendation": "dark-on-light",
         "found": true
       },

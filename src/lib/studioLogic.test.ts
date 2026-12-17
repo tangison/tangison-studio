@@ -406,6 +406,14 @@ test('Visual gallery sorting, sector filtering, luminance surfaces, and BrowserF
   });
   assert.ok(lightLogo.surfaceClass.includes('bg-[#140700]'));
 
+  for (const slug of ['hola-credit', 'wildpath-adventures']) {
+    const client = manifest.clients.find((c) => c.slug === slug)!;
+    assert.ok(
+      getLogoSurfaceClasses(client.logo).surfaceClass.includes('bg-[#f8f8f7]'),
+      `Expected light backing tile for opaque white icon ${slug}`
+    );
+  }
+
   const related = getRelatedWorkClients('big-brother-guesthouse', sorted, 3);
   assert.equal(related.length, 3);
   assert.ok(related.every((r) => r.slug !== 'big-brother-guesthouse'));

@@ -28,6 +28,9 @@ export const HomeCasesCarousel: React.FC<HomeCasesCarouselProps> = ({ studies })
   useEffect(() => {
     const el = trackRef.current;
     if (!el) return;
+    if (el.scrollLeft !== 0) {
+      el.scrollLeft = 0;
+    }
     syncScrollControls();
     el.addEventListener('scroll', syncScrollControls, { passive: true });
     if (typeof ResizeObserver !== 'undefined') {
@@ -102,7 +105,7 @@ export const HomeCasesCarousel: React.FC<HomeCasesCarouselProps> = ({ studies })
       <MotionReveal delay={0.08} y={20}>
         <div
           ref={trackRef}
-          className="mt-10 sm:mt-14 px-5 sm:px-8 md:px-14 lg:pl-[max(98px,calc((100vw-1244px)/2))] lg:pr-14 flex flex-col sm:flex-row sm:items-end gap-5 sm:overflow-x-auto sm:snap-x sm:snap-mandatory no-scrollbar"
+          className="mt-10 sm:mt-14 px-5 sm:px-8 md:px-14 lg:pl-[max(98px,calc((100vw-1244px)/2))] lg:pr-14 scroll-pl-5 sm:scroll-pl-8 md:scroll-pl-14 lg:scroll-pl-[max(98px,calc((100vw-1244px)/2))] flex flex-col sm:flex-row sm:items-end gap-5 sm:overflow-x-auto sm:snap-x sm:snap-proximity no-scrollbar"
         >
           {studies.map((study) => {
             const heightClass =

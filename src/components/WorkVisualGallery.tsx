@@ -37,14 +37,14 @@ export const WorkVisualGallery: React.FC<WorkVisualGalleryProps> = ({ clients })
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5 sm:gap-3">
           {clients.map((client) => {
             const tileContent = (
               <>
                 <ClientLogoMark
                   name={client.name}
                   logo={client.logo}
-                  size="sm"
+                  fillCell
                   grayscaleOnRest
                   decorative
                 />
@@ -68,7 +68,7 @@ export const WorkVisualGallery: React.FC<WorkVisualGalleryProps> = ({ clients })
                       source: 'logo_strip',
                     })
                   }
-                  className="group flex items-center justify-center rounded-xl p-1 min-h-[48px] focus-visible:outline-2 focus-visible:outline-white transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group flex items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-white transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   {tileContent}
                 </Link>
@@ -82,7 +82,7 @@ export const WorkVisualGallery: React.FC<WorkVisualGalleryProps> = ({ clients })
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`${client.name} (${client.domain})`}
-                className="group flex items-center justify-center gap-1 rounded-xl p-1 min-h-[48px] focus-visible:outline-2 focus-visible:outline-white transition-transform duration-200 hover:-translate-y-0.5"
+                className="group flex items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-white transition-transform duration-200 hover:-translate-y-0.5"
               >
                 {tileContent}
               </a>
