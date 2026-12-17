@@ -10,7 +10,7 @@ import { readWorkManifest } from '@/lib/workManifest';
 export const metadata = buildPageMetadata({
   title: 'Our Work & Case Studies | The Tangison Studio',
   description:
-    'Visual showcase of 28 live production websites, ecommerce builds, and digital platforms designed and engineered by The Tangison Studio in Namibia.',
+    'Visual showcase of 29 live production websites, ecommerce builds, and digital platforms designed and engineered by The Tangison Studio in Namibia.',
   path: '/case-studies',
 });
 

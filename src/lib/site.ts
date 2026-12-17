@@ -732,8 +732,12 @@ export function buildOrganizationJsonLd(includeContext = true) {
       url: `${SITE_URL}/contact`,
       email: TANGISON_CONTACT.email,
       telephone: '+264853411522',
-      areaServed: ['NA', 'ZA', 'BW'],
-      availableLanguage: ['en'],
+      areaServed: [
+        { '@type': 'Country', name: 'Namibia' },
+        { '@type': 'Country', name: 'South Africa' },
+        { '@type': 'Country', name: 'Botswana' },
+      ],
+      availableLanguage: ['English'],
     },
   };
 }
@@ -896,10 +900,15 @@ export function buildJobPostingsJsonLd() {
       url: `${SITE_URL}/careers#${role.id}`,
       hiringOrganization: {
         '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
         name: STUDIO_NAME,
         sameAs: `${SITE_URL}/`,
-        logo: `${SITE_URL}/icon-512.png`,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+        parentOrganization: { '@id': `${SITE_URL}/#organization` },
       },
       ...(isRemote
         ? {
@@ -945,7 +954,11 @@ export function buildLocalBusinessJsonLd() {
     priceRange: 'N$ 2,200 - N$ 45,000+',
     currenciesAccepted: 'NAD',
     paymentAccepted: 'Bank Transfer, EFT, Milestone Invoice',
-    areaServed: ['NA', 'ZA', 'BW'],
+    areaServed: [
+      { '@type': 'Country', name: 'Namibia' },
+      { '@type': 'Country', name: 'South Africa' },
+      { '@type': 'Country', name: 'Botswana' },
+    ],
     sameAs: getSameAsUrls(),
     knowsAbout: [
       'Brand Identity Systems',

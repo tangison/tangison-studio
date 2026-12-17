@@ -8,9 +8,11 @@ import { StoryArtwork } from '@/components/EditorialArtwork';
 import { JsonLd } from '@/components/JsonLd';
 import { ShareArticleActions } from '@/components/ShareArticleActions';
 import {
+  SITE_URL,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
   buildSchemaGraphJsonLd,
+  buildWebPageJsonLd,
   formatMetaDescription,
 } from '@/lib/site';
 
@@ -69,10 +71,23 @@ export default async function InsightDetailPage({
 
   const relatedStories = INSIGHT_STORIES.filter((item) => item.slug !== story.slug).slice(0, 2);
 
+  const pageDescription = formatMetaDescription(story.excerpt, story.subtitle);
+
   return (
     <article className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
       <JsonLd
         data={buildSchemaGraphJsonLd([
+          buildWebPageJsonLd({
+            path: `/insights/${story.slug}`,
+            name: `${story.title} | The Tangison Studio`,
+            description: pageDescription,
+            imagePath: story.imageUrl,
+            imageWidth: story.imageWidth,
+            imageHeight: story.imageHeight,
+            includeBreadcrumb: true,
+            mainEntity: { '@id': `${SITE_URL}/insights/${story.slug}#article` },
+            dateModified: story.updatedAt,
+          }),
           buildArticleJsonLd(story),
           buildBreadcrumbJsonLd([
             { name: 'Home', path: '/' },
@@ -139,7 +154,7 @@ export default async function InsightDetailPage({
                       href={`#section-${idx + 1}`}
                       className="text-[#0f766e] hover:text-[#115e59] underline underline-offset-4 font-medium"
                     >
-                      0{idx + 1}. {SECTION_LABELS[idx] ?? `Section ${idx + 1}`}
+                      0{idx + 1}. {story.sectionTitles?.[idx] ?? SECTION_LABELS[idx] ?? `Section ${idx + 1}`}
                     </a>
                   </li>
                 ))}
@@ -149,7 +164,7 @@ export default async function InsightDetailPage({
             {story.essay.map((paragraph, idx) => (
               <section key={idx} id={`section-${idx + 1}`} className="scroll-mt-24 space-y-2.5">
                 <h2 className="font-editorial text-xl sm:text-2xl font-medium text-[#140700]">
-                  {SECTION_LABELS[idx] ?? `Section ${idx + 1}`}
+                  {story.sectionTitles?.[idx] ?? SECTION_LABELS[idx] ?? `Section ${idx + 1}`}
                 </h2>
                 <p className="text-base leading-[1.75] text-[#140700]/90">{paragraph}</p>
               </section>

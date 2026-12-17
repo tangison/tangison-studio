@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-09T16:42:30Z",
   "studio": "The Tangison Studio",
-  "totalClients": 28,
+  "totalClients": 29,
   "clients": [
     {
       "slug": "big-brother-guesthouse",
@@ -1818,6 +1818,73 @@
       "capturedAt": "2026-12-09",
       "notes": [],
       "visualStrength": 87
+    },
+    {
+      "slug": "truly-tours-namibia",
+      "name": "Truly Tours Namibia",
+      "domain": "trulytoursnamibia.com",
+      "sourceUrl": "https://trulytoursnamibia.com/",
+      "sector": "Travel & Safaris",
+      "location": "Windhoek, Namibia",
+      "featured": true,
+      "logo": {
+        "path": "/work/truly-tours-namibia/logo.png",
+        "type": "png",
+        "width": 642,
+        "height": 212,
+        "luminance": "dark",
+        "variantRecommendation": "light-on-dark",
+        "found": true
+      },
+      "assets": [
+        {
+          "path": "/work/truly-tours-namibia/hero-1.webp",
+          "width": 1280,
+          "height": 720,
+          "role": "hero",
+          "below800": false,
+          "sourceUrl": "https://trulytoursnamibia.com/images/hero-safari-poster.webp"
+        },
+        {
+          "path": "/work/truly-tours-namibia/hero-2.webp",
+          "width": 810,
+          "height": 1080,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://trulytoursnamibia.com/assets/aistudio/02-sossusvlei-group_6bea667e.webp"
+        },
+        {
+          "path": "/work/truly-tours-namibia/hero-3.webp",
+          "width": 810,
+          "height": 1080,
+          "role": "section",
+          "below800": false,
+          "sourceUrl": "https://trulytoursnamibia.com/assets/aistudio/06-walvis-bay-kayaks_5b3d3d84.webp"
+        }
+      ],
+      "captures": {
+        "fold": {
+          "path": "/work/truly-tours-namibia/fold.webp",
+          "width": 2880,
+          "height": 1800
+        },
+        "full": {
+          "path": "/work/truly-tours-namibia/full.webp",
+          "width": 1440,
+          "height": 7849
+        },
+        "mobileFull": {
+          "path": "/work/truly-tours-namibia/mobile-full.webp",
+          "width": 390,
+          "height": 11712
+        }
+      },
+      "accentHex": "#8c4a27",
+      "capturedAt": "2026-12-17",
+      "notes": [
+        "NTB Registered Operator TFA01521"
+      ],
+      "visualStrength": 165
     }
   ]
 }

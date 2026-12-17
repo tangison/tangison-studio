@@ -405,6 +405,39 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     ],
     quote: null,
   },
+  {
+    slug: 'truly-tours-namibia',
+    client: 'Truly Tours Namibia CC',
+    title: 'Truly Tours Namibia',
+    year: '2026',
+    updatedAt: '2026-12-17',
+    discipline: 'Digital Platform',
+    services: ['Build the Identity', 'Launch the Platform', 'Safari Route & Reservation UX'],
+    liveUrl: 'https://trulytoursnamibia.com',
+    imageUrl: '/images/clients/truly-tours-namibia.webp',
+    imageWidth: 960,
+    imageHeight: 676,
+    posterTheme: {
+      bg: '#241811',
+      fg: '#F8F6F2',
+      accent: '#C46A2B',
+      motif: 'horizon',
+      sublabel: 'NTB-Registered Namibian Safari Operator',
+    },
+    heightVariant: 'medium',
+    summary:
+      'Custom safari platform and itinerary inquiry flow for NTB-registered Namibian tour operator Truly Tours Namibia.',
+    challenge:
+      'International travelers booking Sossusvlei, Etosha, and Swakopmund day tours often get routed through overseas resellers instead of local Namibian guides.',
+    transformation:
+      'Shipped a high-speed Next.js safari showcase featuring multi-day itineraries, Windhoek excursions, NTB TFA01521 verification, and direct WhatsApp reservation dispatch.',
+    outcomes: [
+      { label: 'Direct Safari Inquiries', value: WITHHELD_OUTCOME },
+      { label: 'Itinerary Reservation Flow', value: WITHHELD_OUTCOME },
+      { label: 'Client Reference', value: WITHHELD_OUTCOME },
+    ],
+    quote: null,
+  },
 ];
 
 export interface LiveClientDomainItem {
@@ -434,6 +467,43 @@ export const LIVE_CLIENT_DOMAINS: LiveClientDomainItem[] = [
   { name: 'Wildpath Adventures', sector: 'Guided overland travel, Namibia', url: 'https://wildpathnamibia.com', domain: 'wildpathnamibia.com' },
 ];
 
+function resolveClientAboutEntity(
+  name: string,
+  sectorOrDiscipline: string,
+  url: string | undefined,
+  location: string
+) {
+  const combined = `${name} ${sectorOrDiscipline}`.toLowerCase();
+  let schemaType:
+    | 'LodgingBusiness'
+    | 'Restaurant'
+    | 'TravelAgency'
+    | 'EducationalOrganization'
+    | 'Organization' = 'Organization';
+  if (/guesthouse|hotel|lodge|accommodation|student stay/.test(combined)) {
+    schemaType = 'LodgingBusiness';
+  } else if (/restaurant|bar|kitchen/.test(combined) && !/children kitchen/.test(combined)) {
+    schemaType = 'Restaurant';
+  } else if (/safari|tour|travel|adventure/.test(combined)) {
+    schemaType = 'TravelAgency';
+  } else if (/polytechnic|institute/.test(combined)) {
+    schemaType = 'EducationalOrganization';
+  }
+
+  const locality = location.split(',')[0]?.trim() || 'Windhoek';
+
+  return {
+    '@type': schemaType,
+    name,
+    ...(url ? { url } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: locality,
+      addressCountry: 'NA',
+    },
+  };
+}
+
 export function buildCaseStudyJsonLd(study: CaseStudyItem) {
   return {
     '@context': 'https://schema.org',
@@ -458,11 +528,12 @@ export function buildCaseStudyJsonLd(study: CaseStudyItem) {
       '@type': 'Place',
       name: 'Windhoek, Namibia',
     },
-    about: {
-      '@type': 'Organization',
-      name: study.client,
-      url: study.liveUrl,
-    },
+    about: resolveClientAboutEntity(
+      study.client,
+      `${study.discipline} ${study.posterTheme.sublabel}`,
+      study.liveUrl,
+      study.posterTheme.sublabel
+    ),
     genre: study.discipline,
     keywords: study.services.join(', '),
     isPartOf: { '@id': `${SITE_URL}/case-studies#collection` },
@@ -514,11 +585,7 @@ export function buildWorkClientJsonLd(
       '@type': 'Place',
       name: client.location,
     },
-    about: {
-      '@type': 'Organization',
-      name: client.name,
-      url: client.sourceUrl,
-    },
+    about: resolveClientAboutEntity(client.name, client.sector, client.sourceUrl, client.location),
     genre: client.sector,
     keywords: `${client.sector}, Custom Web Architecture, Production Hosting, ${client.location}`,
     isPartOf: { '@id': `${SITE_URL}/case-studies#collection` },
@@ -542,7 +609,7 @@ export function buildCaseStudiesCollectionJsonLd(
     url: `${SITE_URL}/case-studies`,
     name: 'Our Work & Case Studies | The Tangison Studio',
     description:
-      'Visual showcase of 28 live production websites, ecommerce builds, and digital platforms built by The Tangison Studio in Namibia.',
+      `Visual showcase of ${clients.length} live production websites, ecommerce builds, and digital platforms built by The Tangison Studio in Namibia.`,
     inLanguage: 'en-NA',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#organization` },

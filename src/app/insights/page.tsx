@@ -42,7 +42,7 @@ export default function InsightsPage() {
             Notes from the studio.
           </h1>
           <p className="text-base text-[#5e5855] mt-4 leading-relaxed">
-            Four practical notes written from live client sprints covering .na domains and applied AI work with Oryx Institute.
+            {INSIGHT_STORIES.length} practical field notes covering our Times Studio Namibia tourism and hunting consulting launch, .na domains, and applied AI work with Oryx Institute.
           </p>
         </div>
 

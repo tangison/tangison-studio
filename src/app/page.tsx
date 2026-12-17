@@ -63,7 +63,7 @@ export default function HomePage() {
             name: 'The Tangison Studio: Brand Systems, Platforms & AI',
             description:
               'Design and web engineering built in Windhoek under written fixed fees. Official joint venture of Tangison Technologies and Oryx Institute.',
-            mainEntity: { '@id': `${SITE_URL}/#howto` },
+            mainEntity: { '@id': `${SITE_URL}/#organization` },
             dateModified: '2026-12-17',
           }),
           buildHowToJsonLd({

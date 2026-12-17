@@ -129,9 +129,10 @@ test('All pricing brackets use clean N$ phrasing with SME Pack starter tier and 
 });
 
 test('Case studies enforce Withheld — reference on file outcomes, null quotes, and exact 960x676 WebP paths', () => {
-  assert.equal(CASE_STUDIES.length, 11);
+  assert.equal(CASE_STUDIES.length, 12);
   assert.equal(CASE_STUDIES.some((c) => c.slug === 'petrocor'), false);
   assert.equal(CASE_STUDIES.some((c) => c.slug === 'gods-hope-kitchen'), true);
+  assert.equal(CASE_STUDIES.some((c) => c.slug === 'truly-tours-namibia'), true);
   for (const study of CASE_STUDIES) {
     assert.ok(study.imageUrl.startsWith('/images/clients/') && study.imageUrl.endsWith('.webp'));
     assert.equal(study.imageWidth, 960);
@@ -171,7 +172,7 @@ test('Trusted clients, hero showcase, and leadership profiles carry valid dimens
         s.caption.length > 25
     )
   );
-  assert.equal(INSIGHT_STORIES.length, 4);
+  assert.equal(INSIGHT_STORIES.length, 5);
   assert.ok(
     INSIGHT_STORIES.every(
       (n) =>
@@ -192,14 +193,14 @@ test('Trusted clients, hero showcase, and leadership profiles carry valid dimens
 });
 
 test('filterCaseStudies, filterPrograms, filterInsights, filterFaqs, and paginateItems work accurately', () => {
-  assert.equal(filterCaseStudies(CASE_STUDIES, 'All').length, 11);
-  assert.equal(filterCaseStudies(CASE_STUDIES, 'Digital Platform').length, 5);
+  assert.equal(filterCaseStudies(CASE_STUDIES, 'All').length, 12);
+  assert.equal(filterCaseStudies(CASE_STUDIES, 'Digital Platform').length, 6);
   assert.equal(filterPrograms(PROGRAMS, '').length, 11);
   assert.ok(filterPrograms(PROGRAMS, 'intelligence').some((p) => p.slug === 'own-the-infrastructure'));
 
-  assert.equal(filterInsights(INSIGHT_STORIES, 'All', '').length, 4);
+  assert.equal(filterInsights(INSIGHT_STORIES, 'All', '').length, 5);
   assert.equal(filterInsights(INSIGHT_STORIES, 'Intelligence', '').length, 1);
-  assert.equal(filterInsights(INSIGHT_STORIES, 'Studio Notes', 'oryx').length, 1);
+  assert.equal(filterInsights(INSIGHT_STORIES, 'Studio Notes', 'oryx').length, 2);
 
   assert.equal(filterFaqs(STUDIO_FAQS, 'All', '').length, STUDIO_FAQS.length);
   assert.ok(filterFaqs(STUDIO_FAQS, 'Pricing & Billing', '').length >= 2);
@@ -207,7 +208,7 @@ test('filterCaseStudies, filterPrograms, filterInsights, filterFaqs, and paginat
 
   const page1 = paginateItems(INSIGHT_STORIES, 1, 2);
   const page2 = paginateItems(INSIGHT_STORIES, 2, 2);
-  assert.equal(page1.totalPages, 2);
+  assert.equal(page1.totalPages, 3);
   assert.equal(page1.items.length, 2);
   assert.equal(page2.currentPage, 2);
   assert.notEqual(page1.items[0].slug, page2.items[0].slug);
@@ -327,14 +328,14 @@ test('site ships Inter only across source, docs, and compiled Next.js CSS', () =
   }
 });
 
-test('public/work/manifest.json contains all 28 live clients with valid local assets and captures on disk', () => {
+test('public/work/manifest.json contains all 29 live clients with valid local assets and captures on disk', () => {
   const root = process.cwd();
   const manifest = readWorkManifest();
-  assert.equal(manifest.totalClients, 28);
-  assert.equal(manifest.clients.length, 28);
+  assert.equal(manifest.totalClients, 29);
+  assert.equal(manifest.clients.length, 29);
 
   const featuredCount = manifest.clients.filter((c) => c.featured).length;
-  assert.equal(featuredCount, 11);
+  assert.equal(featuredCount, 12);
 
   for (const client of manifest.clients) {
     assert.match(client.accentHex, /^#[0-9a-fA-F]{6}$/);
@@ -361,7 +362,7 @@ test('public/work/manifest.json contains all 28 live clients with valid local as
 test('Visual gallery sorting, sector filtering, luminance surfaces, and BrowserFrame scroll math behave predictably', () => {
   const manifest = readWorkManifest();
   const sorted = sortWorkByVisualStrength(manifest.clients);
-  assert.equal(sorted.length, 28);
+  assert.equal(sorted.length, 29);
   assert.notEqual(
     sorted.map((c) => c.slug).join(','),
     [...manifest.clients].sort((a, b) => a.name.localeCompare(b.name)).map((c) => c.slug).join(',')
@@ -451,7 +452,7 @@ test('Schema.org JSON-LD builders emit valid, accurate entities without deprecat
 
   const manifest = readWorkManifest();
   const workCollection = buildCaseStudiesCollectionJsonLd(manifest.clients);
-  assert.equal(workCollection.mainEntity.numberOfItems, 28);
+  assert.equal(workCollection.mainEntity.numberOfItems, 29);
   for (const client of manifest.clients) {
     const editorial = CASE_STUDIES.find((c) => c.slug === client.slug);
     const workSchema = buildWorkClientJsonLd(client, editorial);
@@ -468,9 +469,16 @@ test('Schema.org JSON-LD builders emit valid, accurate entities without deprecat
 
   const blog = buildInsightsCollectionJsonLd();
   assert.equal(blog.blogPost.length, INSIGHT_STORIES.length);
-  const articleSchema = buildArticleJsonLd(INSIGHT_STORIES[0]);
-  assert.equal(articleSchema.image['@type'], 'ImageObject');
-  assert.ok(articleSchema.wordCount > 20);
+  const articleSchema = buildArticleJsonLd(INSIGHT_STORIES[0]) as Record<string, unknown>;
+  assert.equal((articleSchema.image as Record<string, unknown>)['@type'], 'ImageObject');
+  assert.ok((articleSchema.wordCount as number) > 20);
+  const funders = articleSchema.funder as Array<{ name: string }>;
+  assert.ok(funders.some((f) => f.name.includes('Tangison Technologies')));
+  assert.ok(funders.some((f) => f.name.includes('C4 Tours and Safaris')));
+  const mentions = articleSchema.mentions as Array<{ name: string }>;
+  assert.ok(mentions.some((m) => m.name === 'Times Studio Namibia'));
+  assert.ok(mentions.some((m) => m.name === 'Oryx Polytechnic Institute'));
+  assert.ok(mentions.some((m) => m.name === 'Truly Tours Namibia'));
 });
 
 test('formatMetaDescription produces clean 120-160 character SEO descriptions across routes', () => {
@@ -739,7 +747,44 @@ test('Unified @graph, HowTo, JobPosting, and enriched Rich Result schema builder
   const blog = buildInsightsCollectionJsonLd();
   for (const post of blog.blogPost) {
     assert.ok(post.author.name);
+    assert.notEqual(
+      (post.author as Record<string, unknown>)['@id'],
+      (post.publisher as Record<string, unknown>)['@id']
+    );
     assert.equal(post.image['@type'], 'ImageObject');
     assert.ok(post.image.width > 0);
   }
+
+  const singleArticle = buildArticleJsonLd(INSIGHT_STORIES[0]) as Record<string, unknown>;
+  assert.notEqual(
+    (singleArticle.author as Record<string, unknown>)['@id'],
+    (singleArticle.publisher as Record<string, unknown>)['@id']
+  );
+
+  for (const job of jobs) {
+    assert.equal('@id' in job.hiringOrganization, false);
+    assert.equal((job.hiringOrganization.logo as Record<string, unknown>)['@type'], 'ImageObject');
+  }
+
+  const manifest = readWorkManifest();
+  const findClient = (slug: string) => manifest.clients.find((c) => c.slug === slug)!;
+  const guesthouseSchema = buildWorkClientJsonLd(findClient('big-brother-guesthouse'));
+  const staySchema = buildWorkClientJsonLd(findClient('c4-student-stay'));
+  const tourSchema = buildWorkClientJsonLd(findClient('truly-tours-namibia'));
+  const restaurantSchema = buildWorkClientJsonLd(findClient('c4-restaurant'));
+  const eduSchema = buildWorkClientJsonLd(findClient('oryx-institute'));
+
+  assert.equal((guesthouseSchema.about as Record<string, unknown>)['@type'], 'LodgingBusiness');
+  assert.equal((staySchema.about as Record<string, unknown>)['@type'], 'LodgingBusiness');
+  assert.equal((tourSchema.about as Record<string, unknown>)['@type'], 'TravelAgency');
+  assert.equal((restaurantSchema.about as Record<string, unknown>)['@type'], 'Restaurant');
+  assert.equal((eduSchema.about as Record<string, unknown>)['@type'], 'EducationalOrganization');
+
+  const homeWebPage = buildWebPageJsonLd({
+    path: '/',
+    name: 'The Tangison Studio',
+    description: 'Home page',
+    mainEntity: { '@id': `${SITE_URL}/#organization` },
+  });
+  assert.deepEqual(homeWebPage.mainEntity, { '@id': `${SITE_URL}/#organization` });
 });
