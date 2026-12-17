@@ -20,6 +20,7 @@ export const metadata = buildPageMetadata({
   description:
     'Transparent starting brackets in Namibian Dollars: SME Pack Starting at N$ 2,200, From N$ 4,500 sprints, From N$ 10,500 full builds, and AI platforms.',
   path: '/pricing',
+  noindex: true,
 });
 
 export default function PricingPage() {
@@ -28,7 +29,7 @@ export default function PricingPage() {
   );
 
   return (
-    <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
+    <section data-pagefind-ignore="all" className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
       <JsonLd
         data={buildWebPageJsonLd({
           path: '/pricing',

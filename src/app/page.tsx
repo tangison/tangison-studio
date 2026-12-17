@@ -244,12 +244,6 @@ export default function HomePage() {
                   <span>Start a project brief</span>
                   <CollinsArrow direction="right" className="w-4 h-4" />
                 </Link>
-                <Link
-                  href="/pricing"
-                  className="px-5 py-3 min-h-[44px] inline-flex items-center rounded-full border border-[#d0d0c8] bg-[#f8f8f7] text-sm font-medium text-[#140700] hover:border-[#140700] transition-colors"
-                >
-                  Compare pricing
-                </Link>
               </div>
             </div>
           </MotionReveal>

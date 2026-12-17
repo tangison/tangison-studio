@@ -53,12 +53,6 @@ const STATIC_SEARCH_ITEMS: SearchResultItem[] = [
     category: 'Insight',
   })),
   {
-    url: '/pricing',
-    title: 'Pricing & Scope Tiers (From N$ 4,500)',
-    excerpt: 'Foundation sprints, full website builds, custom portals, and enterprise private AI tiers.',
-    category: 'Pricing',
-  },
-  {
     url: '/faq',
     title: 'Frequently Asked Questions',
     excerpt: 'Pricing brackets, delivery timelines, code ownership, security headers, and joint venture facts.',
@@ -242,10 +236,10 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({
           <input
             ref={inputRef}
             type="search"
-            aria-label="Search pages, case studies, capabilities, and pricing"
+            aria-label="Search pages, case studies, and capabilities"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search case studies, pricing, capabilities, or Windhoek..."
+            placeholder="Search case studies, capabilities, or Windhoek..."
             className="w-full bg-transparent text-sm text-[#140700] placeholder:text-[#5e5855] focus:outline-none py-1"
           />
           <button

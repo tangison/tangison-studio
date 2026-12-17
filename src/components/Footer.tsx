@@ -35,12 +35,6 @@ export const Footer: React.FC = () => {
               Capabilities
             </Link>
             <Link
-              href="/pricing"
-              className="font-editorial text-4xl sm:text-5xl md:text-[58px] leading-[1.12] tracking-[-0.03em] font-medium text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
-            >
-              Pricing
-            </Link>
-            <Link
               href="/insights"
               className="font-editorial text-4xl sm:text-5xl md:text-[58px] leading-[1.12] tracking-[-0.03em] font-medium text-[#f8f8f7] min-h-[44px] inline-flex items-center py-1"
             >

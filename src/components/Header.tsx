@@ -185,9 +185,6 @@ export const Header: React.FC = () => {
             <Link href="/programs" className={navLinkClass(pathname.startsWith('/programs'))}>
               Capabilities
             </Link>
-            <Link href="/pricing" className={navLinkClass(pathname.startsWith('/pricing'))}>
-              Pricing
-            </Link>
             <Link href="/insights" className={navLinkClass(pathname.startsWith('/insights'))}>
               Insights
             </Link>
@@ -304,7 +301,6 @@ export const Header: React.FC = () => {
                     { label: 'Home', href: '/' },
                     { label: 'Our Work', href: '/case-studies' },
                     { label: 'Capabilities', href: '/programs' },
-                    { label: 'Pricing', href: '/pricing' },
                     { label: 'Insights', href: '/insights' },
                     { label: 'About', href: '/about' },
                     { label: 'Careers', href: '/careers' },

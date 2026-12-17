@@ -644,4 +644,18 @@ test('pruneRateLimitBuckets removes stale buckets and buildContactDispatchPayloa
   assert.match(careerPayload.subject, /\[Career CAR-789\] Frontend Engineer — Tangi/);
 });
 
+test('Pricing page is hidden from header, footer, search, and XML sitemap while listed on /sitemap', () => {
+  const headerSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/Header.tsx'), 'utf8');
+  const footerSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/Footer.tsx'), 'utf8');
+  const searchSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/SearchDialog.tsx'), 'utf8');
+  const xmlSitemapSrc = fs.readFileSync(path.join(process.cwd(), 'src/app/sitemap.ts'), 'utf8');
+  const htmlSitemapSrc = fs.readFileSync(path.join(process.cwd(), 'src/app/sitemap/page.tsx'), 'utf8');
+  const pricingPageSrc = fs.readFileSync(path.join(process.cwd(), 'src/app/pricing/page.tsx'), 'utf8');
 
+  assert.equal(headerSrc.includes('/pricing'), false);
+  assert.equal(footerSrc.includes('/pricing'), false);
+  assert.equal(searchSrc.includes('/pricing'), false);
+  assert.equal(xmlSitemapSrc.includes('/pricing'), false);
+  assert.equal(htmlSitemapSrc.includes('href="/pricing"'), true);
+  assert.equal(pricingPageSrc.includes('noindex: true'), true);
+});

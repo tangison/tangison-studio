@@ -48,6 +48,7 @@ const allowedDevHosts = [
   'localhost',
   '127.0.0.1',
   '*.run.app',
+  '*.europe-west2.run.app',
   ...(process.env.NG_ALLOWED_HOSTS
     ? process.env.NG_ALLOWED_HOSTS.split(',').map((host) => host.trim()).filter(Boolean)
     : []),

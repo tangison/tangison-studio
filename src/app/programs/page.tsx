@@ -100,12 +100,6 @@ export default async function ProgramsPage({
               <CollinsArrow direction="right" className="w-4 h-4" />
             </Link>
             <Link
-              href="/pricing"
-              className="px-5 py-3 min-h-[44px] inline-flex items-center rounded-full border border-[#d0d0c8] bg-white text-xs font-medium text-[#140700] hover:border-[#140700]"
-            >
-              Full pricing specification matrix
-            </Link>
-            <Link
               href="/terms"
               className="text-sm font-medium text-[#5e5855] underline underline-offset-4 hover:text-[#140700] py-2"
             >

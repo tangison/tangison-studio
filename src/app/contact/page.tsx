@@ -171,12 +171,6 @@ export default async function ContactPage({
               </ul>
               <div className="flex flex-wrap gap-4 pt-2">
                 <Link
-                  href="/pricing"
-                  className="text-xs font-medium text-[#f8f8f7] underline underline-offset-4 hover:opacity-80"
-                >
-                  Compare all pricing tiers
-                </Link>
-                <Link
                   href="/faq"
                   className="text-xs font-medium text-[#f8f8f7]/80 underline underline-offset-4 hover:text-white"
                 >

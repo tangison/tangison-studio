@@ -156,12 +156,6 @@ export default async function ProgramDetailPage({
               >
                 Start a {program.title} brief
               </Link>
-              <Link
-                href="/pricing"
-                className="text-sm font-medium text-[#5e5855] underline underline-offset-4 hover:text-[#140700] py-2"
-              >
-                See investment tiers
-              </Link>
             </div>
           </div>
 
