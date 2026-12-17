@@ -59,7 +59,7 @@ export default function CookiesPage() {
           First-party, cookie-free Vercel Web Analytics and Vercel Speed Insights load only after you choose Accept in the storage banner or widget below, measuring page load timings and brief interactions without cross-site tracking cookies.
         </p>
         <p>
-          We load zero marketing cookies, third-party ad pixels, or retargeting beacons on studio.tangison.com or studio.oryxinstitute.org.
+          We load zero marketing cookies, third-party ad pixels, or retargeting beacons on studio.tangison.com.
         </p>
       </section>
 

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { JV_HOST, TANGISON_CONTACT } from '@/lib/site';
+import { TANGISON_CONTACT } from '@/lib/site';
 import { useCookieConsent } from './CookieContext';
 import { WhatsAppStarter } from './WhatsAppStarter';
 
@@ -138,18 +138,12 @@ export const Footer: React.FC = () => {
               >
                 Oryx Institute
               </a>
-              {JV_HOST.enabled && (
-                <span className="hidden sm:inline">
-                  {' '}·{' '}
-                  <a href={TANGISON_CONTACT.studioUrl} className="hover:text-[#f8f8f7] transition-colors">
-                    studio.tangison.com
-                  </a>{' '}
-                  /{' '}
-                  <a href={JV_HOST.url} className="hover:text-[#f8f8f7] transition-colors">
-                    studio.oryxinstitute.org
-                  </a>
-                </span>
-              )}
+              <span className="hidden sm:inline">
+                {' '}·{' '}
+                <a href={TANGISON_CONTACT.studioUrl} className="hover:text-[#f8f8f7] transition-colors">
+                  studio.tangison.com
+                </a>
+              </span>
             </p>
           </div>
         </div>

@@ -3,8 +3,8 @@ import type { Metadata } from 'next';
 export const SITE_URL = 'https://studio.tangison.com';
 
 export const JV_HOST = {
-  enabled: true,
-  url: 'https://studio.oryxinstitute.org',
+  enabled: false,
+  url: '',
 } as const;
 
 export const STUDIO_NAME = 'The Tangison Studio';
@@ -253,7 +253,7 @@ export const STUDIO_FAQS: FaqEntry[] = [
     category: 'Policies & Joint Venture',
     question: 'How does the joint venture between Tangison Technologies and Oryx Institute work?',
     answer:
-      'The Tangison Studio operates on both studio.tangison.com and studio.oryxinstitute.org as an official joint venture. Tangison Technologies CC handles commercial software and design contracting, while Oryx Institute leads applied research and technical training cohorts in Windhoek.',
+      'The Tangison Studio operates at studio.tangison.com as an official joint venture. Tangison Technologies CC handles commercial software and design contracting, while Oryx Institute leads applied research and technical training cohorts in Windhoek.',
   },
 ];
 
@@ -311,7 +311,6 @@ export const TANGISON_CONTACT = {
   oryxName: 'Oryx Institute',
   oryxUrl: 'https://oryxinstitute.org/?utm_source=studio.tangison.com&utm_medium=nav&utm_campaign=joint-venture',
   studioUrl: SITE_URL,
-  oryxStudioUrl: JV_HOST.url,
   email: 'studio@tangison.com',
   whatsappNumber: '264853411522',
   whatsappDisplay: '+264 85 341 1522',
@@ -355,9 +354,9 @@ export const JOINT_VENTURE_PARTNERS: JointVenturePartner[] = [
     name: 'Oryx Institute',
     role: 'Polytechnic Education & Applied Research',
     url: 'https://oryxinstitute.org/?utm_source=studio.tangison.com&utm_medium=joint-venture&utm_campaign=backlink',
-    studioMirrorUrl: JV_HOST.url,
+    studioMirrorUrl: 'https://oryxinstitute.org',
     displayUrl: 'oryxinstitute.org',
-    studioMirrorDisplay: 'studio.oryxinstitute.org',
+    studioMirrorDisplay: 'oryxinstitute.org',
     logoUrl: '/logos/oryx-institute.svg',
     logoWidth: 646,
     logoHeight: 223,
@@ -547,16 +546,12 @@ export const OPEN_CAREERS: CareerRole[] = [
 ];
 
 export function getSameAsUrls(): string[] {
-  const urls = [
+  return [
     'https://tangison.com',
     'https://oryxinstitute.org',
     TANGISON_CONTACT.linkedinUrl,
     TANGISON_CONTACT.githubUrl,
   ];
-  if (JV_HOST.enabled) {
-    urls.splice(2, 0, JV_HOST.url);
-  }
-  return urls;
 }
 
 export function formatMetaDescription(primary: string, context?: string): string {

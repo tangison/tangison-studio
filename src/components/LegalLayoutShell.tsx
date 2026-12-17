@@ -3,7 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ExternalLink, ShieldCheck } from 'lucide-react';
 import { LEGAL_POLICIES, LegalPolicySlug } from '@/content/legal';
-import { JOINT_VENTURE_PARTNERS, JV_HOST, TANGISON_CONTACT } from '@/lib/site';
+import { JOINT_VENTURE_PARTNERS, TANGISON_CONTACT } from '@/lib/site';
 import { CollinsArrow } from './CollinsArrow';
 
 interface LegalLayoutShellProps {
@@ -89,14 +89,7 @@ export const LegalLayoutShell: React.FC<LegalLayoutShellProps> = ({
           <div className="flex items-start gap-3">
             <ShieldCheck className="w-5 h-5 text-[#0f766e] shrink-0 mt-0.5" aria-hidden="true" />
             <p className="text-sm leading-relaxed text-[#140700]/85">
-              The Tangison Studio (<strong className="font-medium">studio.tangison.com</strong>
-              {JV_HOST.enabled && (
-                <>
-                  {' '}
-                  and <strong className="font-medium">studio.oryxinstitute.org</strong>
-                </>
-              )}
-              ) operates as an official joint venture between{' '}
+              The Tangison Studio (<strong className="font-medium">studio.tangison.com</strong>) operates as an official joint venture between{' '}
               <a
                 href={JOINT_VENTURE_PARTNERS[0].url}
                 target="_blank"
@@ -114,7 +107,7 @@ export const LegalLayoutShell: React.FC<LegalLayoutShellProps> = ({
               >
                 Oryx Institute
               </a>
-              . All legal, privacy, billing, and data-stewardship commitments apply identically across both joint venture addresses and partner entities.
+              . All legal, privacy, billing, and data-stewardship commitments apply uniformly across our studio engagements and partner entities.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">

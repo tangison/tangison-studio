@@ -37,7 +37,7 @@ export const WorkVisualGallery: React.FC<WorkVisualGalleryProps> = ({ clients })
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-8 gap-2.5 sm:gap-3">
           {clients.map((client) => {
             const tileContent = (
               <>
@@ -68,7 +68,7 @@ export const WorkVisualGallery: React.FC<WorkVisualGalleryProps> = ({ clients })
                       source: 'logo_strip',
                     })
                   }
-                  className="group inline-flex items-center rounded-xl p-1 min-h-[44px] focus-visible:outline-2 focus-visible:outline-white transition-transform duration-200 hover:-translate-y-0.5"
+                  className="group flex items-center justify-center rounded-xl p-1 min-h-[48px] focus-visible:outline-2 focus-visible:outline-white transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   {tileContent}
                 </Link>
@@ -82,7 +82,7 @@ export const WorkVisualGallery: React.FC<WorkVisualGalleryProps> = ({ clients })
                 target="_blank"
                 rel="noopener noreferrer"
                 title={`${client.name} (${client.domain})`}
-                className="group inline-flex items-center gap-1 rounded-xl p-1 min-h-[44px] focus-visible:outline-2 focus-visible:outline-white transition-transform duration-200 hover:-translate-y-0.5"
+                className="group flex items-center justify-center gap-1 rounded-xl p-1 min-h-[48px] focus-visible:outline-2 focus-visible:outline-white transition-transform duration-200 hover:-translate-y-0.5"
               >
                 {tileContent}
               </a>

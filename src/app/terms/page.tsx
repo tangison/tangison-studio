@@ -40,7 +40,7 @@ export default function TermsPage() {
           1. Website usage and intellectual property
         </h2>
         <p>
-          By browsing <strong>studio.tangison.com</strong> or <strong>studio.oryxinstitute.org</strong>, you agree to these terms. Architecture notes, design tokens, and project previews on this site exist for project evaluation and scoping. Client websites, trade names, and logos displayed in Our Work remain trademarks and active digital properties of their respective owners. Automated scraping that degrades site availability or misrepresents ownership is prohibited.
+          By browsing <strong>studio.tangison.com</strong>, you agree to these terms. Architecture notes, design tokens, and project previews on this site exist for project evaluation and scoping. Client websites, trade names, and logos displayed in Our Work remain trademarks and active digital properties of their respective owners. Automated scraping that degrades site availability or misrepresents ownership is prohibited.
         </p>
       </section>
 

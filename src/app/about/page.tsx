@@ -7,7 +7,6 @@ import { CollinsArrow } from '@/components/CollinsArrow';
 import { JsonLd } from '@/components/JsonLd';
 import {
   JOINT_VENTURE_PARTNERS,
-  JV_HOST,
   LEADERSHIP_PROFILES,
   OPEN_CAREERS,
   TANGISON_CONTACT,
@@ -75,26 +74,11 @@ export default function AboutPage() {
           <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.03] tracking-[-0.02em] font-normal mt-2">
             The people who scope the work build and ship it.
           </h1>
-          <p className="text-base sm:text-lg text-[#5e5855] mt-5 leading-relaxed">
+          <p className="text-base sm:text-lg font-light text-[#5e5855] mt-5 leading-relaxed">
             The Tangison Studio operates as an official joint venture between{' '}
-            <strong className="font-medium text-[#140700]">Tangison Technologies CC</strong> and{' '}
-            <strong className="font-medium text-[#140700]">Oryx Institute</strong> across{' '}
-            <span className="font-medium text-[#140700]">studio.tangison.com</span>
-            {JV_HOST.enabled && (
-              <>
-                {' '}
-                and{' '}
-                <a
-                  href={JV_HOST.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline decoration-[#0f766e]/70 underline-offset-4 text-[#0f766e] hover:text-[#115e59] font-medium"
-                >
-                  studio.oryxinstitute.org
-                </a>
-              </>
-            )}
-            .
+            <strong className="font-normal text-[#140700]">Tangison Technologies CC</strong> and{' '}
+            <strong className="font-normal text-[#140700]">Oryx Institute</strong> at{' '}
+            <span className="font-normal text-[#140700]">studio.tangison.com</span>.
           </p>
         </div>
 

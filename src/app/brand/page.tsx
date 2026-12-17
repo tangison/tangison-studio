@@ -6,7 +6,6 @@ import { JsonLd } from '@/components/JsonLd';
 import {
   DESIGN_TOKENS,
   JOINT_VENTURE_PARTNERS,
-  JV_HOST,
   TANGISON_CONTACT,
   buildBreadcrumbJsonLd,
   buildPageMetadata,
@@ -97,24 +96,9 @@ export default function BrandPage() {
           <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.02em] font-normal mt-2">
             Brand System
           </h1>
-          <p className="text-base text-[#5e5855] mt-3 max-w-2xl">
+          <p className="text-base font-light text-[#5e5855] mt-3 max-w-2xl">
             Living WCAG AA tokens across{' '}
-            <strong className="font-medium text-[#140700]">studio.tangison.com</strong>
-            {JV_HOST.enabled && (
-              <>
-                {' '}
-                and{' '}
-                <a
-                  href={JV_HOST.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline text-[#0f766e] font-medium"
-                >
-                  studio.oryxinstitute.org
-                </a>
-              </>
-            )}
-            .
+            <strong className="font-normal text-[#140700]">studio.tangison.com</strong>.
           </p>
         </div>
 
@@ -174,16 +158,7 @@ export default function BrandPage() {
               >
                 {TANGISON_CONTACT.oryxName}
               </a>{' '}
-              on studio.tangison.com and{' '}
-              <a
-                href={JV_HOST.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline text-[#0f766e] font-medium"
-              >
-                studio.oryxinstitute.org
-              </a>
-              .
+              at <span className="font-medium text-[#140700]">studio.tangison.com</span>.
             </p>
           </div>
 

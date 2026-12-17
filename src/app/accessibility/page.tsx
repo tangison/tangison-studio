@@ -75,7 +75,7 @@ export default function AccessibilityPage() {
               1. Design and contrast benchmarks
             </h2>
             <p>
-              The Tangison Studio designs and builds against the Web Content Accessibility Guidelines 2.1 Level AA across <strong>studio.tangison.com</strong> and <strong>studio.oryxinstitute.org</strong>. Interactive accents use Studio Teal {DESIGN_TOKENS.studioTeal} at 5.15:1 against Warm Paper and 5.4:1 with white text, Muted Ink {DESIGN_TOKENS.mutedInk} at 6.58:1 on Warm Paper, and Espresso Ink {DESIGN_TOKENS.espressoInk} at 18.7:1 on Warm Paper.
+              The Tangison Studio designs and builds against the Web Content Accessibility Guidelines 2.1 Level AA at <strong>studio.tangison.com</strong>. Interactive accents use Studio Teal {DESIGN_TOKENS.studioTeal} at 5.15:1 against Warm Paper and 5.4:1 with white text, Muted Ink {DESIGN_TOKENS.mutedInk} at 6.58:1 on Warm Paper, and Espresso Ink {DESIGN_TOKENS.espressoInk} at 18.7:1 on Warm Paper.
             </p>
           </section>
 

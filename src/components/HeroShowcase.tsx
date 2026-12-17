@@ -60,8 +60,8 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ chapters }) => {
             <div
               key={chapter.id}
               aria-hidden={!isActive}
-              className={`absolute inset-0 bg-[#140700] transition-[opacity,transform] duration-700 ease-[var(--view-transition-easing)] ${
-                isActive ? 'opacity-100 scale-100 z-10' : 'opacity-0 scale-[1.015] z-0 pointer-events-none'
+              className={`absolute inset-0 bg-[#140700] transition-opacity duration-1000 ease-[var(--view-transition-easing)] ${
+                isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
               }`}
             >
               <Image
@@ -73,7 +73,9 @@ export const HeroShowcase: React.FC<HeroShowcaseProps> = ({ chapters }) => {
                 loading={idx === 0 ? 'eager' : undefined}
                 sizes="100vw"
                 referrerPolicy="no-referrer"
-                className="w-full h-full object-cover"
+                className={`w-full h-full object-cover transition-transform duration-[5200ms] ease-out ${
+                  !reducedMotion && isActive ? 'scale-[1.03]' : 'scale-100'
+                }`}
               />
             </div>
           );

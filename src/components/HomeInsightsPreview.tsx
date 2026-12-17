@@ -38,12 +38,19 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
                 <p className="text-sm font-light text-white/80 mt-2.5 leading-relaxed max-w-sm">
                   {currentStory.excerpt}
                 </p>
-                <div className="mt-7 flex flex-wrap items-center gap-4">
+                <div className="mt-7 flex flex-wrap items-center gap-5">
                   <Link
-                    href="/insights"
+                    href={`/insights/${currentStory.slug}`}
                     className="collins-btn px-6 py-2.5 min-h-[44px] inline-flex items-center rounded-full bg-[#f8f8f7] text-[#140700] text-[13px] font-normal hover:bg-white"
                   >
-                    Explore
+                    Read note
+                  </Link>
+                  <Link
+                    href="/insights"
+                    className="group inline-flex items-center gap-2 text-[13px] font-light text-white/85 hover:text-white transition-colors min-h-[44px]"
+                  >
+                    <span>All insights</span>
+                    <CollinsArrow direction="right" className="w-3.5 h-3.5" />
                   </Link>
                 </div>
               </div>
@@ -111,10 +118,6 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
                   story={currentStory}
                   className="w-full h-full group-hover:scale-[1.02] transition-transform duration-700 ease-[var(--view-transition-easing)]"
                 />
-                <span className="absolute left-4 bottom-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#140700]/65 backdrop-blur-md text-xs font-light text-white border border-white/15">
-                  <span className="truncate max-w-[220px] sm:max-w-xs">{currentStory.kicker}</span>
-                  <CollinsArrow direction="up-right" className="w-3 h-3 shrink-0" />
-                </span>
               </Link>
             </div>
           </div>

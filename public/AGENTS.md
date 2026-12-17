@@ -1,11 +1,11 @@
 # AGENTS.md: The Tangison Studio
 
-> Machine-readable guide for autonomous agents interacting with https://studio.tangison.com and https://studio.oryxinstitute.org.
+> Machine-readable guide for autonomous agents interacting with https://studio.tangison.com.
 
 ## Organization & Joint Venture
 - **Name**: The Tangison Studio
 - **Joint Venture**: [Tangison Technologies](https://tangison.com) & [Oryx Institute](https://oryxinstitute.org)
-- **Websites**: https://studio.tangison.com and https://studio.oryxinstitute.org
+- **Website**: https://studio.tangison.com
 - **Headquarters**: Windhoek West, Namibia (Mon to Fri, 08:00 to 17:00 CAT)
 - **Contact**: studio@tangison.com | WhatsApp +264 85 341 1522
 

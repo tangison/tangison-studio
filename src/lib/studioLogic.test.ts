@@ -27,7 +27,6 @@ import {
   SITE_URL,
   STUDIO_FAQS,
   STUDIO_NAME,
-  TANGISON_CONTACT,
   TRUSTED_CLIENTS,
   buildAboutPageAndPeopleJsonLd,
   buildBreadcrumbJsonLd,
@@ -84,17 +83,28 @@ import {
   validateWhatsAppMessage,
 } from './studioLogic';
 
-test('JV_HOST is enabled with studio.oryxinstitute.org across partners and sameAs schema', () => {
-  assert.equal(JV_HOST.enabled, true);
-  assert.equal(JV_HOST.url, 'https://studio.oryxinstitute.org');
-  assert.equal(TANGISON_CONTACT.oryxStudioUrl, 'https://studio.oryxinstitute.org');
-  assert.ok(getSameAsUrls().includes('https://studio.oryxinstitute.org'));
+test('JV_HOST disables broken studio.oryxinstitute.org across partners, footer, and sameAs schema while retaining partner domains', () => {
+  assert.equal(JV_HOST.enabled, false);
+  assert.equal(JV_HOST.url, '');
+  assert.equal(getSameAsUrls().some((u) => u.includes('studio.oryxinstitute.org')), false);
+  assert.ok(getSameAsUrls().includes('https://tangison.com'));
+  assert.ok(getSameAsUrls().includes('https://oryxinstitute.org'));
   assert.equal(JOINT_VENTURE_PARTNERS.length, 2);
   assert.ok(
     JOINT_VENTURE_PARTNERS.every(
-      (p) => p.logoUrl.startsWith('/logos/') && p.logoUrl.endsWith('.svg') && p.logoWidth > 0 && p.logoHeight > 0
+      (p) =>
+        !p.studioMirrorUrl.includes('studio.oryxinstitute.org') &&
+        !p.studioMirrorDisplay.includes('studio.oryxinstitute.org') &&
+        p.logoUrl.startsWith('/logos/') &&
+        p.logoUrl.endsWith('.svg') &&
+        p.logoWidth > 0 &&
+        p.logoHeight > 0
     )
   );
+  const footerSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/Footer.tsx'), 'utf8');
+  const aboutSrc = fs.readFileSync(path.join(process.cwd(), 'src/app/about/page.tsx'), 'utf8');
+  assert.equal(footerSrc.includes('studio.oryxinstitute.org'), false);
+  assert.equal(aboutSrc.includes('studio.oryxinstitute.org'), false);
 });
 
 test('WCAG AA contrast tokens pass 4.5:1 on Warm Paper and white-on-teal', () => {
