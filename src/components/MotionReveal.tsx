@@ -44,7 +44,7 @@ export const MotionReveal: React.FC<MotionRevealProps> = ({
     <motion.div
       initial={{ opacity: 0, y: effectiveY }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: 0.06 }}
       transition={{ duration: effectiveDuration, delay: reducedMotion ? 0 : delay, ease: STUDIO_EASE }}
       style={{ willChange: reducedMotion ? 'opacity' : 'transform, opacity' }}
       className={className}
@@ -67,7 +67,7 @@ export const MotionStagger: React.FC<MotionStaggerProps> = ({
   className = '',
   staggerDelay = 0.08,
   delayChildren = 0,
-  amount = 0.12,
+  amount = 0.06,
 }) => {
   const reducedMotion = useReducedMotion();
 

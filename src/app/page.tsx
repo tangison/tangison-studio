@@ -125,20 +125,20 @@ export default function HomePage() {
           <HomeCasesCarousel studies={CASE_STUDIES} />
         </ComponentErrorBoundary>
 
-        <section className="px-5 sm:px-8 md:px-14 lg:px-[98px] pb-20 sm:pb-28">
+        <section className="px-5 sm:px-8 md:px-14 lg:px-[98px] pb-16 sm:pb-24">
           <div className="max-w-[1244px] mx-auto border-t border-white/12 pt-14 sm:pt-16">
             <MotionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
               <div className="max-w-md">
                 <p className="text-sm sm:text-base font-light text-[#f8f8f7]/75">
                   Delivery process
                 </p>
-                <h2 className="font-editorial text-[28px] sm:text-[34px] leading-[1.06] tracking-[-0.02em] font-normal text-white mt-2">
+                <h2 className="font-editorial text-[28px] sm:text-[34px] leading-[1.06] tracking-[-0.025em] font-normal text-white mt-2">
                   Three clear stages from fixed-fee discovery to handoff.
                 </h2>
               </div>
               <Link
                 href="/contact"
-                className="collins-btn self-start md:self-auto inline-flex items-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full bg-[#0f766e] text-white text-[13px] font-normal hover:bg-[#115e59]"
+                className="collins-btn self-start md:self-auto inline-flex items-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full bg-[#f8f8f7] text-[#140700] text-[13px] font-normal hover:bg-[#0f766e] hover:text-white"
               >
                 <span>Start a project brief</span>
                 <CollinsArrow direction="right" className="w-3.5 h-3.5" />
@@ -170,13 +170,13 @@ export default function HomePage() {
       </div>
 
       {/* 5. Quiet FAQ & Scoping Closing Band before Monumental Dark Footer */}
-      <section className="bg-[#f8f8f7] text-[#140700] py-20 sm:py-28 px-5 sm:px-8 md:px-14 lg:px-[98px]">
+      <section className="bg-[#f8f8f7] text-[#140700] py-16 sm:py-24 px-5 sm:px-8 md:px-14 lg:px-[98px]">
         <div className="max-w-[1244px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <MotionReveal className="lg:col-span-4 space-y-4">
             <p className="text-sm font-light text-[#5e5855]">
               Common questions
             </p>
-            <h2 className="font-editorial text-[30px] sm:text-[36px] leading-[1.06] tracking-[-0.02em] font-normal text-[#140700]">
+            <h2 className="font-editorial text-[30px] sm:text-[36px] leading-[1.06] tracking-[-0.025em] font-normal text-[#140700]">
               Before you write a brief.
             </h2>
             <p className="text-sm font-light text-[#5e5855] leading-relaxed">

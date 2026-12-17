@@ -92,9 +92,11 @@ export const WorkAssetGalleryLightbox: React.FC<WorkAssetGalleryLightboxProps> =
               loading="lazy"
               className="w-full h-full object-cover [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.03] transition-transform duration-300 ease-[var(--ease-out)]"
             />
-            <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-black/75 text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 max-md:opacity-100 transition-opacity">
-              <Expand className="w-3 h-3" aria-hidden="true" />
-              <span>View full</span>
+            <span
+              aria-hidden="true"
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/55 backdrop-blur-sm text-white inline-flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-200"
+            >
+              <Expand className="w-3.5 h-3.5" />
             </span>
           </button>
         ))}

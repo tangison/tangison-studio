@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 import { trackStudioEvent } from '@/lib/analytics';
 import { TANGISON_CONTACT } from '@/lib/site';
@@ -18,17 +18,30 @@ export const WhatsAppStarter: React.FC<WhatsAppStarterProps> = ({ inputId, varia
   const [waMessage, setWaMessage] = useState(DEFAULT_WHATSAPP_MESSAGE);
   const [waError, setWaError] = useState('');
   const [shakeKey, setShakeKey] = useState(0);
+  const linkRef = useRef<HTMLAnchorElement>(null);
 
   const validation = validateWhatsAppMessage(waMessage);
   const whatsappUrl = buildWhatsAppUrl(waMessage);
   const isFooter = variant === 'footer';
+
+  const handleEnterKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key !== 'Enter') return;
+    e.preventDefault();
+    if (validation.valid) {
+      trackStudioEvent('wa_click', { source: variant });
+      linkRef.current?.click();
+    } else {
+      setWaError(validation.error ?? 'Add a short note.');
+      setShakeKey((k) => k + 1);
+    }
+  };
 
   return (
     <div className={isFooter ? 'w-full sm:max-w-sm' : 'w-full md:w-auto'}>
       <label
         htmlFor={inputId}
         className={`block ${
-          isFooter ? 'text-xs text-[#f8f8f7]/75 mb-1.5' : 'text-[13px] text-[#f8f8f7]/80 mb-2'
+          isFooter ? 'text-xs font-light text-[#f8f8f7]/75 mb-1.5' : 'text-[13px] font-light text-[#f8f8f7]/80 mb-2'
         }`}
       >
         {isFooter ? `WhatsApp · ${TANGISON_CONTACT.whatsappDisplay}` : 'Chat on WhatsApp'}
@@ -55,14 +68,16 @@ export const WhatsAppStarter: React.FC<WhatsAppStarterProps> = ({ inputId, varia
               setWaMessage(e.target.value);
               if (waError) setWaError('');
             }}
+            onKeyDown={handleEnterKey}
             aria-invalid={Boolean(waError)}
             placeholder={isFooter ? 'Start a WhatsApp note...' : 'Pre-fill your WhatsApp message...'}
-            className={`bg-transparent border rounded-full text-[#f8f8f7] placeholder:text-[#f8f8f7]/55 focus:outline-none w-full transition-colors min-h-[46px] ${
+            className={`bg-transparent border rounded-full font-light text-[#f8f8f7] placeholder:text-[#f8f8f7]/55 focus:outline-none w-full transition-colors min-h-[46px] ${
               isFooter ? 'text-[13px] pl-9 pr-12 py-2.5' : 'text-sm pl-10 pr-12 py-2.5'
             } ${waError ? 'border-amber-400' : 'border-white/25 focus:border-white'}`}
           />
           {validation.valid ? (
             <a
+              ref={linkRef}
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"

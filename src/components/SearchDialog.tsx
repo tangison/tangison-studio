@@ -79,7 +79,7 @@ const STATIC_SEARCH_ITEMS: SearchResultItem[] = [
   {
     url: '/brand',
     title: 'Brand System & Design Tokens',
-    excerpt: 'Warm Paper, Espresso Ink, WCAG AA Studio Teal (#0f766e), and Inter typography.',
+    excerpt: 'Warm Paper, Espresso Ink, WCAG AA Studio Teal (#0f766e), and Radley + Plus Jakarta Sans typography.',
     category: 'Brand',
   },
   {

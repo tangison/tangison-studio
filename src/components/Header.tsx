@@ -63,7 +63,7 @@ export const Header: React.FC = () => {
       const darkEls = document.querySelectorAll('[data-surface="dark-band"]');
       const overlapsDark = Array.from(darkEls).some((el) => {
         const rect = el.getBoundingClientRect();
-        return rect.top <= 74 && rect.bottom > 74;
+        return rect.top <= 37 && rect.bottom > 37;
       });
       setInDarkSection(overlapsDark);
     };
@@ -74,9 +74,11 @@ export const Header: React.FC = () => {
       onScroll();
     });
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
     return () => {
       window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
     };
   }, [pathname]);
 

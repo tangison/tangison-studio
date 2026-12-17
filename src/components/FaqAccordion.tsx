@@ -49,7 +49,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, defaultOpenId
               }`}
             >
               <div className="overflow-hidden">
-                <div className="pb-5 pr-6 text-sm sm:text-base text-[#5e5855] leading-relaxed">
+                <div className="pb-5 pr-6 text-sm sm:text-base font-light text-[#5e5855] leading-relaxed">
                   {item.answer}
                 </div>
               </div>

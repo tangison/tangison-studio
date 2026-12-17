@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
-import { ExternalLink, Monitor, Smartphone } from 'lucide-react';
+import { ExternalLink, Monitor, Pause, Play, RotateCcw, Smartphone } from 'lucide-react';
 import { calculateScrollDurationSec, clampScrollOffset } from '@/lib/studioLogic';
 import type { WorkCapture } from '@/lib/workManifest';
 
@@ -40,6 +40,7 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
   const [viewMode, setViewMode] = useState<'desktop' | 'mobile'>('desktop');
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  const [playingDemo, setPlayingDemo] = useState(false);
   const [touchAutoPlaying, setTouchAutoPlaying] = useState(false);
   const [touchPlayedOnce, setTouchPlayedOnce] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
@@ -118,7 +119,7 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
     };
   }, [reducedMotion, touchPlayedOnce, hasInteracted, maxOffsetPx, scrollDurationSec]);
 
-  // Non-passive wheel handler so wheeling inside BrowserFrame scrolls the tall capture smoothly without leaking until top/bottom boundaries
+  // Non-passive wheel handler so wheeling inside BrowserFrame scrolls cleanly and returns control cleanly at boundaries
   useEffect(() => {
     const vp = viewportRef.current;
     if (!vp) return;
@@ -129,8 +130,9 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
       if (next !== current) {
         e.preventDefault();
         setHasInteracted(true);
+        setPlayingDemo(false);
         setTouchAutoPlaying(false);
-        setManualOffsetPx(next);
+        setManualOffsetPx(next === 0 ? null : next);
       }
     };
     vp.addEventListener('wheel', onWheel, { passive: false });
@@ -141,7 +143,29 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
     setViewMode(mode);
     setManualOffsetPx(null);
     setHovered(false);
+    setPlayingDemo(false);
     setTouchAutoPlaying(false);
+  };
+
+  const handleToggleAutoScroll = () => {
+    if (maxOffsetPx <= 0) return;
+    setHasInteracted(true);
+    setTouchAutoPlaying(false);
+    if (playingDemo) {
+      setPlayingDemo(false);
+      setManualOffsetPx(null);
+    } else {
+      setManualOffsetPx(null);
+      setPlayingDemo(true);
+    }
+  };
+
+  const handleResetTop = () => {
+    setPlayingDemo(false);
+    setTouchAutoPlaying(false);
+    setHovered(false);
+    setManualOffsetPx(0);
+    window.setTimeout(() => setManualOffsetPx(null), 50);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -167,8 +191,9 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
     if (next !== null) {
       e.preventDefault();
       setHasInteracted(true);
+      setPlayingDemo(false);
       setTouchAutoPlaying(false);
-      setManualOffsetPx(next);
+      setManualOffsetPx(next === 0 ? null : next);
     }
   };
 
@@ -177,6 +202,7 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
     touchStartYRef.current = e.touches[0].clientY;
     touchStartOffsetRef.current = manualOffsetPx ?? 0;
     setTouchAutoPlaying(false);
+    setPlayingDemo(false);
     setHasInteracted(true);
   };
 
@@ -186,7 +212,7 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
     }
     const deltaY = touchStartYRef.current - e.touches[0].clientY;
     const next = clampScrollOffset(touchStartOffsetRef.current + deltaY, maxOffsetPx);
-    setManualOffsetPx(next);
+    setManualOffsetPx(next === 0 ? null : next);
   };
 
   const handleTouchEnd = () => {
@@ -194,7 +220,9 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
   };
 
   const autoActive =
-    !reducedMotion && manualOffsetPx === null && (hovered || focused || touchAutoPlaying);
+    !reducedMotion &&
+    manualOffsetPx === null &&
+    (playingDemo || hovered || focused || touchAutoPlaying);
   const targetOffsetPx =
     manualOffsetPx !== null ? manualOffsetPx : autoActive ? maxOffsetPx : 0;
 
@@ -227,40 +255,63 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
             </div>
           </div>
 
-          {mobileCapture && (
-            <div
-              role="group"
-              aria-label="Preview viewport size"
-              className="inline-flex items-center gap-1 bg-white/[0.06] p-1 rounded-xl border border-white/10"
-            >
+          <div className="flex flex-wrap items-center gap-2">
+            {maxOffsetPx > 0 && !reducedMotion && (
               <button
                 type="button"
-                aria-pressed={viewMode === 'desktop'}
-                onClick={() => handleModeSwitch('desktop')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                  viewMode === 'desktop'
-                    ? 'bg-[#f8f8f7] text-[#140700]'
-                    : 'text-white/75 hover:text-white'
-                }`}
+                aria-pressed={playingDemo}
+                onClick={handleToggleAutoScroll}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-xl border border-white/15 bg-white/[0.06] text-xs font-light text-white hover:bg-white hover:text-[#140700] transition-colors cursor-pointer"
               >
-                <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Desktop</span>
+                {playingDemo ? (
+                  <>
+                    <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Pause scroll</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Auto-scroll</span>
+                  </>
+                )}
               </button>
-              <button
-                type="button"
-                aria-pressed={viewMode === 'mobile'}
-                onClick={() => handleModeSwitch('mobile')}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[44px] rounded-lg text-xs font-medium transition-colors cursor-pointer ${
-                  viewMode === 'mobile'
-                    ? 'bg-[#f8f8f7] text-[#140700]'
-                    : 'text-white/75 hover:text-white'
-                }`}
+            )}
+
+            {mobileCapture && (
+              <div
+                role="group"
+                aria-label="Preview viewport size"
+                className="inline-flex items-center gap-1 bg-white/[0.06] p-1 rounded-xl border border-white/10"
               >
-                <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Mobile</span>
-              </button>
-            </div>
-          )}
+                <button
+                  type="button"
+                  aria-pressed={viewMode === 'desktop'}
+                  onClick={() => handleModeSwitch('desktop')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                    viewMode === 'desktop'
+                      ? 'bg-[#f8f8f7] text-[#140700]'
+                      : 'text-white/75 hover:text-white'
+                  }`}
+                >
+                  <Monitor className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Desktop</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={viewMode === 'mobile'}
+                  onClick={() => handleModeSwitch('mobile')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[40px] rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                    viewMode === 'mobile'
+                      ? 'bg-[#f8f8f7] text-[#140700]'
+                      : 'text-white/75 hover:text-white'
+                  }`}
+                >
+                  <Smartphone className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Mobile</span>
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Scrollable screen canvas */}
@@ -308,6 +359,7 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
               className="w-full"
             >
               <Image
+                key={activeCapture.path}
                 src={activeCapture.path}
                 alt={`Full-page capture of ${clientName} on ${viewMode}`}
                 width={activeCapture.width}
@@ -318,41 +370,30 @@ export const BrowserFrame: React.FC<BrowserFrameProps> = ({
                 className="w-full h-auto block"
               />
             </div>
-
-            {maxOffsetPx > 0 && (
-              <div
-                data-testid="browser-frame-hint"
-                aria-hidden="true"
-                className={`pointer-events-none absolute bottom-3.5 right-3.5 px-3 py-1.5 rounded-full bg-[#140700]/85 border border-white/20 text-[11px] font-medium text-white tracking-[0.04em] transition-opacity duration-300 ${
-                  hasInteracted ? 'opacity-0' : 'opacity-100'
-                }`}
-              >
-                Scroll
-              </div>
-            )}
           </div>
         </div>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="text-xs text-[#f8f8f7]/70">
-          Hover, focus, or scroll inside the frame ({viewMode === 'mobile' ? '390px mobile' : '1440px desktop'} capture).
+        <p className="text-xs font-light text-[#f8f8f7]/75">
+          Hover, wheel-scroll, or click Auto-scroll ({viewMode === 'mobile' ? '390px mobile' : '1440px desktop'} capture).
         </p>
         <div className="flex flex-wrap items-center gap-3">
-          {manualOffsetPx !== null && manualOffsetPx > 0 && (
+          {(manualOffsetPx !== null && manualOffsetPx > 0) || playingDemo ? (
             <button
               type="button"
-              onClick={() => setManualOffsetPx(0)}
-              className="px-4 py-2 min-h-[44px] rounded-full border border-white/20 text-xs font-medium text-white hover:bg-white hover:text-[#140700] transition-colors cursor-pointer"
+              onClick={handleResetTop}
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-full border border-white/20 text-xs font-light text-white hover:bg-white hover:text-[#140700] transition-colors cursor-pointer"
             >
-              Back to top
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Reset scroll</span>
             </button>
-          )}
+          ) : null}
           <a
             href={liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="collins-btn inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-white text-[#140700] text-xs font-medium hover:bg-[#0f766e] hover:text-white"
+            className="collins-btn inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-white text-[#140700] text-xs font-normal hover:bg-[#0f766e] hover:text-white"
           >
             <span>Visit live site</span>
             <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

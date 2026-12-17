@@ -56,7 +56,7 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
     imageUrl: '/images/studio/times_studio_tourism_magazine.webp',
     imageWidth: 1200,
     imageHeight: 896,
-    bannerBg: '#1b2621',
+    bannerBg: '#12352c',
     artTheme: {
       bg: '#d0d0c8',
       fg: '#140700',
@@ -130,7 +130,7 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
     imageUrl: '/images/studio/oryx_institute_plate_1796483713387.webp',
     imageWidth: 1200,
     imageHeight: 896,
-    bannerBg: '#23201e',
+    bannerBg: '#3f1e14',
     artTheme: {
       bg: '#d0d0c8',
       fg: '#140700',
@@ -166,7 +166,7 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
     imageUrl: '/images/studio/namibian_architecture_staff_1796560410333.webp',
     imageWidth: 1200,
     imageHeight: 896,
-    bannerBg: '#2d2427',
+    bannerBg: '#16233b',
     artTheme: {
       bg: '#d0d0c8',
       fg: '#140700',
@@ -202,7 +202,7 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
     imageUrl: '/images/studio/ai_mind_blueprint_1796483716443.webp',
     imageWidth: 1200,
     imageHeight: 896,
-    bannerBg: '#1c2426',
+    bannerBg: '#0d4a46',
     artTheme: {
       bg: '#140700',
       fg: '#f8f8f7',
@@ -238,7 +238,7 @@ export const INSIGHT_STORIES: InsightStoryItem[] = [
     imageUrl: '/images/studio/namibia_horizon_collage_1796483716578.webp',
     imageWidth: 1200,
     imageHeight: 896,
-    bannerBg: '#1f2825',
+    bannerBg: '#321626',
     artTheme: {
       bg: '#d0d0c8',
       fg: '#140700',

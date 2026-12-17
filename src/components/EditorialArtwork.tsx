@@ -30,7 +30,7 @@ export const CaseArtwork: React.FC<CaseArtworkProps> = ({
         sizes={sizes}
         priority={priority}
         referrerPolicy="no-referrer"
-        className="w-full h-full object-cover object-top"
+        className="w-full h-full object-cover object-[50%_18%]"
       />
     </div>
   );

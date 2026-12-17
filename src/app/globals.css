@@ -9,7 +9,7 @@
   --color-grey-30: #4c4c4c;
   --color-teal: #0f766e;
   --color-teal-deep: #115e59;
-  --grounding-border: #e3e3dc;
+  --grounding-border: #dcdbd3;
 
   --view-transition-easing: cubic-bezier(0.5, 0.3, 0, 1);
   --ease-out: cubic-bezier(0.5, 0.3, 0, 1);
@@ -44,6 +44,11 @@
     color: #140700;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(15, 118, 110, 0.22);
+    color: #140700;
   }
 
   h1,

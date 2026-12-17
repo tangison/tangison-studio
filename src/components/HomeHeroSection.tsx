@@ -13,9 +13,9 @@ interface HomeHeroSectionProps {
 }
 
 const SPRING_CONFIG = {
-  stiffness: 110,
+  stiffness: 120,
   damping: 26,
-  mass: 0.55,
+  mass: 0.5,
 } as const;
 
 export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
@@ -33,19 +33,20 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
 
   const smoothProgress = useSpring(scrollYProgress, SPRING_CONFIG);
 
-  // GPU-composited scale + inset rounding from 0.80 centered card to 1.0 full-bleed
-  const showcaseScale = useTransform(smoothProgress, [0, 0.4], [0.8, 1]);
+  // Expand cleanly from COLLINS inset card (9% horizontal inset + 18px radius) to 100% full-bleed
+  // without shrinking element height and creating a phantom blank gap underneath.
+  const showcaseScale = useTransform(smoothProgress, [0, 0.38], [0.97, 1]);
   const showcaseClipPath = useTransform(
     smoothProgress,
-    [0.24, 0.4],
-    ['inset(0px 0px round 18px)', 'inset(0px 0px round 0px)']
+    [0, 0.38],
+    ['inset(0px 9% 0px 9% round 18px)', 'inset(0px 0% 0px 0% round 0px)']
   );
 
   return (
     <section
       ref={heroRef}
       data-testid="home-hero-section"
-      className="bg-[#f8f8f7] text-[#140700] pt-28 sm:pt-32 lg:pt-[136px] pb-12 sm:pb-16 overflow-x-clip"
+      className="bg-[#f8f8f7] text-[#140700] pt-24 sm:pt-28 lg:pt-[124px] pb-4 sm:pb-8 overflow-x-clip"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-14 lg:px-[98px] flex flex-col items-center text-center">
         <motion.div
@@ -65,13 +66,13 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
             delay: reducedMotion ? 0 : 0.12,
             ease: STUDIO_EASE,
           }}
-          className="mt-16 sm:mt-24 lg:mt-[126px] w-full flex flex-col items-center"
+          className="mt-14 sm:mt-20 lg:mt-[96px] w-full flex flex-col items-center"
         >
           {clientsContent}
         </motion.div>
       </div>
 
-      <div className="w-full mt-10 sm:mt-14 lg:mt-[64px]">
+      <div className="w-full mt-10 sm:mt-12 lg:mt-[54px]">
         <motion.div
           data-testid="hero-scale-wrapper"
           style={
@@ -83,7 +84,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
                   willChange: 'transform, clip-path',
                 }
           }
-          className="w-full origin-top shadow-[0px_24px_48px_rgba(20,7,0,0.1)]"
+          className="w-full origin-top"
         >
           <HeroShowcase chapters={chapters} />
         </motion.div>
