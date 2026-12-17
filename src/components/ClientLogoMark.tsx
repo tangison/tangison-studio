@@ -56,6 +56,7 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({
         alt={decorative ? '' : name}
         width={logo.width}
         height={logo.height}
+        loading="eager"
         unoptimized={logo.type === 'svg'}
         className={`h-full w-auto max-w-full object-contain transition-[filter,opacity] duration-250 ease-[var(--ease-out)] ${
           grayscaleOnRest
