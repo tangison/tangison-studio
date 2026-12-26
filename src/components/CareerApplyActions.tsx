@@ -26,7 +26,7 @@ export const CareerApplyActions: React.FC<CareerApplyActionsProps> = ({
       <a
         href={mailtoHref}
         onClick={() => trackStudioEvent('apply_click', { role: roleId, channel: 'mailto' })}
-        className="collins-btn inline-flex items-center px-4 py-2 min-h-[44px] rounded-full bg-[#140700] text-white text-xs font-medium hover:bg-[#0f766e]"
+        className="collins-btn inline-flex items-center px-4 py-2 min-h-[44px] rounded-full bg-ink text-white text-xs font-medium hover:bg-ink"
       >
         Apply via email
       </a>
@@ -35,7 +35,7 @@ export const CareerApplyActions: React.FC<CareerApplyActionsProps> = ({
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackStudioEvent('apply_click', { role: roleId, channel: 'whatsapp' })}
-        className="inline-flex items-center px-4 py-2 min-h-[44px] rounded-full border border-[#d0d0c8] bg-white text-xs font-medium text-[#140700] hover:border-[#0f766e] hover:text-[#0f766e] transition-colors"
+        className="inline-flex items-center px-4 py-2 min-h-[44px] rounded-full border border-border bg-white text-xs font-medium text-ink hover:border-ink hover:text-ink transition-colors"
       >
         WhatsApp
       </a>

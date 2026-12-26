@@ -30,11 +30,11 @@ export const ShareArticleActions: React.FC<ShareArticleActionsProps> = ({ slug, 
         type="button"
         onClick={handleCopy}
         aria-label={`Copy link to ${title}`}
-        className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full border border-[#d0d0c8] bg-white text-xs font-medium text-[#140700] hover:border-[#140700] transition-colors cursor-pointer"
+        className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full border border-border bg-white text-xs font-medium text-ink hover:border-ink transition-colors cursor-pointer"
       >
         {copied ? (
           <>
-            <Check className="w-3.5 h-3.5 text-[#0f766e]" aria-hidden="true" />
+            <Check className="w-3.5 h-3.5 text-ink" aria-hidden="true" />
             <span>Link copied</span>
           </>
         ) : (
@@ -48,7 +48,7 @@ export const ShareArticleActions: React.FC<ShareArticleActionsProps> = ({ slug, 
         href={linkedinHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full border border-[#d0d0c8] bg-white text-xs font-medium text-[#140700] hover:border-[#0f766e] hover:text-[#0f766e] transition-colors"
+        className="inline-flex items-center gap-2 px-4 py-2 min-h-[40px] rounded-full border border-border bg-white text-xs font-medium text-ink hover:border-ink hover:text-ink transition-colors"
       >
         <span>Share on LinkedIn</span>
         <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

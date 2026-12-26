@@ -57,6 +57,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${SITE_URL}/brand/social`,
+      lastModified: '2026-12-18',
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/contact`,
       lastModified: '2026-12-10',
       changeFrequency: 'monthly',

@@ -503,12 +503,12 @@ export function getLogoSurfaceClasses(logo: WorkLogo): {
 } {
   if (logo.luminance === 'light') {
     return {
-      surfaceClass: 'bg-[#140700]/90 border-white/15',
+      surfaceClass: 'bg-ink/90 border-white/15',
       invertClass: '',
     };
   }
   return {
-    surfaceClass: 'bg-[#f8f8f7] border-[#d0d0c8]',
+    surfaceClass: 'bg-white border-border',
     invertClass: '',
   };
 }

@@ -79,7 +79,7 @@ const STATIC_SEARCH_ITEMS: SearchResultItem[] = [
   {
     url: '/brand',
     title: 'Brand System & Design Tokens',
-    excerpt: 'Warm Paper, Espresso Ink, WCAG AA Studio Teal (#0f766e), and Radley + Plus Jakarta Sans typography.',
+    excerpt: 'Ink, White, Surface, Muted monochrome tokens with Radley + Plus Jakarta Sans typography.',
     category: 'Brand',
   },
   {
@@ -230,9 +230,9 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-2xl rounded-2xl bg-[#f8f8f7] text-[#140700] border border-[#d0d0c8] shadow-2xl overflow-hidden">
-        <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-[#d0d0c8] bg-white">
-          <Search className="w-4 h-4 text-[#5e5855] shrink-0" aria-hidden="true" />
+      <div className="w-full max-w-2xl rounded-2xl bg-white text-ink border border-border shadow-2xl overflow-hidden">
+        <div className="flex items-center gap-3 px-4 sm:px-5 py-3.5 border-b border-border bg-white">
+          <Search className="w-4 h-4 text-muted shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             type="search"
@@ -240,22 +240,22 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search case studies, capabilities, or Windhoek..."
-            className="w-full bg-transparent text-sm text-[#140700] placeholder:text-[#5e5855] focus:outline-none py-1"
+            className="w-full bg-transparent text-sm text-ink placeholder:text-muted focus:outline-none py-1"
           />
           <button
             type="button"
             aria-label="Close search"
             onClick={onClose}
-            className="p-2.5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full hover:bg-[#140700]/10 cursor-pointer"
+            className="p-2.5 min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-full hover:bg-ink/10 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <div className="max-h-[60dvh] overflow-y-auto divide-y divide-[#e3e3dc]">
+        <div className="max-h-[60dvh] overflow-y-auto divide-y divide-border">
           {visibleResults.length === 0 ? (
             <div className="p-8 text-center">
-              <p className="text-sm text-[#5e5855]">
+              <p className="text-sm text-muted">
                 No matches found for &ldquo;{query}&rdquo;.
               </p>
             </div>
@@ -268,17 +268,17 @@ export const SearchDialog: React.FC<SearchDialogProps> = ({
                 className="group flex items-center justify-between gap-4 px-5 py-3.5 hover:bg-white transition-colors"
               >
                 <div className="min-w-0">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#0f766e]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-ink">
                     {item.category}
                   </p>
-                  <p className="text-sm font-medium text-[#140700] truncate mt-0.5">
+                  <p className="text-sm font-medium text-ink truncate mt-0.5">
                     {item.title}
                   </p>
-                  <p className="text-xs text-[#5e5855] line-clamp-1 mt-0.5">{item.excerpt}</p>
+                  <p className="text-xs text-muted line-clamp-1 mt-0.5">{item.excerpt}</p>
                 </div>
                 <CollinsArrow
                   direction="right"
-                  className="w-4 h-4 text-[#5e5855] group-hover:text-[#140700] shrink-0"
+                  className="w-4 h-4 text-muted group-hover:text-ink shrink-0"
                 />
               </Link>
             ))

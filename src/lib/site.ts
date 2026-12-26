@@ -13,11 +13,13 @@ export const OG_IMAGE_ALT =
   'The Tangison Studio in Windhoek, Namibia builds brand systems and web software for regional organizations.';
 
 export const DESIGN_TOKENS = {
-  warmPaper: '#f8f8f7',
-  espressoInk: '#140700',
-  studioTeal: '#0f766e',
-  mutedInk: '#5e5855',
-  stoneRule: '#d0d0c8',
+  ink: '#1E2124',
+  white: '#FFFFFF',
+  surface: '#F3F3F3',
+  surfaceSoft: '#F9F9F9',
+  border: '#E5E5E5',
+  muted: '#636363',
+  mutedOnInk: '#9B9B9B',
 } as const;
 
 export interface PricingTier {
@@ -251,9 +253,9 @@ export const STUDIO_FAQS: FaqEntry[] = [
   {
     id: 'faq-jv-entity',
     category: 'Policies & Joint Venture',
-    question: 'How does the joint venture between Tangison Technologies and Oryx Institute work?',
+    question: 'How do Tangison Technologies CC and Oryx Institute work together?',
     answer:
-      'The Tangison Studio operates at studio.tangison.com as an official joint venture. Tangison Technologies CC handles commercial software and design contracting, while Oryx Institute leads applied research and technical training cohorts in Windhoek.',
+      'The Tangison Studio at studio.tangison.com is the commercial web and brand practice of Tangison Technologies CC (BIPA CC/2026/10147, Founder & Director Tangi Iigonda), which handles all commercial design and software contracting. Oryx Institute collaborates on applied training and research; Oryx is currently in pre-registration and accredited courses remain paused until NTA registration.',
   },
 ];
 
@@ -271,37 +273,37 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
   {
     id: 'tangison-principal',
     name: 'Tangeni Shilongo',
-    role: 'Managing Principal, Engineering & Infrastructure',
+    role: 'Managing Principal, Engineering',
     entity: 'Tangison Technologies CC',
-    bio: 'Leads software architecture, private AI server deployments, and technical vendor onboarding for commercial and public-sector builds in Windhoek.',
+    bio: 'Software architecture and private AI infrastructure in Windhoek.',
     imageUrl: '/images/studio/staff-tangeni-shilongo.webp',
-    alt: 'Monochrome teal slow-shutter motion portrait of Tangeni Shilongo, Managing Principal of Engineering at Tangison Technologies CC, against a plain studio backdrop',
+    alt: 'Studio portrait of Tangeni Shilongo, Managing Principal of Engineering at Tangison Technologies CC',
   },
   {
     id: 'design-systems-lead',
     name: 'Ndapewa Shikongo',
-    role: 'Head of Brand Systems & Accessibility',
+    role: 'Head of Brand Systems',
     entity: 'The Tangison Studio',
-    bio: 'Directs typography, visual identity systems, and WCAG 2.1 AA interface audits across hospitality, fintech, and industrial platforms.',
+    bio: 'Identity systems, typography, and accessibility audits.',
     imageUrl: '/images/studio/staff-ndapewa-shikongo.webp',
-    alt: 'Monochrome teal slow-shutter motion portrait of Ndapewa Shikongo, Head of Brand Systems and Accessibility at The Tangison Studio, against a plain studio backdrop',
+    alt: 'Studio portrait of Ndapewa Shikongo, Head of Brand Systems at The Tangison Studio',
   },
   {
     id: 'oryx-research-director',
     name: 'Selma Amupanda',
-    role: 'Director of Applied Research & Training',
+    role: 'Director of Applied Research',
     entity: 'Oryx Institute',
-    bio: 'Coordinates joint polytechnic student cohorts, production code reviews, and applied AI workshops across Windhoek.',
+    bio: 'Applied training collaboration and research.',
     imageUrl: '/images/studio/staff-selma-amupanda.webp',
-    alt: 'Monochrome teal slow-shutter motion portrait of Selma Amupanda, Director of Applied Research and Training at Oryx Institute, against a plain studio backdrop',
+    alt: 'Studio portrait of Selma Amupanda, Director of Applied Research at Oryx Institute',
   },
 ];
 
 export const WINDHOEK_STUDIO_PHOTO = {
-  url: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=85',
-  width: 1600,
-  height: 1067,
-  alt: 'Architectural studio workspace for design and software engineering collaboration in Windhoek',
+  url: '/images/studio/generated/contact_studio_wide.webp',
+  width: 1200,
+  height: 670,
+  alt: 'Wide editorial architectural collage of a sunlit Namibian sandstone and concrete studio courtyard in Windhoek West',
 } as const;
 
 export const TANGISON_CONTACT = {
@@ -352,7 +354,7 @@ export const JOINT_VENTURE_PARTNERS: JointVenturePartner[] = [
   {
     id: 'oryx-institute',
     name: 'Oryx Institute',
-    role: 'Polytechnic Education & Applied Research',
+    role: 'Training & Applied Research Partner',
     url: 'https://oryxinstitute.org/?utm_source=studio.tangison.com&utm_medium=joint-venture&utm_campaign=backlink',
     studioMirrorUrl: 'https://oryxinstitute.org',
     displayUrl: 'oryxinstitute.org',
@@ -360,6 +362,54 @@ export const JOINT_VENTURE_PARTNERS: JointVenturePartner[] = [
     logoUrl: '/logos/oryx-institute.svg',
     logoWidth: 646,
     logoHeight: 223,
+  },
+];
+
+export const TANGISON_COMPANY_PROFILE = {
+  legalName: 'Tangison Technologies CC',
+  registrationNumber: 'CC/2026/10147',
+  foundedYear: '2019',
+  formerName: 'Gemsweb Digital',
+  founder: 'Tangi Iigonda',
+  ownership: '100% Namibian owned',
+  statutoryStatus: 'NamRA Tax in good standing · Social Security Commission (SSC) registered employer · Not VAT-registered',
+  physicalAddress: 'Remote-first · Cnr Dr Frans Indongo St & John Meinert St, Windhoek West',
+  postalAddress: 'PO Box 1662, Windhoek, Namibia',
+  phoneDisplay: '083 676 4338',
+  phoneHref: 'tel:+264836764338',
+  email: 'contact@tangison.com',
+  summary:
+    'Founded in Windhoek in 2019 (formerly Gemsweb Digital), Tangison Technologies CC builds offline software, private AI, cybersecurity, FortiGate networks, audits and BoQ reviews, and hardware supply for Namibian organizations and public institutions.',
+  companyUrl: 'https://tangison.com/company',
+} as const;
+
+export interface TangisonGroupUnit {
+  domain: string;
+  name: string;
+  href: string;
+  description: string;
+  current?: boolean;
+}
+
+export const TANGISON_GROUP_UNITS: TangisonGroupUnit[] = [
+  {
+    domain: 'tangison.com',
+    name: 'Tangison Technologies',
+    href: 'https://tangison.com',
+    description: 'Engineering practice — offline software, private AI, cybersecurity, FortiGate networks, and hardware.',
+  },
+  {
+    domain: 'studio.tangison.com',
+    name: 'The Tangison Studio',
+    href: SITE_URL,
+    description: 'Commercial websites, brand systems, and public web platforms.',
+    current: true,
+  },
+  {
+    domain: 'labs.tangison.com',
+    name: 'Tangison Labs',
+    href: 'https://labs.tangison.com',
+    description: 'Applied R&D, open-weight AI research, and technical reports.',
   },
 ];
 
@@ -375,6 +425,16 @@ export interface TrustedClientItem {
 }
 
 export const TRUSTED_CLIENTS: TrustedClientItem[] = [
+  {
+    id: 'truly-tours-namibia',
+    name: 'Truly Tours Namibia',
+    sector: 'Safari & Tours',
+    href: 'https://trulytoursnamibia.com',
+    external: true,
+    logoUrl: '/work/truly-tours-namibia/logo.png',
+    width: 642,
+    height: 212,
+  },
   {
     id: 'mendozer',
     name: 'Mendozer',
@@ -398,7 +458,7 @@ export const TRUSTED_CLIENTS: TrustedClientItem[] = [
   {
     id: 'oryx-institute',
     name: 'Oryx Institute',
-    sector: 'Polytechnic & Research',
+    sector: 'Education & Research',
     href: 'https://oryxinstitute.org',
     external: true,
     logoUrl: '/logos/oryx-institute.svg',
@@ -455,7 +515,37 @@ export const TRUSTED_CLIENTS: TrustedClientItem[] = [
     width: 816,
     height: 246,
   },
+  {
+    id: 'c4-student-stay',
+    name: 'C4 Student Stay',
+    sector: 'Student Housing',
+    href: 'https://c4studentstay.com',
+    external: true,
+    logoUrl: '/logos/c4-student-stay.svg',
+    width: 580,
+    height: 160,
+  },
 ];
+
+export interface HeroFilmAsset {
+  webmUrl: string;
+  mp4Url: string;
+  posterUrl: string;
+  width: number;
+  height: number;
+  durationSec: number;
+  alt: string;
+}
+
+export const HERO_FILM: HeroFilmAsset = {
+  webmUrl: '/media/tangison-film.webm',
+  mp4Url: '/media/tangison-film.mp4',
+  posterUrl: '/media/tangison-film-poster.webp',
+  width: 1024,
+  height: 576,
+  durationSec: 12.1,
+  alt: 'The Tangison Studio film: The future is human. Built in Namibia. Software, networks, and private AI.',
+};
 
 export interface ShowreelChapter {
   id: string;
@@ -705,7 +795,8 @@ export function buildOrganizationJsonLd(includeContext = true) {
     parentOrganization: [
       {
         '@type': 'Organization',
-        name: 'Tangison Technologies',
+        '@id': 'https://tangison.com/#organization',
+        name: 'Tangison Technologies CC',
         url: 'https://tangison.com',
       },
       {
@@ -716,7 +807,8 @@ export function buildOrganizationJsonLd(includeContext = true) {
     ],
     address: {
       '@type': 'PostalAddress',
-      streetAddress: TANGISON_CONTACT.streetAddress,
+      streetAddress: 'Cnr Dr Frans Indongo St & John Meinert St, Windhoek West',
+      postOfficeBoxNumber: 'PO Box 1662',
       addressLocality: TANGISON_CONTACT.city,
       addressRegion: 'Khomas',
       addressCountry: TANGISON_CONTACT.countryCode,

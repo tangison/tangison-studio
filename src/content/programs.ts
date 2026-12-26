@@ -31,9 +31,9 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Name the space you own so buyers pick you fast.',
     featured: true,
     updatedAt: '2026-11-18',
-    imageUrl: '/images/studio/skeleton_coast_shipwreck_1796560411236.webp',
-    imageWidth: 1280,
-    imageHeight: 714,
+    imageUrl: '/images/studio/generated/prog_positioning.webp',
+    imageWidth: 1200,
+    imageHeight: 896,
     summary:
       'Your offer tiers and homepage copy are rewritten so buyers immediately understand what you sell.',
     whenToUse:
@@ -54,7 +54,7 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Readable marks and type built for phone screens and signage.',
     featured: true,
     updatedAt: '2026-11-12',
-    imageUrl: '/images/studio/desert_lodge_monograph_1796560411038.webp',
+    imageUrl: '/images/studio/generated/prog_identity.webp',
     imageWidth: 1200,
     imageHeight: 896,
     summary:
@@ -76,7 +76,7 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Keep existing recognition while dropping dated visual habits.',
     featured: true,
     updatedAt: '2026-11-15',
-    imageUrl: '/images/studio/namibian_architecture_staff_1796560410333.webp',
+    imageUrl: '/images/studio/generated/prog_refresh.webp',
     imageWidth: 1200,
     imageHeight: 896,
     summary:
@@ -98,9 +98,9 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Fast websites built for mobile visitors and WhatsApp inquiries.',
     featured: true,
     updatedAt: '2026-11-22',
-    imageUrl: '/images/clients/oryx-institute.webp',
-    imageWidth: 960,
-    imageHeight: 676,
+    imageUrl: '/images/studio/generated/prog_platform.webp',
+    imageWidth: 1200,
+    imageHeight: 896,
     summary:
       'Production websites engineered with plain pricing guides and direct WhatsApp lead routing.',
     whenToUse:
@@ -121,9 +121,9 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Strip extra steps from booking and quote flows.',
     featured: false,
     updatedAt: '2026-10-06',
-    imageUrl: '/images/clients/big-brother-guesthouse.webp',
-    imageWidth: 960,
-    imageHeight: 676,
+    imageUrl: '/images/studio/generated/prog_journey.webp',
+    imageWidth: 1200,
+    imageHeight: 896,
     summary:
       'Identify where visitors abandon room reservations or quote forms on mobile and remove the friction.',
     whenToUse:
@@ -143,9 +143,9 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Custom portals and internal operations tools.',
     featured: false,
     updatedAt: '2026-10-19',
-    imageUrl: '/images/clients/kalinasho.webp',
-    imageWidth: 960,
-    imageHeight: 676,
+    imageUrl: '/images/studio/generated/prog_product.webp',
+    imageWidth: 1200,
+    imageHeight: 896,
     summary:
       'Customer portals and staff ordering desks verified over typical regional 3G/4G connections.',
     whenToUse:
@@ -166,7 +166,7 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Targeted AI tools built to clear repetitive staff work.',
     featured: false,
     updatedAt: '2026-11-04',
-    imageUrl: '/images/studio/ai_mind_blueprint_1796483716443.webp',
+    imageUrl: '/images/studio/generated/prog_intelligence.webp',
     imageWidth: 1200,
     imageHeight: 896,
     summary:
@@ -188,9 +188,9 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Private AI servers and open weights under local control.',
     featured: false,
     updatedAt: '2026-10-12',
-    imageUrl: '/images/studio/intelligence_compute_collage_1796483712439.webp',
+    imageUrl: '/images/studio/generated/prog_infrastructure.webp',
     imageWidth: 1200,
-    imageHeight: 670,
+    imageHeight: 896,
     summary:
       'Deploy open-weight models plus private document indexing on servers controlled by your organization.',
     whenToUse:
@@ -211,7 +211,7 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Reusable UI tokens and accessible components for product teams.',
     featured: false,
     updatedAt: '2026-11-20',
-    imageUrl: '/images/studio/studio_naming_collage_1796483716819.webp',
+    imageUrl: '/images/studio/generated/prog_systems.webp',
     imageWidth: 1200,
     imageHeight: 896,
     summary:
@@ -233,9 +233,9 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Candid notes on page speed and mobile clarity.',
     featured: false,
     updatedAt: '2026-12-01',
-    imageUrl: '/images/studio/oryx_studio_showreel_1796483711978.webp',
-    imageWidth: 1280,
-    imageHeight: 714,
+    imageUrl: '/images/studio/generated/prog_audit.webp',
+    imageWidth: 1200,
+    imageHeight: 896,
     summary:
       'Send any public URL for a plain written checklist covering speed bottlenecks and inquiry friction.',
     whenToUse:
@@ -255,7 +255,7 @@ export const PROGRAMS: ProgramItem[] = [
     tagline: 'Scope and launch directly with senior contributors.',
     featured: false,
     updatedAt: '2026-11-26',
-    imageUrl: '/images/studio/namibian_architecture_staff_1796560410333.webp',
+    imageUrl: '/images/studio/generated/prog_sprint.webp',
     imageWidth: 1200,
     imageHeight: 896,
     summary:

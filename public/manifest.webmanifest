@@ -4,8 +4,8 @@
   "description": "Brand systems, digital platforms, and applied intelligence built in Windhoek by Tangison Technologies and Oryx Institute.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f8f8f7",
-  "theme_color": "#2b6b5e",
+  "background_color": "#FFFFFF",
+  "theme_color": "#1E2124",
   "icons": [
     {
       "src": "/icon-192.png",

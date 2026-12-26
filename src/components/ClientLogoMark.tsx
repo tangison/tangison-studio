@@ -38,7 +38,7 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({
   if (!logo.found || !logo.path) {
     return (
       <span
-        className={`inline-flex items-center justify-center rounded-lg border px-3 py-1.5 text-xs font-semibold tracking-[-0.02em] bg-[#140700]/85 border-white/20 text-[#f8f8f7] ${
+        className={`inline-flex items-center justify-center rounded-lg border px-3 py-1.5 text-xs font-semibold tracking-[-0.02em] bg-ink/85 border-white/20 text-white ${
           fillCell ? 'w-full h-14' : ''
         } ${grayscaleOnRest ? 'opacity-85 group-hover:opacity-100 transition-opacity' : ''}`}
       >
@@ -54,6 +54,7 @@ export const ClientLogoMark: React.FC<ClientLogoMarkProps> = ({
       <Image
         src={logo.path}
         alt={decorative ? '' : name}
+        aria-hidden={decorative || undefined}
         width={logo.width}
         height={logo.height}
         loading="eager"

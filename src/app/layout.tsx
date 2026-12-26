@@ -66,14 +66,14 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-NA"
       data-scroll-behavior="smooth"
       className={`${radley.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans font-light min-h-screen bg-[#f8f8f7] text-[#140700] antialiased selection:bg-[#0f766e] selection:text-white">
+      <body className="font-sans font-light min-h-screen bg-white text-ink antialiased selection:bg-ink selection:text-white">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#140700] focus:text-[#f8f8f7] focus:text-xs focus:font-medium focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-ink focus:text-white focus:text-xs focus:font-medium"
         >
           Skip to content
         </a>

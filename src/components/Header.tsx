@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -38,7 +39,7 @@ export const Header: React.FC = () => {
 
   const reducedMotion = useReducedMotion();
   const { scrollY } = useScroll();
-  const routeIsDark = pathname.startsWith('/case-studies');
+  const routeIsDark = pathname === '/case-studies' || pathname === '/programs';
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const nextVisible = evaluateHeadroomVisibility({
@@ -124,14 +125,14 @@ export const Header: React.FC = () => {
   }, [menuOpen]);
 
   const isDark = routeIsDark || inDarkSection;
-  const textColor = isDark ? 'text-[#f8f8f7]' : 'text-[#140700]';
+  const textColor = isDark ? 'text-white' : 'text-ink';
 
   const surfaceClass = isDark
     ? scrolled
-      ? 'bg-[#140700]/92 backdrop-blur-[12px] border-b border-white/10'
+      ? 'bg-ink border-b border-white/15'
       : 'bg-transparent border-b border-transparent'
     : scrolled
-    ? 'bg-[#f8f8f7]/92 backdrop-blur-[12px] border-b border-[#e3e3dc]/80'
+    ? 'bg-white border-b border-border'
     : 'bg-transparent border-b border-transparent';
 
   const featuredStories = INSIGHT_STORIES.slice(0, 3);
@@ -150,24 +151,53 @@ export const Header: React.FC = () => {
             : { y: headerShown ? 0 : '-100%', opacity: 1 }
         }
         transition={{
-          duration: reducedMotion ? 0.15 : 0.35,
+          duration: reducedMotion ? 0.15 : 0.32,
           ease: STUDIO_EASE,
         }}
         style={{
           willChange: reducedMotion ? 'opacity' : 'transform',
         }}
-        className={`fixed top-0 left-0 right-0 z-40 w-full transition-[background-color,border-color] duration-250 ease-[var(--view-transition-easing)] ${
+        className={`fixed top-0 left-0 right-0 z-40 w-full transition-[background-color,border-color] duration-250 ease-[var(--ease-studio)] ${
           !headerShown ? 'pointer-events-none' : ''
         } ${surfaceClass}`}
       >
-        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-14 lg:px-[98px] h-16 md:h-[74px] flex items-center justify-between gap-8">
-          <Link
-            href="/"
-            aria-label="The Tangison Studio home"
-            className={`inline-flex items-center text-[13px] sm:text-[14px] tracking-[0.14em] uppercase font-normal whitespace-nowrap shrink-0 py-2 transition-opacity duration-200 hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current ${textColor}`}
-          >
-            The Tangison Studio
-          </Link>
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-14 lg:px-[98px] h-16 md:h-[74px] flex items-center justify-between gap-4 sm:gap-8">
+          <div className={`inline-flex items-center gap-2 sm:gap-2.5 shrink-0 ${textColor}`}>
+            <Link
+              href="/"
+              aria-label="The Tangison Studio home"
+              className="inline-flex items-center min-h-[44px] py-2 text-[11px] sm:text-[12px] tracking-[0.22em] uppercase font-normal whitespace-nowrap leading-none pt-[9px] transition-opacity duration-200 hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+            >
+              The
+            </Link>
+            <a
+              href="https://tangison.com"
+              rel="noopener noreferrer"
+              aria-label="Tangison Technologies — visit tangison.com"
+              className="inline-flex items-center min-h-[44px] py-2 transition-opacity duration-200 hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+            >
+              <Image
+                src={
+                  isDark
+                    ? '/logos/tangison-wordmark-white.webp'
+                    : '/logos/tangison-wordmark-ink.webp'
+                }
+                alt="Tangison"
+                width={640}
+                height={131}
+                priority
+                unoptimized
+                className="h-[17px] sm:h-[20px] w-auto block select-none"
+              />
+            </a>
+            <Link
+              href="/"
+              aria-label="The Tangison Studio home"
+              className="inline-flex items-center min-h-[44px] py-2 text-[11px] sm:text-[12px] tracking-[0.22em] uppercase font-normal whitespace-nowrap leading-none pt-[9px] transition-opacity duration-200 hover:opacity-65 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+            >
+              Studio
+            </Link>
+          </div>
 
           <button
             ref={menuButtonRef}
@@ -191,7 +221,7 @@ export const Header: React.FC = () => {
                 height="1.25"
                 style={{
                   transformOrigin: '13px 6px',
-                  transition: 'transform 0.35s var(--view-transition-easing)',
+                  transition: 'transform 0.32s var(--ease-studio)',
                   transform: menuOpen ? 'translateY(3.25px) rotate(45deg)' : 'none',
                 }}
               />
@@ -202,7 +232,7 @@ export const Header: React.FC = () => {
                 height="1.25"
                 style={{
                   transformOrigin: '13px 6px',
-                  transition: 'transform 0.35s var(--view-transition-easing)',
+                  transition: 'transform 0.32s var(--ease-studio)',
                   transform: menuOpen ? 'translateY(-3.25px) rotate(-45deg)' : 'none',
                 }}
               />
@@ -223,17 +253,43 @@ export const Header: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: reducedMotion ? 0.15 : 0.42, ease: STUDIO_EASE }}
-            className="fixed inset-0 z-50 bg-[#140700] text-[#f8f8f7] overflow-y-auto"
+            className="fixed inset-0 z-50 bg-ink text-white overflow-y-auto"
           >
             <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-14 lg:px-[98px] min-h-[100dvh] flex flex-col justify-between py-4 md:py-5">
               <div className="flex items-center justify-between h-12 md:h-[46px]">
-                <Link
-                  href="/"
-                  onClick={() => setMenuOpen(false)}
-                  className="text-[13px] sm:text-[14px] tracking-[0.14em] uppercase font-normal text-[#f8f8f7] py-2 hover:opacity-70 transition-opacity"
-                >
-                  The Tangison Studio
-                </Link>
+                <div className="inline-flex items-center gap-2 sm:gap-2.5 text-white shrink-0">
+                  <Link
+                    href="/"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label="The Tangison Studio home"
+                    className="inline-flex items-center min-h-[44px] py-2 text-[11px] sm:text-[12px] tracking-[0.22em] uppercase font-normal whitespace-nowrap leading-none pt-[9px] transition-opacity hover:opacity-70"
+                  >
+                    The
+                  </Link>
+                  <a
+                    href="https://tangison.com"
+                    rel="noopener noreferrer"
+                    aria-label="Tangison Technologies — visit tangison.com"
+                    className="inline-flex items-center min-h-[44px] py-2 transition-opacity hover:opacity-70"
+                  >
+                    <Image
+                      src="/logos/tangison-wordmark-white.webp"
+                      alt="Tangison"
+                      width={640}
+                      height={131}
+                      unoptimized
+                      className="h-[17px] sm:h-[20px] w-auto block select-none"
+                    />
+                  </a>
+                  <Link
+                    href="/"
+                    onClick={() => setMenuOpen(false)}
+                    aria-label="The Tangison Studio home"
+                    className="inline-flex items-center min-h-[44px] py-2 text-[11px] sm:text-[12px] tracking-[0.22em] uppercase font-normal whitespace-nowrap leading-none pt-[9px] transition-opacity hover:opacity-70"
+                  >
+                    Studio
+                  </Link>
+                </div>
 
                 <div className="flex items-center gap-3">
                   <button
@@ -244,7 +300,7 @@ export const Header: React.FC = () => {
                       setMenuOpen(false);
                       setSearchOpen(true);
                     }}
-                    className="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] text-xs font-light text-[#f8f8f7]/80 hover:text-white transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] text-xs font-light text-muted-on-ink hover:text-white transition-colors cursor-pointer"
                   >
                     <Search className="w-4 h-4" aria-hidden="true" />
                     <span className="hidden sm:inline">Search</span>
@@ -255,7 +311,7 @@ export const Header: React.FC = () => {
                     type="button"
                     aria-label="Close menu"
                     onClick={() => setMenuOpen(false)}
-                    className="p-2 min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center text-[#f8f8f7] hover:opacity-65 transition-opacity cursor-pointer"
+                    className="p-2 min-h-[44px] min-w-[44px] -mr-2 inline-flex items-center justify-center text-white hover:opacity-65 transition-opacity cursor-pointer"
                   >
                     <X className="w-5 h-5 stroke-[1.5]" />
                   </button>
@@ -270,14 +326,14 @@ export const Header: React.FC = () => {
                   >
                     {[
                       { label: 'Case Studies', href: '/case-studies' },
-                      { label: 'Capabilities', href: '/programs' },
+                      { label: 'Solutions', href: '/programs' },
                       { label: 'Insights', href: '/insights' },
                     ].map((item) => (
                       <Link
                         key={item.href}
                         href={item.href}
                         onClick={() => setMenuOpen(false)}
-                        className="font-editorial text-4xl sm:text-5xl md:text-[64px] leading-[1.06] tracking-[-0.02em] font-normal text-left text-[#f8f8f7] hover:text-white py-0.5"
+                        className="font-editorial text-4xl sm:text-5xl md:text-[64px] leading-[1.06] tracking-[-0.02em] font-normal text-left text-white py-0.5"
                       >
                         {item.label}
                       </Link>
@@ -288,7 +344,7 @@ export const Header: React.FC = () => {
                     <Link
                       href="/contact"
                       onClick={() => setMenuOpen(false)}
-                      className="collins-btn px-7 py-3 min-h-[44px] inline-flex items-center rounded-full bg-[#f8f8f7] text-[#140700] text-[13px] font-normal hover:bg-[#0f766e] hover:text-white whitespace-nowrap"
+                      className="collins-btn px-7 py-3 min-h-[44px] inline-flex items-center rounded-full bg-white text-ink text-[13px] font-medium whitespace-nowrap"
                     >
                       Work with us
                     </Link>
@@ -303,7 +359,7 @@ export const Header: React.FC = () => {
                           key={item.href}
                           href={item.href}
                           onClick={() => setMenuOpen(false)}
-                          className="text-sm font-light text-[#f8f8f7] min-h-[44px] inline-flex items-center"
+                          className="text-sm font-light text-white min-h-[44px] inline-flex items-center"
                         >
                           {item.label}
                         </Link>
@@ -318,36 +374,36 @@ export const Header: React.FC = () => {
                       key={story.slug}
                       href={`/insights/${story.slug}`}
                       onClick={() => setMenuOpen(false)}
-                      className="group flex items-center gap-4 sm:gap-5 text-left p-2 -mx-2 rounded-2xl hover:bg-white/[0.04] transition-colors"
+                      className="group flex items-center gap-4 sm:gap-5 text-left p-2 -mx-2 rounded-lg hover:bg-white/5 transition-colors"
                     >
-                      <div className="w-24 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden shrink-0 bg-[#1d1d1d]">
+                      <div className="w-24 h-16 sm:w-28 sm:h-20 rounded-md overflow-hidden shrink-0 bg-ink border border-white/15">
                         <StoryArtwork
                           story={story}
                           sizes="112px"
-                          className="group-hover:scale-105 transition-transform duration-500 ease-[var(--view-transition-easing)]"
+                          className="group-hover:scale-105 transition-transform duration-500 ease-[var(--ease-studio)]"
                         />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-light text-[#f8f8f7]/65 mb-1 truncate">
+                        <p className="text-xs font-light text-muted-on-ink mb-1 truncate">
                           {story.kicker}
                         </p>
-                        <p className="text-[14px] sm:text-[15px] font-light leading-snug text-[#f8f8f7] group-hover:text-white line-clamp-2">
+                        <p className="text-[14px] sm:text-[15px] font-light leading-snug text-white line-clamp-2">
                           {story.title}
                         </p>
                       </div>
                       <CollinsArrow
                         direction="right"
-                        className="w-4 h-4 text-[#f8f8f7]/75 group-hover:text-white shrink-0"
+                        className="w-4 h-4 text-muted-on-ink group-hover:text-white shrink-0"
                       />
                     </Link>
                   ))}
                 </div>
               </div>
 
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pt-5 border-t border-white/10">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pt-5 border-t border-white/15">
                 <WhatsAppStarter inputId="menu-whatsapp" variant="menu" />
 
-                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] font-light text-[#f8f8f7]/80 collins-sibling-dim">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] font-light text-muted-on-ink collins-sibling-dim">
                   <a
                     href={TANGISON_CONTACT.parentUrl}
                     target="_blank"

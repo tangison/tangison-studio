@@ -179,20 +179,20 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
 
   return (
     <div className="space-y-12">
-      <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#e3e3dc]">
-        <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#140700]">
+      <div className="p-6 sm:p-8 rounded-2xl bg-white border border-border">
+        <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-ink">
           Project scoping brief
         </h2>
-        <p className="text-sm text-[#5e5855] mt-2">
-          Complete the fields below to validate your scoping brief and launch a structured WhatsApp or email thread. Replies arrive within one business day.
+        <p className="text-sm text-muted mt-2">
+          Complete the fields below to validate and prepare your scoping brief, then send it via WhatsApp or email.
         </p>
 
         {submittedRefId ? (
           <div
             aria-live="polite"
-            className="mt-6 p-6 rounded-xl bg-[#f8f8f7] border border-[#d0d0c8] space-y-4"
+            className="mt-6 p-6 rounded-xl bg-white border border-border space-y-4"
           >
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#0f766e]">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-ink">
               <Check className="w-4 h-4" aria-hidden="true" />
               <span>
                 {briefDelivered
@@ -200,19 +200,19 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                   : `Brief prepared · Reference ${submittedRefId}`}
               </span>
             </div>
-            <h3 className="font-editorial text-2xl font-normal text-[#140700]">
+            <h3 className="font-editorial text-2xl font-normal text-ink">
               Ready to continue, {form.name}.
             </h3>
-            <p className="text-sm text-[#5e5855] leading-relaxed">
+            <p className="text-sm text-muted leading-relaxed">
               {briefDelivered ? 'Sent ' : 'Prepared '}
-              <strong className="text-[#140700]">{selectedProgramTitle}</strong> ({form.budget})
+              <strong className="text-ink">{selectedProgramTitle}</strong> ({form.budget})
               {form.organization.trim() ? ` for ${form.organization.trim()}` : ''}. Click below to send via WhatsApp or email{' '}
               <a
                 href={`mailto:${TANGISON_CONTACT.email}?subject=${encodeURIComponent(
                   `Project Brief (${submittedRefId}): ${selectedProgramTitle}`
                 )}`}
                 onClick={() => trackStudioEvent('mailto_click', { source: 'brief_success' })}
-                className="underline text-[#0f766e] font-medium"
+                className="underline text-ink font-medium"
               >
                 {TANGISON_CONTACT.email}
               </a>
@@ -224,7 +224,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackStudioEvent('wa_click', { source: 'brief_success' })}
-                className="collins-btn inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-[#0f766e] text-white text-xs font-medium hover:bg-[#115e59]"
+                className="collins-btn inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-ink text-white text-xs font-medium hover:bg-ink"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Send brief via WhatsApp</span>
@@ -233,7 +233,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
               <button
                 type="button"
                 onClick={() => setSubmittedRefId('')}
-                className="px-4 py-2.5 min-h-[44px] rounded-full border border-[#d0d0c8] text-xs font-medium text-[#140700] hover:border-[#140700] cursor-pointer"
+                className="px-4 py-2.5 min-h-[44px] rounded-full border border-border text-xs font-medium text-ink hover:border-ink cursor-pointer"
               >
                 Edit details
               </button>
@@ -261,7 +261,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
             {(errorEntries.length > 0 || serverError) && (
               <div
                 role="alert"
-                className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-[#991b1b] space-y-1.5"
+                className="p-4 rounded-xl bg-red-50 border border-red-200 text-xs text-ink space-y-1.5"
               >
                 <p className="font-semibold flex items-center gap-1.5">
                   <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -279,7 +279,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label htmlFor="brief-name" className="block text-xs font-medium text-[#140700] mb-1.5">
+                <label htmlFor="brief-name" className="block text-xs font-medium text-ink mb-1.5">
                   Full name *
                 </label>
                 <input
@@ -296,19 +296,19 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'brief-name-error' : undefined}
                   placeholder="Ndapewa Shikongo"
-                  className={`w-full min-h-[44px] rounded-xl border bg-[#f8f8f7] px-4 py-2.5 text-sm focus:outline-none ${
-                    errors.name ? 'border-[#991b1b]' : 'border-[#d0d0c8] focus:border-[#140700]'
+                  className={`w-full min-h-[44px] rounded-xl border bg-white px-4 py-2.5 text-sm focus:outline-none ${
+                    errors.name ? 'border-ink' : 'border-border focus:border-ink'
                   }`}
                 />
                 {errors.name && (
-                  <p id="brief-name-error" className="text-xs text-[#991b1b] mt-1">
+                  <p id="brief-name-error" className="text-xs text-ink mt-1">
                     {errors.name}
                   </p>
                 )}
               </div>
 
               <div>
-                <label htmlFor="brief-email" className="block text-xs font-medium text-[#140700] mb-1.5">
+                <label htmlFor="brief-email" className="block text-xs font-medium text-ink mb-1.5">
                   Work email *
                 </label>
                 <input
@@ -325,12 +325,12 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'brief-email-error' : undefined}
                   placeholder="name@organization.com"
-                  className={`w-full min-h-[44px] rounded-xl border bg-[#f8f8f7] px-4 py-2.5 text-sm focus:outline-none ${
-                    errors.email ? 'border-[#991b1b]' : 'border-[#d0d0c8] focus:border-[#140700]'
+                  className={`w-full min-h-[44px] rounded-xl border bg-white px-4 py-2.5 text-sm focus:outline-none ${
+                    errors.email ? 'border-ink' : 'border-border focus:border-ink'
                   }`}
                 />
                 {errors.email && (
-                  <p id="brief-email-error" className="text-xs text-[#991b1b] mt-1">
+                  <p id="brief-email-error" className="text-xs text-ink mt-1">
                     {errors.email}
                   </p>
                 )}
@@ -341,7 +341,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
               <div>
                 <label
                   htmlFor="brief-org"
-                  className="block text-xs font-medium text-[#140700] mb-1.5"
+                  className="block text-xs font-medium text-ink mb-1.5"
                 >
                   Organization or venture
                 </label>
@@ -353,14 +353,14 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                   value={form.organization}
                   onChange={(e) => setForm({ ...form, organization: e.target.value })}
                   placeholder="Optional company or institution"
-                  className="w-full min-h-[44px] rounded-xl border border-[#d0d0c8] bg-[#f8f8f7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#140700]"
+                  className="w-full min-h-[44px] rounded-xl border border-border bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-ink"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="brief-type"
-                  className="block text-xs font-medium text-[#140700] mb-1.5"
+                  className="block text-xs font-medium text-ink mb-1.5"
                 >
                   Primary capability *
                 </label>
@@ -370,7 +370,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                   required
                   value={form.projectType}
                   onChange={(e) => setForm({ ...form, projectType: e.target.value })}
-                  className="w-full min-h-[44px] rounded-xl border border-[#d0d0c8] bg-[#f8f8f7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#140700]"
+                  className="w-full min-h-[44px] rounded-xl border border-border bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-ink"
                 >
                   {PROGRAMS.map((p) => (
                     <option key={p.slug} value={p.slug}>
@@ -384,7 +384,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
             <div>
               <label
                 htmlFor="brief-budget"
-                className="block text-xs font-medium text-[#140700] mb-1.5"
+                className="block text-xs font-medium text-ink mb-1.5"
               >
                 Indicative budget bracket *
               </label>
@@ -394,7 +394,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                 required
                 value={form.budget}
                 onChange={(e) => setForm({ ...form, budget: e.target.value })}
-                className="w-full min-h-[44px] rounded-xl border border-[#d0d0c8] bg-[#f8f8f7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#140700]"
+                className="w-full min-h-[44px] rounded-xl border border-border bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-ink"
               >
                 {BRIEF_BUDGET_OPTIONS.map((opt) => (
                   <option key={opt} value={opt}>
@@ -407,7 +407,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
             <div>
               <label
                 htmlFor="brief-message"
-                className="block text-xs font-medium text-[#140700] mb-1.5"
+                className="block text-xs font-medium text-ink mb-1.5"
               >
                 What are we building together? *
               </label>
@@ -424,28 +424,28 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'brief-message-error' : undefined}
                 placeholder="Share what needs launching, current site bottlenecks, or AI goals..."
-                className={`w-full rounded-xl border bg-[#f8f8f7] px-4 py-3 text-sm focus:outline-none ${
-                  errors.message ? 'border-[#991b1b]' : 'border-[#d0d0c8] focus:border-[#140700]'
+                className={`w-full rounded-xl border bg-white px-4 py-3 text-sm focus:outline-none ${
+                  errors.message ? 'border-ink' : 'border-border focus:border-ink'
                 }`}
               />
               {errors.message && (
-                <p id="brief-message-error" className="text-xs text-[#991b1b] mt-1">
+                <p id="brief-message-error" className="text-xs text-ink mt-1">
                   {errors.message}
                 </p>
               )}
             </div>
 
-            <p className="text-xs text-[#5e5855] leading-relaxed">
+            <p className="text-xs text-muted leading-relaxed">
               Handled under our{' '}
-              <Link href="/privacy" className="underline text-[#0f766e] font-medium">
+              <Link href="/privacy" className="underline text-ink font-medium">
                 Privacy Policy
               </Link>
               ,{' '}
-              <Link href="/terms" className="underline text-[#0f766e] font-medium">
+              <Link href="/terms" className="underline text-ink font-medium">
                 Terms
               </Link>
               , and{' '}
-              <Link href="/refund-policy" className="underline text-[#0f766e] font-medium">
+              <Link href="/refund-policy" className="underline text-ink font-medium">
                 Milestone and Refund Policy
               </Link>
               .
@@ -455,34 +455,34 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
               type="submit"
               disabled={submitting}
               aria-busy={submitting}
-              className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#0f766e] text-white text-sm font-medium hover:bg-[#115e59] disabled:opacity-60 cursor-pointer disabled:cursor-wait"
+              className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-ink text-white text-sm font-medium hover:bg-ink disabled:opacity-60 cursor-pointer disabled:cursor-wait"
             >
-              <span>{submitting ? 'Submitting brief...' : 'Submit scoping brief'}</span>
+              <span>{submitting ? 'Preparing brief...' : 'Prepare scoping brief'}</span>
               <CollinsArrow direction="right" className="w-4 h-4" />
             </button>
           </form>
         )}
       </div>
 
-      <div id="audit" className="p-6 sm:p-8 rounded-2xl bg-white border border-[#e3e3dc]">
-        <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
+      <div id="audit" className="p-6 sm:p-8 rounded-2xl bg-white border border-border">
+        <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink">
           Free teardown
         </p>
-        <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-[#140700] mt-2">
+        <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-ink mt-2">
           Free site and brand audit
         </h2>
-        <p className="text-sm text-[#5e5855] mt-2">
-          Share your URL for a written review covering load speed and mobile conversion within 48 hours.
+        <p className="text-sm text-muted mt-2">
+          Validate your public URL below and send it via WhatsApp for a site and brand review.
         </p>
 
         {auditResult ? (
-          <div aria-live="polite" className="mt-5 p-5 rounded-xl bg-[#f8f8f7] border border-[#d0d0c8] space-y-3">
-            <p className="text-xs font-medium text-[#0f766e]">
+          <div aria-live="polite" className="mt-5 p-5 rounded-xl bg-white border border-border space-y-3">
+            <p className="text-xs font-medium text-ink">
               {auditResult.delivered
                 ? `Audit delivered · Reference ${auditResult.refId}`
                 : `Audit prepared · Reference ${auditResult.refId}`}
             </p>
-            <p className="text-sm font-medium text-[#140700]">
+            <p className="text-sm font-medium text-ink">
               Prepared for <strong>{auditResult.url}</strong> ({auditFocus}).
             </p>
             <div className="flex flex-wrap items-center gap-3">
@@ -493,7 +493,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackStudioEvent('wa_click', { source: 'audit' })}
-                className="collins-btn inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-[#0f766e] text-white text-xs font-medium hover:bg-[#115e59]"
+                className="collins-btn inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-full bg-ink text-white text-xs font-medium hover:bg-ink"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 <span>Send audit request on WhatsApp</span>
@@ -504,7 +504,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                   setAuditResult(null);
                   setAuditUrl('');
                 }}
-                className="px-4 py-2 min-h-[44px] rounded-full border border-[#d0d0c8] text-xs font-medium text-[#140700] cursor-pointer"
+                className="px-4 py-2 min-h-[44px] rounded-full border border-border text-xs font-medium text-ink cursor-pointer"
               >
                 Audit another URL
               </button>
@@ -513,7 +513,7 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
         ) : (
           <form onSubmit={handleAuditSubmit} noValidate className="mt-5 grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-end">
             <div className="sm:col-span-5">
-              <label htmlFor="audit-url" className="block text-xs font-medium text-[#140700] mb-1.5">
+              <label htmlFor="audit-url" className="block text-xs font-medium text-ink mb-1.5">
                 Website URL *
               </label>
               <input
@@ -527,21 +527,21 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                 aria-invalid={Boolean(auditError)}
                 aria-describedby={auditError ? 'audit-url-error' : undefined}
                 placeholder="https://company.com.na"
-                className={`w-full min-h-[44px] rounded-xl border bg-[#f8f8f7] px-4 py-2.5 text-sm focus:outline-none ${
-                  auditError ? 'border-[#991b1b]' : 'border-[#d0d0c8] focus:border-[#140700]'
+                className={`w-full min-h-[44px] rounded-xl border bg-white px-4 py-2.5 text-sm focus:outline-none ${
+                  auditError ? 'border-ink' : 'border-border focus:border-ink'
                 }`}
               />
             </div>
 
             <div className="sm:col-span-4">
-              <label htmlFor="audit-focus" className="block text-xs font-medium text-[#140700] mb-1.5">
+              <label htmlFor="audit-focus" className="block text-xs font-medium text-ink mb-1.5">
                 Primary focus
               </label>
               <select
                 id="audit-focus"
                 value={auditFocus}
                 onChange={(e) => setAuditFocus(e.target.value)}
-                className="w-full min-h-[44px] rounded-xl border border-[#d0d0c8] bg-[#f8f8f7] px-4 py-2.5 text-sm focus:outline-none focus:border-[#140700]"
+                className="w-full min-h-[44px] rounded-xl border border-border bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-ink"
               >
                 <option>Conversion and Mobile UX</option>
                 <option>Brand Clarity and Messaging</option>
@@ -555,14 +555,14 @@ export const ContactBriefForm: React.FC<ContactBriefFormProps> = ({
                 type="submit"
                 disabled={auditSubmitting}
                 aria-busy={auditSubmitting}
-                className="w-full min-h-[44px] px-5 py-2.5 rounded-full bg-[#140700] text-white text-xs font-medium hover:bg-[#0f766e] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                className="w-full min-h-[44px] px-5 py-2.5 rounded-full bg-ink text-white text-xs font-medium hover:bg-ink transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait"
               >
-                {auditSubmitting ? 'Submitting...' : 'Request audit'}
+                {auditSubmitting ? 'Preparing...' : 'Prepare audit'}
               </button>
             </div>
 
             {auditError && (
-              <p id="audit-url-error" role="alert" className="sm:col-span-12 text-xs text-[#991b1b]">
+              <p id="audit-url-error" role="alert" className="sm:col-span-12 text-xs text-ink">
                 {auditError}
               </p>
             )}

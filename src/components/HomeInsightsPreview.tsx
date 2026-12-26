@@ -41,13 +41,12 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
-          style={{ backgroundColor: currentStory.bannerBg }}
-          className="max-w-[1244px] mx-auto rounded-[18px] overflow-hidden text-[#f8f8f7] transition-colors duration-700 ease-[var(--view-transition-easing)]"
+          className="max-w-[1244px] mx-auto border-t border-white/15 pt-14 sm:pt-16 text-white"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch lg:min-h-[560px]">
-            <div className="lg:col-span-5 p-8 sm:p-10 md:p-14 flex flex-col justify-between">
+          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch gap-8 lg:gap-12">
+            <div className="lg:col-span-5 flex flex-col justify-between">
               <div>
-                <p className="text-sm sm:text-base font-light text-white/85">
+                <p className="text-sm sm:text-base font-light text-muted-on-ink">
                   Insights
                 </p>
                 <h2 className="font-editorial text-[30px] sm:text-[34px] md:text-[38px] leading-[1.06] tracking-[-0.025em] font-normal text-white mt-2">
@@ -62,10 +61,10 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
                     exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                     transition={{ duration: reducedMotion ? 0.15 : 0.36, ease: STUDIO_EASE }}
                   >
-                    <p className="text-base sm:text-lg font-light text-white mt-5 leading-snug">
+                    <p className="text-base sm:text-lg font-light text-white mt-6 leading-snug">
                       {currentStory.title}
                     </p>
-                    <p className="text-sm font-light text-white/85 mt-2.5 leading-relaxed max-w-sm">
+                    <p className="text-sm font-light text-muted-on-ink mt-2.5 leading-relaxed max-w-sm">
                       {currentStory.excerpt}
                     </p>
                   </motion.div>
@@ -74,13 +73,13 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
                 <div className="mt-7 flex flex-wrap items-center gap-5">
                   <Link
                     href={`/insights/${currentStory.slug}`}
-                    className="collins-btn px-6 py-2.5 min-h-[44px] inline-flex items-center rounded-full bg-[#f8f8f7] text-[#140700] text-[13px] font-normal hover:bg-white"
+                    className="collins-btn px-6 py-2.5 min-h-[44px] inline-flex items-center rounded-full bg-white text-ink text-[13px] font-medium"
                   >
                     Read note
                   </Link>
                   <Link
                     href="/insights"
-                    className="group inline-flex items-center gap-2 text-[13px] font-light text-white/90 hover:text-white transition-colors min-h-[44px]"
+                    className="group inline-flex items-center gap-2 text-[13px] font-light text-white hover:text-muted-on-ink transition-colors min-h-[44px]"
                   >
                     <span>All insights</span>
                     <CollinsArrow direction="right" className="w-3.5 h-3.5" />
@@ -88,7 +87,7 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
                 </div>
               </div>
 
-              <div className="pt-10 mt-8 flex items-center justify-between gap-4">
+              <div className="pt-10 mt-8 flex items-center justify-between gap-4 border-t border-white/15">
                 <div
                   role="tablist"
                   aria-label="Featured insights slides"
@@ -106,7 +105,7 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
                         onClick={() => setActiveSlide(idx)}
                         className="py-3 flex-1 cursor-pointer group"
                       >
-                        <span className="relative block h-[2px] w-full rounded-full overflow-hidden bg-white/25 group-hover:bg-white/45 transition-colors">
+                        <span className="relative block h-[2px] w-full overflow-hidden bg-white/20 group-hover:bg-white/40 transition-colors">
                           {isActive && (
                             <motion.span
                               key={`fill-${story.slug}-${paused ? 'paused' : 'run'}`}
@@ -116,7 +115,7 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
                                 duration: reducedMotion || paused ? 0 : SLIDE_INTERVAL_MS / 1000,
                                 ease: 'linear',
                               }}
-                              className="absolute inset-0 origin-left bg-white rounded-full"
+                              className="absolute inset-0 origin-left bg-white"
                             />
                           )}
                         </span>
@@ -132,7 +131,7 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
                     onClick={() =>
                       setActiveSlide(getNextSlideIndex(activeSlide, stories.length, 'prev'))
                     }
-                    className="w-10 h-10 rounded-full inline-flex items-center justify-center text-white/85 hover:bg-white/15 transition-colors cursor-pointer"
+                    className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full border border-white/25 inline-flex items-center justify-center text-white hover:bg-white hover:text-ink transition-colors cursor-pointer"
                   >
                     <CollinsArrow direction="left" className="w-3.5 h-3.5" />
                   </button>
@@ -142,7 +141,7 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
                     onClick={() =>
                       setActiveSlide(getNextSlideIndex(activeSlide, stories.length, 'next'))
                     }
-                    className="w-10 h-10 rounded-full inline-flex items-center justify-center text-white/85 hover:bg-white/15 transition-colors cursor-pointer"
+                    className="w-11 h-11 min-h-[44px] min-w-[44px] rounded-full border border-white/25 inline-flex items-center justify-center text-white hover:bg-white hover:text-ink transition-colors cursor-pointer"
                   >
                     <CollinsArrow direction="right" className="w-3.5 h-3.5" />
                   </button>
@@ -150,11 +149,11 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
               </div>
             </div>
 
-            <div className="lg:col-span-7 p-4 sm:p-6 lg:p-7 flex">
+            <div className="lg:col-span-7 flex">
               <Link
                 href={`/insights/${currentStory.slug}`}
                 aria-label={`Read note: ${currentStory.title}`}
-                className="group relative w-full aspect-[4/3] lg:aspect-auto lg:min-h-full rounded-[14px] overflow-hidden bg-[#140700]/20 focus-visible:outline-2 focus-visible:outline-white"
+                className="group relative w-full aspect-[16/10] overflow-hidden bg-ink border border-white/15 focus-visible:outline-2 focus-visible:outline-white"
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -167,7 +166,7 @@ export const HomeInsightsPreview: React.FC<HomeInsightsPreviewProps> = ({ storie
                   >
                     <StoryArtwork
                       story={currentStory}
-                      className="w-full h-full group-hover:scale-[1.02] transition-transform duration-700 ease-[var(--view-transition-easing)]"
+                      className="w-full h-full group-hover:scale-[1.02] transition-transform duration-700 ease-[var(--ease-studio)]"
                     />
                   </motion.div>
                 </AnimatePresence>

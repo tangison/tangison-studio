@@ -19,22 +19,22 @@ export default function GlobalError({
 
   return (
     <html
-      lang="en"
+      lang="en-NA"
       className={`${radley.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="font-sans font-light min-h-screen bg-[#f8f8f7] text-[#140700] antialiased flex items-center px-6 py-20">
+      <body className="font-sans font-light min-h-screen bg-white text-ink antialiased flex items-center px-6 py-20">
         <div className="max-w-[720px] mx-auto w-full space-y-5">
-          <p className="text-sm font-light text-[#5e5855]">
+          <p className="text-sm font-light text-muted">
             HTTP 500 · Application Error
           </p>
           <h1 className="font-editorial text-4xl sm:text-5xl font-normal tracking-[-0.02em]">
             The studio interface ran into an unexpected fault.
           </h1>
-          <p className="text-sm sm:text-base text-[#5e5855] leading-relaxed">
+          <p className="text-sm sm:text-base text-muted leading-relaxed">
             Reload this page or message our Windhoek desk directly at{' '}
             <a
               href={`mailto:${TANGISON_CONTACT.email}`}
-              className="underline text-[#0f766e] font-medium"
+              className="underline text-ink font-medium"
             >
               {TANGISON_CONTACT.email}
             </a>
@@ -44,19 +44,19 @@ export default function GlobalError({
             <button
               type="button"
               onClick={reset}
-              className="px-6 py-3 min-h-[44px] rounded-full bg-[#0f766e] text-white text-xs font-medium hover:bg-[#115e59] cursor-pointer"
+              className="px-6 py-3 min-h-[44px] rounded-full bg-ink text-white text-xs font-medium hover:bg-ink cursor-pointer"
             >
               Reload application
             </button>
             <Link
               href="/"
-              className="px-5 py-3 min-h-[44px] inline-flex items-center rounded-full border border-[#d0d0c8] bg-white text-xs font-medium text-[#140700] hover:border-[#140700]"
+              className="px-5 py-3 min-h-[44px] inline-flex items-center rounded-full border border-border bg-white text-xs font-medium text-ink hover:border-ink"
             >
               Back to home
             </Link>
             <Link
               href="/contact"
-              className="px-5 py-3 min-h-[44px] inline-flex items-center rounded-full border border-[#0f766e]/50 text-xs font-medium text-[#0f766e]"
+              className="px-5 py-3 min-h-[44px] inline-flex items-center rounded-full border border-ink/50 text-xs font-medium text-ink"
             >
               Contact support
             </Link>

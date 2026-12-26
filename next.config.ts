@@ -5,7 +5,8 @@ const CONTENT_SECURITY_POLICY = [
   "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: https://images.unsplash.com https:",
+  "img-src 'self' data: https:",
+  "media-src 'self'",
   "connect-src 'self' https://va.vercel-scripts.com https://vitals.vercel-insights.com",
   "frame-ancestors 'self'",
   "base-uri 'self'",
@@ -21,7 +22,8 @@ const DEV_CONTENT_SECURITY_POLICY = [
   "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: https://images.unsplash.com https:",
+  "img-src 'self' data: https:",
+  "media-src 'self'",
   "connect-src 'self' ws: wss: https://va.vercel-scripts.com https://vitals.vercel-insights.com",
   "base-uri 'self'",
   "form-action 'self' https://wa.me mailto:",
@@ -41,6 +43,8 @@ const SECURITY_HEADERS = isDev
       { key: 'X-Content-Type-Options', value: 'nosniff' },
       { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
       { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+      { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
+      { key: 'Cross-Origin-Resource-Policy', value: 'same-origin' },
       { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
     ];
 
@@ -57,17 +61,14 @@ const allowedDevHosts = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   allowedDevOrigins: allowedDevHosts,
+  experimental: {
+    reactDebugChannel: false,
+  },
   images: {
     unoptimized: true,
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1280, 1440],
     imageSizes: [64, 128, 160, 256, 384, 480],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-    ],
   },
   async rewrites() {
     return [
@@ -119,6 +120,12 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        source: '/media/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
         source: '/work/(.*)',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
@@ -128,6 +135,13 @@ const nextConfig: NextConfig = {
         source: '/og-cover.jpg',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+        ],
+      },
+      {
+        source: '/og/(.*)',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' },
+          { key: 'Cross-Origin-Resource-Policy', value: 'cross-origin' },
         ],
       },
       {

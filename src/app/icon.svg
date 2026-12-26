@@ -2,7 +2,7 @@
   <style>
     .tangison-mark { fill: #000000; }
     @media (prefers-color-scheme: dark) {
-      .tangison-mark { fill: #f8f8f7; }
+      .tangison-mark { fill: #FFFFFF; }
     }
   </style>
   <g transform="translate(15.925, 2) scale(0.093458)">

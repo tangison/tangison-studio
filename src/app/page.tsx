@@ -13,8 +13,10 @@ import { HomeHeroSection } from '@/components/HomeHeroSection';
 import { HomeInsightsPreview } from '@/components/HomeInsightsPreview';
 import { JsonLd } from '@/components/JsonLd';
 import { MotionReveal, MotionStagger, MotionStaggerItem } from '@/components/MotionReveal';
+import { ScrollStaffRail } from '@/components/ScrollStaffRail';
 import {
-  SHOWREEL_CHAPTERS,
+  HERO_FILM,
+  LEADERSHIP_PROFILES,
   SITE_URL,
   STUDIO_FAQS,
   TRUSTED_CLIENTS,
@@ -28,7 +30,7 @@ import {
 export const metadata = buildPageMetadata({
   title: 'The Tangison Studio: Brand Systems, Platforms & AI',
   description:
-    'Design and web engineering built in Windhoek under written fixed fees. Official joint venture of Tangison Technologies and Oryx Institute.',
+    'Commercial web and brand practice of Tangison Technologies CC (CC/2026/10147) in Windhoek, collaborating with Oryx Institute on applied training.',
   path: '/',
 });
 
@@ -36,17 +38,17 @@ const STUDIO_STEPS = [
   {
     step: '01',
     title: 'Scope under fixed fees',
-    body: 'Agree on deliverables, technical stack, and Namibian Dollar milestones in writing before work starts.',
+    body: 'Deliverables, stack, and Namibian Dollar milestones agreed in writing.',
   },
   {
     step: '02',
     title: 'Build in weekly sprints',
-    body: 'Senior designers and TypeScript engineers work directly with your team over weekly review links and WhatsApp.',
+    body: 'Direct contact with engineers via weekly review links and WhatsApp.',
   },
   {
     step: '03',
-    title: 'Transfer full source ownership',
-    body: 'Launch on hardened infrastructure and receive every Figma token, SVG mark, domain record, and Git repo.',
+    title: 'Transfer full ownership',
+    body: 'Production handoff with design tokens, SVG marks, DNS, and Git repo.',
   },
 ];
 
@@ -62,9 +64,9 @@ export default function HomePage() {
             path: '/',
             name: 'The Tangison Studio: Brand Systems, Platforms & AI',
             description:
-              'Design and web engineering built in Windhoek under written fixed fees. Official joint venture of Tangison Technologies and Oryx Institute.',
+              'Commercial web and brand practice of Tangison Technologies CC (CC/2026/10147) in Windhoek, collaborating with Oryx Institute on applied training.',
             mainEntity: { '@id': `${SITE_URL}/#organization` },
-            dateModified: '2026-12-17',
+            dateModified: '2026-12-25',
           }),
           buildHowToJsonLd({
             path: '/',
@@ -80,21 +82,20 @@ export default function HomePage() {
         ])}
       />
 
-      {/* 1. Hero: Radley thin display headline, compact client strip, and expanding showreel */}
       <ComponentErrorBoundary sectionLabel="studio hero">
         <HomeHeroSection
-          chapters={SHOWREEL_CHAPTERS}
+          film={HERO_FILM}
           headerContent={
-            <h1 className="font-editorial text-[clamp(44px,5.2vw,74px)] leading-[1.0] tracking-[-0.02em] font-normal text-[#140700] max-w-4xl">
+            <h1 className="font-editorial text-[clamp(44px,5.2vw,74px)] leading-[1.0] tracking-[-0.02em] font-normal text-ink max-w-4xl">
               Brand systems that ship.
             </h1>
           }
           clientsContent={
-            <div className="w-full max-w-[660px]">
-              <p className="text-[12px] sm:text-[13px] font-light text-[#5e5855] mb-5">
-                Clients and launches 2025 to 2026
+            <div className="w-full max-w-[780px]">
+              <p className="text-[12px] sm:text-[13px] font-light text-muted mb-5">
+                Selected clients
               </p>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 sm:gap-y-5 gap-x-5 sm:gap-x-7 items-center">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-y-4 sm:gap-y-5 gap-x-5 sm:gap-x-7 items-center">
                 {TRUSTED_CLIENTS.map((client) => (
                   <a
                     key={client.id}
@@ -103,44 +104,51 @@ export default function HomePage() {
                     rel="noopener noreferrer"
                     aria-label={`${client.name} (${client.sector})`}
                     title={client.name}
-                    className="group flex items-center justify-center py-1 min-h-[40px]"
+                    className="group flex items-center justify-center py-1 min-h-[44px]"
                   >
                     <ClientLogoMark client={client} />
                   </a>
                 ))}
+              </div>
+              <div className="mt-5">
+                <Link
+                  href="/case-studies"
+                  className="inline-flex items-center gap-1.5 text-xs font-light text-muted hover:text-ink underline underline-offset-4 transition-colors py-1"
+                >
+                  <span>View case studies</span>
+                  <CollinsArrow direction="right" className="w-3 h-3" />
+                </Link>
               </div>
             </div>
           }
         />
       </ComponentErrorBoundary>
 
-      {/* 2. Capabilities Preview (COLLINS Programs layout) */}
       <ComponentErrorBoundary sectionLabel="capabilities preview">
         <HomeCapabilitiesPreview programs={featuredPrograms} />
       </ComponentErrorBoundary>
 
-      {/* 3 & 4. Dark Band: Case Studies shelf, minimalist 3-stage delivery row, and Insights color split */}
-      <div data-surface="dark-band" className="bg-[#140700] text-[#f8f8f7]">
+      <div data-surface="dark-band" className="bg-ink text-white">
         <ComponentErrorBoundary sectionLabel="client case studies">
           <HomeCasesCarousel studies={CASE_STUDIES} />
         </ComponentErrorBoundary>
 
         <section className="px-5 sm:px-8 md:px-14 lg:px-[98px] pb-16 sm:pb-24">
-          <div className="max-w-[1244px] mx-auto border-t border-white/12 pt-14 sm:pt-16">
+          <div className="max-w-[1244px] mx-auto border-t border-white/15 pt-14 sm:pt-16">
             <MotionReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 sm:mb-12">
               <div className="max-w-md">
-                <p className="text-sm sm:text-base font-light text-[#f8f8f7]/75">
-                  Delivery process
+                <p className="text-sm font-light text-muted-on-ink">
+                  Process
                 </p>
                 <h2 className="font-editorial text-[28px] sm:text-[34px] leading-[1.06] tracking-[-0.025em] font-normal text-white mt-2">
-                  Three clear stages from fixed-fee discovery to handoff.
+                  Three stages to handoff.
                 </h2>
               </div>
               <Link
                 href="/contact"
-                className="collins-btn self-start md:self-auto inline-flex items-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full bg-[#f8f8f7] text-[#140700] text-[13px] font-normal hover:bg-[#0f766e] hover:text-white"
+                className="collins-btn self-start md:self-auto inline-flex items-center gap-2 px-6 py-2.5 min-h-[44px] rounded-full bg-white text-ink text-[13px] font-medium"
               >
-                <span>Start a project brief</span>
+                <span>Start a brief</span>
                 <CollinsArrow direction="right" className="w-3.5 h-3.5" />
               </Link>
             </MotionReveal>
@@ -150,13 +158,13 @@ export default function HomePage() {
                 <MotionStaggerItem key={item.step}>
                   <div
                     id={`delivery-step-${idx + 1}`}
-                    className="scroll-mt-24 pt-5 border-t border-white/15 space-y-2.5"
+                    className="scroll-mt-24 pt-5 border-t border-white/15 space-y-2"
                   >
-                    <p className="font-mono text-xs text-[#5eead4] tabular-nums">{item.step}</p>
+                    <p className="font-mono text-xs text-muted-on-ink tabular-nums">{item.step}</p>
                     <h3 className="font-editorial text-xl sm:text-2xl font-normal text-white">
                       {item.title}
                     </h3>
-                    <p className="text-sm font-light text-white/75 leading-relaxed">{item.body}</p>
+                    <p className="text-sm font-light text-muted-on-ink leading-relaxed">{item.body}</p>
                   </div>
                 </MotionStaggerItem>
               ))}
@@ -169,25 +177,31 @@ export default function HomePage() {
         </ComponentErrorBoundary>
       </div>
 
-      {/* 5. Quiet FAQ & Scoping Closing Band before Monumental Dark Footer */}
-      <section className="bg-[#f8f8f7] text-[#140700] py-16 sm:py-24 px-5 sm:px-8 md:px-14 lg:px-[98px]">
+      <ScrollStaffRail
+        profiles={LEADERSHIP_PROFILES}
+        variant="light"
+        eyebrow="Team"
+        heading="Built by principals."
+      />
+
+      <section className="bg-surface-soft text-ink py-16 sm:py-24 px-5 sm:px-8 md:px-14 lg:px-[98px] border-t border-border">
         <div className="max-w-[1244px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <MotionReveal className="lg:col-span-4 space-y-4">
-            <p className="text-sm font-light text-[#5e5855]">
-              Common questions
+            <p className="text-sm font-light text-muted">
+              FAQ
             </p>
-            <h2 className="font-editorial text-[30px] sm:text-[36px] leading-[1.06] tracking-[-0.025em] font-normal text-[#140700]">
+            <h2 className="font-editorial text-[30px] sm:text-[36px] leading-[1.06] tracking-[-0.025em] font-normal text-ink">
               Before you write a brief.
             </h2>
-            <p className="text-sm font-light text-[#5e5855] leading-relaxed">
-              Straight answers on fixed-fee tiers, turnaround schedules, and full repository ownership.
+            <p className="text-sm font-light text-muted leading-relaxed">
+              Fixed-fee brackets, timelines, and full repository ownership.
             </p>
-            <div className="pt-2 flex flex-wrap items-center gap-4">
+            <div className="pt-2">
               <Link
                 href="/faq"
-                className="group inline-flex items-center gap-2 text-sm font-light text-[#0f766e] hover:text-[#115e59] py-2 min-h-[44px]"
+                className="group inline-flex items-center gap-2 text-sm font-light text-ink hover:text-muted py-2 min-h-[44px]"
               >
-                <span>Browse all studio FAQs</span>
+                <span>All FAQs</span>
                 <CollinsArrow direction="right" className="w-4 h-4" />
               </Link>
             </div>

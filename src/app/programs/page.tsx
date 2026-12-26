@@ -21,10 +21,14 @@ import {
 } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
-  title: 'Capabilities & Pricing | The Tangison Studio',
+  title: 'Solutions & Pricing | The Tangison Studio',
   description:
-    'Eleven modular capabilities spanning brand identity, web software, and private AI. Starting brackets from N$ 2,200 in Windhoek, Namibia.',
+    'Eleven modular solutions spanning brand identity, web software, and private AI. Starting brackets from N$ 2,200 in Windhoek, Namibia.',
   path: '/programs',
+  imageUrl: '/og/programs.jpg',
+  imageWidth: 1200,
+  imageHeight: 630,
+  imageAlt: 'Modular brand systems, web engineering, and private AI solutions from The Tangison Studio.',
 });
 
 export default async function ProgramsPage({
@@ -36,92 +40,95 @@ export default async function ProgramsPage({
   const initialQuery = typeof resolved.q === 'string' ? resolved.q : '';
 
   return (
-    <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
+    <section
+      data-surface="dark-band"
+      className="bg-ink text-white pt-28 pb-20 sm:pt-32 sm:pb-24 md:pt-40 md:pb-28 px-5 sm:px-8 md:px-12 min-h-[85vh]"
+    >
       <JsonLd
         data={buildSchemaGraphJsonLd([
           buildProgramsCollectionJsonLd(SITE_URL, STUDIO_NAME),
           buildBreadcrumbJsonLd([
             { name: 'Home', path: '/' },
-            { name: 'Capabilities', path: '/programs' },
+            { name: 'Solutions', path: '/programs' },
           ]),
           buildProgramsFaqJsonLd(),
         ])}
       />
 
       <div className="max-w-[1160px] mx-auto">
-        <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#5e5855] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#140700] underline underline-offset-4">
+        <nav aria-label="Breadcrumb" className="mb-8 text-xs text-muted-on-ink flex items-center gap-2">
+          <Link href="/" className="hover:text-white underline underline-offset-4">
             Home
           </Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="text-[#140700] font-medium">
-            Capabilities
+          <span aria-current="page" className="text-white font-medium">
+            Solutions
           </span>
         </nav>
 
-        <div className="max-w-2xl pb-8 border-b border-[#d0d0c8]">
-          <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.05] tracking-[-0.03em] font-normal">
-            Eleven ways we build brands and software.
+        <div className="max-w-3xl pb-6">
+          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.025em] font-normal text-white">
+            Solutions
           </h1>
-          <p className="text-base text-[#5e5855] mt-4 leading-relaxed">
-            Modular sprints built in Windhoek for local businesses and regional institutions under written fees and full source handoff.
+          <p className="text-base sm:text-lg font-light text-muted-on-ink mt-4 leading-relaxed">
+            Eleven modular practices spanning brand systems, web engineering, and private AI under written fees.
           </p>
         </div>
 
-        <ComponentErrorBoundary sectionLabel="capabilities filter">
+        <ComponentErrorBoundary sectionLabel="solutions filter">
           <ProgramsSearchList programs={PROGRAMS} initialQuery={initialQuery} />
         </ComponentErrorBoundary>
 
-        <section aria-labelledby="pricing-heading" className="mt-16 sm:mt-20 pt-12 border-t border-[#d0d0c8]">
+        <section aria-labelledby="pricing-heading" className="mt-20 sm:mt-24 pt-14 border-t border-white/15">
           <div className="max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
+            <p className="text-xs font-mono uppercase tracking-[0.12em] text-muted-on-ink">
               Investment brackets
             </p>
             <h2
               id="pricing-heading"
-              className="font-editorial text-2xl sm:text-4xl font-normal tracking-[-0.025em] mt-2"
+              className="font-editorial text-2xl sm:text-4xl font-normal tracking-[-0.025em] mt-2 text-white"
             >
-              Clear starting tiers before we talk.
+              Clear starting tiers.
             </h2>
-            <p className="text-sm sm:text-base text-[#5e5855] mt-3 leading-relaxed">
-              Figures below are indicative starting points in Namibian Dollars for scoping orientation. Exact fixed fees and milestones are confirmed in writing after discovery.
+            <p className="text-sm sm:text-base font-light text-muted-on-ink mt-3 leading-relaxed">
+              Indicative Namibian Dollar starting points. Exact fixed fees are confirmed in writing after discovery.
             </p>
           </div>
 
-          <div className="mt-8">
+          <div className="mt-10">
             <ComponentErrorBoundary sectionLabel="pricing tiers">
-              <PricingTiersGrid tiers={PRICING_TIERS} compact />
+              <PricingTiersGrid tiers={PRICING_TIERS} compact variant="ink" />
             </ComponentErrorBoundary>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-wrap items-center gap-6">
             <Link
               href="/contact"
-              className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#0f766e] text-white text-sm font-medium hover:bg-[#115e59]"
+              className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-white text-ink text-sm font-medium"
             >
               <span>Scope your project</span>
               <CollinsArrow direction="right" className="w-4 h-4" />
             </Link>
             <Link
               href="/terms"
-              className="text-sm font-medium text-[#5e5855] underline underline-offset-4 hover:text-[#140700] py-2"
+              className="text-sm font-light text-muted-on-ink underline underline-offset-4 hover:text-white py-2"
             >
-              Read scoping and milestone terms
+              Scoping and milestone terms
             </Link>
           </div>
         </section>
 
-        <section aria-labelledby="faq-heading" className="mt-16 sm:mt-20 pt-12 border-t border-[#d0d0c8]">
-          <h2 id="faq-heading" className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.025em]">
+        <section aria-labelledby="faq-heading" className="mt-20 sm:mt-24 pt-14 border-t border-white/15">
+          <h2 id="faq-heading" className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.025em] text-white">
             Frequently asked questions
           </h2>
-          <dl className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+          <dl className="mt-8 grid grid-cols-1 md:grid-cols-2 border-t border-white/15">
             {PROGRAM_FAQS.map((item) => (
-              <div key={item.question} className="p-6 rounded-2xl bg-white border border-[#e3e3dc]">
-                <dt className="font-editorial text-lg font-normal text-[#140700]">
+              <div key={item.question} className="py-6 md:pr-8 border-b border-white/15">
+                <dt className="font-editorial text-lg font-normal text-white">
                   {item.question}
                 </dt>
-                <dd className="text-sm text-[#5e5855] mt-2.5 leading-relaxed">{item.answer}</dd>
+                <dd className="text-sm font-light text-muted-on-ink mt-2 leading-relaxed">{item.answer}</dd>
               </div>
             ))}
           </dl>

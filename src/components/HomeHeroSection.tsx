@@ -2,14 +2,14 @@
 
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import type { ShowreelChapter } from '@/lib/site';
+import type { HeroFilmAsset } from '@/lib/site';
 import { HeroShowcase } from './HeroShowcase';
 import { STUDIO_EASE } from './MotionReveal';
 
 interface HomeHeroSectionProps {
   headerContent: React.ReactNode;
   clientsContent: React.ReactNode;
-  chapters: ShowreelChapter[];
+  film: HeroFilmAsset;
 }
 
 const SPRING_CONFIG = {
@@ -21,7 +21,7 @@ const SPRING_CONFIG = {
 export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
   headerContent,
   clientsContent,
-  chapters,
+  film,
 }) => {
   const heroRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
@@ -33,20 +33,14 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
 
   const smoothProgress = useSpring(scrollYProgress, SPRING_CONFIG);
 
-  // Expand cleanly from COLLINS inset card (9% horizontal inset + 18px radius) to 100% full-bleed
-  // without shrinking element height and creating a phantom blank gap underneath.
-  const showcaseScale = useTransform(smoothProgress, [0, 0.38], [0.97, 1]);
-  const showcaseClipPath = useTransform(
-    smoothProgress,
-    [0, 0.38],
-    ['inset(0px 9% 0px 9% round 18px)', 'inset(0px 0% 0px 0% round 0px)']
-  );
+  const showcaseScale = useTransform(smoothProgress, [0, 0.38], [0.88, 1]);
+  const showcaseRadius = useTransform(smoothProgress, [0, 0.38], [18, 0]);
 
   return (
     <section
       ref={heroRef}
       data-testid="home-hero-section"
-      className="bg-[#f8f8f7] text-[#140700] pt-24 sm:pt-28 lg:pt-[124px] pb-4 sm:pb-8 overflow-x-clip"
+      className="bg-white text-ink pt-24 sm:pt-28 lg:pt-[124px] pb-4 sm:pb-8 overflow-x-clip"
     >
       <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-14 lg:px-[98px] flex flex-col items-center text-center">
         <motion.div
@@ -66,7 +60,7 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
             delay: reducedMotion ? 0 : 0.12,
             ease: STUDIO_EASE,
           }}
-          className="mt-14 sm:mt-20 lg:mt-[96px] w-full flex flex-col items-center"
+          className="mt-12 sm:mt-16 lg:mt-[84px] w-full flex flex-col items-center"
         >
           {clientsContent}
         </motion.div>
@@ -80,13 +74,13 @@ export const HomeHeroSection: React.FC<HomeHeroSectionProps> = ({
               ? undefined
               : {
                   scale: showcaseScale,
-                  clipPath: showcaseClipPath,
-                  willChange: 'transform, clip-path',
+                  borderRadius: showcaseRadius,
+                  willChange: 'transform, border-radius',
                 }
           }
-          className="w-full origin-top"
+          className="w-full origin-top overflow-hidden"
         >
-          <HeroShowcase chapters={chapters} />
+          <HeroShowcase film={film} />
         </motion.div>
       </div>
     </section>

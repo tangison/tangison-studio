@@ -13,7 +13,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, defaultOpenId
   const [openId, setOpenId] = useState<string | null>(defaultOpenId ?? items[0]?.id ?? null);
 
   return (
-    <div className="divide-y divide-[#d0d0c8] border-t border-b border-[#d0d0c8]">
+    <div className="divide-y divide-border border-t border-b border-border">
       {items.map((item) => {
         const isOpen = openId === item.id;
         const panelId = `faq-panel-${item.id}`;
@@ -29,12 +29,12 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, defaultOpenId
               onClick={() => setOpenId(isOpen ? null : item.id)}
               className="w-full py-4 sm:py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
-              <span className="font-editorial text-lg sm:text-xl font-normal text-[#140700] group-hover:text-[#0f766e] transition-colors duration-200 ease-[var(--ease-out)]">
+              <span className="font-editorial text-lg sm:text-xl font-normal text-ink group-hover:text-ink transition-colors duration-200 ease-[var(--ease-out)]">
                 {item.question}
               </span>
               <ChevronDown
-                className={`w-5 h-5 text-[#5e5855] shrink-0 transition-transform duration-200 ease-[var(--ease-out)] ${
-                  isOpen ? 'rotate-180 text-[#0f766e]' : ''
+                className={`w-5 h-5 text-muted shrink-0 transition-transform duration-200 ease-[var(--ease-out)] ${
+                  isOpen ? 'rotate-180 text-ink' : ''
                 }`}
                 aria-hidden="true"
               />
@@ -49,7 +49,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({ items, defaultOpenId
               }`}
             >
               <div className="overflow-hidden">
-                <div className="pb-5 pr-6 text-sm sm:text-base font-light text-[#5e5855] leading-relaxed">
+                <div className="pb-5 pr-6 text-sm sm:text-base font-light text-muted leading-relaxed">
                   {item.answer}
                 </div>
               </div>

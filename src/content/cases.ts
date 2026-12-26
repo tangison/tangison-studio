@@ -1,4 +1,5 @@
 import { SITE_URL } from '@/lib/site';
+import { getEditorialPlateForSlug } from '@/lib/editorialImagery';
 
 export type CaseStudyDiscipline =
   | 'All'
@@ -43,6 +44,39 @@ const WITHHELD_OUTCOME = 'Withheld — reference on file';
 
 export const CASE_STUDIES: CaseStudyItem[] = [
   {
+    slug: 'truly-tours-namibia',
+    client: 'Truly Tours Namibia CC',
+    title: 'Truly Tours Namibia',
+    year: '2026',
+    updatedAt: '2026-12-17',
+    discipline: 'Digital Platform',
+    services: ['Build the Identity', 'Launch the Platform', 'Safari Route & Reservation UX'],
+    liveUrl: 'https://trulytoursnamibia.com',
+    imageUrl: '/images/clients-retouched/truly-tours-namibia.webp',
+    imageWidth: 717,
+    imageHeight: 960,
+    posterTheme: {
+      bg: '#241811',
+      fg: '#F8F6F2',
+      accent: '#C46A2B',
+      motif: 'horizon',
+      sublabel: 'NTB-Registered Namibian Safari Operator',
+    },
+    heightVariant: 'tall',
+    summary:
+      'Custom safari platform and itinerary inquiry flow for NTB-registered Namibian tour operator Truly Tours Namibia.',
+    challenge:
+      'International travelers booking Sossusvlei, Etosha, and Swakopmund day tours often get routed through overseas resellers instead of local Namibian guides.',
+    transformation:
+      'Shipped a high-speed Next.js safari website featuring multi-day itineraries, Windhoek excursions, NTB TFA01521 verification, and direct WhatsApp reservation dispatch.',
+    outcomes: [
+      { label: 'Direct Safari Inquiries', value: WITHHELD_OUTCOME },
+      { label: 'Itinerary Reservation Flow', value: WITHHELD_OUTCOME },
+      { label: 'Client Reference', value: WITHHELD_OUTCOME },
+    ],
+    quote: null,
+  },
+  {
     slug: 'big-brother-guesthouse',
     client: 'Big Brother Guesthouse',
     title: 'Big Brother Guesthouse',
@@ -51,9 +85,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     discipline: 'Digital Platform',
     services: ['Refresh the Brand', 'Launch the Platform', 'Direct WhatsApp Booking'],
     liveUrl: 'https://bigbrotherguesthouse.com',
-    imageUrl: '/images/clients/big-brother-guesthouse.webp',
-    imageWidth: 960,
-    imageHeight: 676,
+    imageUrl: '/images/clients-retouched/big-brother-guesthouse.webp',
+    imageWidth: 701,
+    imageHeight: 960,
     posterTheme: {
       bg: '#211915',
       fg: '#F7F3ED',
@@ -61,7 +95,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       motif: 'monolith',
       sublabel: 'Usakos Accommodation on the B2',
     },
-    heightVariant: 'tall',
+    heightVariant: 'medium',
     summary:
       'Converting B2 highway traffic into direct room and meal bookings.',
     challenge:
@@ -84,9 +118,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     discipline: 'Brand Identity',
     services: ['Build the Identity', 'Launch the Platform', 'Menu & Reservation UX'],
     liveUrl: 'https://www.c4restaurant.com',
-    imageUrl: '/images/clients/c4-restaurant.webp',
+    imageUrl: '/images/clients-retouched/c4-restaurant.webp',
     imageWidth: 960,
-    imageHeight: 676,
+    imageHeight: 709,
     posterTheme: {
       bg: '#7A1C14',
       fg: '#FFF7ED',
@@ -94,7 +128,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       motif: 'waves',
       sublabel: 'Braai, Grill & Bar in Swakopmund',
     },
-    heightVariant: 'medium',
+    heightVariant: 'compact',
     summary:
       'Swakopmund dining site built around readable phone menus and group table bookings.',
     challenge:
@@ -117,9 +151,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     discipline: 'Strategy & Systems',
     services: ['Find Your Position', 'Build the Identity', 'B2B Service Catalogue'],
     liveUrl: 'https://mundesha.com',
-    imageUrl: '/images/clients/mundesha.webp',
-    imageWidth: 960,
-    imageHeight: 676,
+    imageUrl: '/images/clients-retouched/mundesha.webp',
+    imageWidth: 717,
+    imageHeight: 960,
     posterTheme: {
       bg: '#143359',
       fg: '#FFFFFF',
@@ -127,7 +161,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       motif: 'grid',
       sublabel: 'Trade Services Across Namibia',
     },
-    heightVariant: 'compact',
+    heightVariant: 'medium',
     summary:
       'Industrial contractor portfolio organized for Namibian procurement evaluations.',
     challenge:
@@ -150,9 +184,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     discipline: 'Digital Platform',
     services: ['Build the Product', 'Positioning', 'Wholesale Catalog'],
     liveUrl: 'https://kalinasho.com',
-    imageUrl: '/images/clients/kalinasho.webp',
+    imageUrl: '/images/clients-retouched/kalinasho.webp',
     imageWidth: 960,
-    imageHeight: 676,
+    imageHeight: 887,
     posterTheme: {
       bg: '#164A2E',
       fg: '#F7FAF5',
@@ -160,7 +194,7 @@ export const CASE_STUDIES: CaseStudyItem[] = [
       motif: 'horizon',
       sublabel: 'Namibia Food Supply Chain',
     },
-    heightVariant: 'medium',
+    heightVariant: 'compact',
     summary:
       'Portal connecting regional farms with wholesale buyers across Namibia.',
     challenge:
@@ -183,9 +217,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     discipline: 'Digital Platform',
     services: ['Improve the Journey', 'Launch the Platform', 'Resident Intake'],
     liveUrl: 'https://c4studentstay.com',
-    imageUrl: '/images/clients/c4-student-stay.webp',
+    imageUrl: '/images/clients-retouched/c4-student-stay.webp',
     imageWidth: 960,
-    imageHeight: 676,
+    imageHeight: 890,
     posterTheme: {
       bg: '#2A2344',
       fg: '#F8FAFC',
@@ -216,9 +250,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     discipline: 'Digital Platform',
     services: ['Build the Identity', 'Launch the Platform', 'Refill Kiosk Network UX'],
     liveUrl: 'https://smarth2o.com.na',
-    imageUrl: '/images/clients/smarth2o.webp',
+    imageUrl: '/images/clients-retouched/smarth2o.webp',
     imageWidth: 960,
-    imageHeight: 676,
+    imageHeight: 717,
     posterTheme: {
       bg: '#0E3156',
       fg: '#F8FAFC',
@@ -249,9 +283,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     discipline: 'Strategy & Systems',
     services: ['Find Your Position', 'Build the Identity', 'Engineering Profile'],
     liveUrl: 'https://mendozer.com',
-    imageUrl: '/images/clients/mendozer.webp',
+    imageUrl: '/images/clients-retouched/mendozer.webp',
     imageWidth: 960,
-    imageHeight: 676,
+    imageHeight: 540,
     posterTheme: {
       bg: '#141B29',
       fg: '#F8F8F7',
@@ -282,9 +316,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     discipline: 'Brand Identity',
     services: ['Refresh the Brand', 'Design Systems', 'Retail Experience'],
     liveUrl: 'https://wecaoffroad.com',
-    imageUrl: '/images/clients/weca-offroad.webp',
+    imageUrl: '/images/clients-retouched/weca-offroad.webp',
     imageWidth: 960,
-    imageHeight: 676,
+    imageHeight: 717,
     posterTheme: {
       bg: '#2B2219',
       fg: '#F8F6F2',
@@ -308,16 +342,16 @@ export const CASE_STUDIES: CaseStudyItem[] = [
   },
   {
     slug: 'oryx-institute',
-    client: 'Oryx Polytechnic Institute',
+    client: 'Oryx Institute',
     title: 'Oryx Institute',
     year: '2026',
     updatedAt: '2026-11-22',
     discipline: 'Strategy & Systems',
     services: ['Design Systems', 'Launch the Platform', 'Training Partnership'],
     liveUrl: 'https://oryxinstitute.org',
-    imageUrl: '/images/clients/oryx-institute.webp',
+    imageUrl: '/images/clients-retouched/oryx-institute.webp',
     imageWidth: 960,
-    imageHeight: 676,
+    imageHeight: 717,
     posterTheme: {
       bg: '#2B1618',
       fg: '#F8F8F7',
@@ -348,9 +382,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     discipline: 'Applied AI',
     services: ['Build the Product', 'Add Intelligence', 'Instant Micro-Credit UX'],
     liveUrl: 'https://hola.tangison.com',
-    imageUrl: '/images/clients/hola-credit.webp',
+    imageUrl: '/images/clients-retouched/hola-credit.webp',
     imageWidth: 960,
-    imageHeight: 676,
+    imageHeight: 480,
     posterTheme: {
       bg: '#161618',
       fg: '#F8F8F7',
@@ -381,9 +415,9 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     discipline: 'Digital Platform',
     services: ['Build the Identity', 'Launch the Platform', 'Volunteer & Pantry Flows'],
     liveUrl: 'https://itsgodshope.org',
-    imageUrl: '/images/clients/gods-hope-kitchen.webp',
+    imageUrl: '/images/clients-retouched/gods-hope-kitchen.webp',
     imageWidth: 960,
-    imageHeight: 676,
+    imageHeight: 536,
     posterTheme: {
       bg: '#1F2A1E',
       fg: '#F8F8F7',
@@ -397,43 +431,10 @@ export const CASE_STUDIES: CaseStudyItem[] = [
     challenge:
       'Neighborhood donors and volunteers need confirmed kitchen hours, pantry item lists, and direct sponsor links in one place.',
     transformation:
-      'Built a fast donation and volunteer booking site that lists weekday meal hours in Havana next to bulk grocery sponsor needs.',
+      'Built a fast donation and volunteer booking site listing weekday meal hours in Havana alongside bulk grocery sponsor needs. Status note: the public portal is currently in maintenance / coming-soon.',
     outcomes: [
       { label: 'Volunteer Shift Requests', value: WITHHELD_OUTCOME },
       { label: 'Grocery Sponsorship Flow', value: WITHHELD_OUTCOME },
-      { label: 'Client Reference', value: WITHHELD_OUTCOME },
-    ],
-    quote: null,
-  },
-  {
-    slug: 'truly-tours-namibia',
-    client: 'Truly Tours Namibia CC',
-    title: 'Truly Tours Namibia',
-    year: '2026',
-    updatedAt: '2026-12-17',
-    discipline: 'Digital Platform',
-    services: ['Build the Identity', 'Launch the Platform', 'Safari Route & Reservation UX'],
-    liveUrl: 'https://trulytoursnamibia.com',
-    imageUrl: '/images/clients/truly-tours-namibia.webp',
-    imageWidth: 960,
-    imageHeight: 676,
-    posterTheme: {
-      bg: '#241811',
-      fg: '#F8F6F2',
-      accent: '#C46A2B',
-      motif: 'horizon',
-      sublabel: 'NTB-Registered Namibian Safari Operator',
-    },
-    heightVariant: 'medium',
-    summary:
-      'Custom safari platform and itinerary inquiry flow for NTB-registered Namibian tour operator Truly Tours Namibia.',
-    challenge:
-      'International travelers booking Sossusvlei, Etosha, and Swakopmund day tours often get routed through overseas resellers instead of local Namibian guides.',
-    transformation:
-      'Shipped a high-speed Next.js safari showcase featuring multi-day itineraries, Windhoek excursions, NTB TFA01521 verification, and direct WhatsApp reservation dispatch.',
-    outcomes: [
-      { label: 'Direct Safari Inquiries', value: WITHHELD_OUTCOME },
-      { label: 'Itinerary Reservation Flow', value: WITHHELD_OUTCOME },
       { label: 'Client Reference', value: WITHHELD_OUTCOME },
     ],
     quote: null,
@@ -452,6 +453,8 @@ export const LIVE_CLIENT_DOMAINS: LiveClientDomainItem[] = [
   { name: 'Cluster Leaf Safaris', sector: 'Guided safaris, Namibia', url: 'https://clusterleafsafaris.com', domain: 'clusterleafsafaris.com' },
   { name: 'Crescendo Namibia', sector: 'Musical instruments store, Windhoek', url: 'https://www.crescendona.com', domain: 'crescendona.com' },
   { name: 'Dieselman Nam', sector: 'Diesel mechanics & fleet service, Walvis Bay', url: 'https://dieselman-nam.com', domain: 'dieselman-nam.com' },
+  { name: 'Dr. R. Hange', sector: 'Maxillofacial & oral surgery, Windhoek West', url: 'https://dr-hange.com', domain: 'dr-hange.com' },
+  { name: 'Emerald Spa & Wellness', sector: 'Spa & wellness retreat, Windhoek North', url: 'https://emeraldspacc.com', domain: 'emeraldspacc.com' },
   { name: 'Enchanted Artistry CC', sector: 'Cosmetology & mentorship', url: 'https://enchantedna.com', domain: 'enchantedna.com' },
   { name: 'Gifted With Purpose', sector: 'Personalised gifts & tumblers', url: 'https://giftedwithpurpose.net', domain: 'giftedwithpurpose.net' },
   { name: 'Liger Tours Namibia', sector: 'Guided overland tours', url: 'https://ligertours.com', domain: 'ligertours.com' },
@@ -466,6 +469,16 @@ export const LIVE_CLIENT_DOMAINS: LiveClientDomainItem[] = [
   { name: 'Voye Arts & Designs', sector: 'Custom stationery & binding, Swakopmund', url: 'https://voyearts.com', domain: 'voyearts.com' },
   { name: 'Wildpath Adventures', sector: 'Guided overland travel, Namibia', url: 'https://wildpathnamibia.com', domain: 'wildpathnamibia.com' },
 ];
+
+export const ALL_LIVE_CLIENTS_ROSTER: LiveClientDomainItem[] = [
+  ...CASE_STUDIES.map((study) => ({
+    name: study.title,
+    sector: study.posterTheme.sublabel,
+    url: study.liveUrl ?? `${SITE_URL}/case-studies/${study.slug}`,
+    domain: study.liveUrl ? new URL(study.liveUrl).hostname.replace(/^www\./, '') : 'studio.tangison.com',
+  })),
+  ...LIVE_CLIENT_DOMAINS,
+].sort((a, b) => a.name.localeCompare(b.name));
 
 function resolveClientAboutEntity(
   name: string,
@@ -556,11 +569,7 @@ export function buildWorkClientJsonLd(
   if (editorialStudy) {
     return buildCaseStudyJsonLd(editorialStudy);
   }
-  const rasterAsset =
-    client.assets.find((a) => !a.path.endsWith('.svg')) ?? client.captures.fold;
-  const imageUrl = rasterAsset ? `${SITE_URL}${rasterAsset.path}` : `${SITE_URL}/og-cover.jpg`;
-  const width = rasterAsset?.width ?? 1200;
-  const height = rasterAsset?.height ?? 630;
+  const plate = getEditorialPlateForSlug(client.slug, client.sector);
 
   return {
     '@context': 'https://schema.org',
@@ -575,9 +584,9 @@ export function buildWorkClientJsonLd(
     mainEntityOfPage: { '@id': `${SITE_URL}/case-studies/${client.slug}#webpage` },
     image: {
       '@type': 'ImageObject',
-      url: imageUrl,
-      width,
-      height,
+      url: `${SITE_URL}${plate.src}`,
+      width: plate.width,
+      height: plate.height,
     },
     creator: { '@id': `${SITE_URL}/#organization` },
     publisher: { '@id': `${SITE_URL}/#organization` },
@@ -609,7 +618,7 @@ export function buildCaseStudiesCollectionJsonLd(
     url: `${SITE_URL}/case-studies`,
     name: 'Our Work & Case Studies | The Tangison Studio',
     description:
-      `Visual showcase of ${clients.length} live production websites, ecommerce builds, and digital platforms built by The Tangison Studio in Namibia.`,
+      'Selected websites, brand systems, document design, and digital platforms built by The Tangison Studio in Namibia.',
     inLanguage: 'en-NA',
     isPartOf: { '@id': `${SITE_URL}/#website` },
     about: { '@id': `${SITE_URL}/#organization` },
@@ -618,16 +627,15 @@ export function buildCaseStudiesCollectionJsonLd(
       '@type': 'ItemList',
       numberOfItems: clients.length,
       itemListElement: clients.map((c, idx) => {
-        const asset = c.assets.find((a) => !a.path.endsWith('.svg')) ?? c.captures.fold;
+        const plate = getEditorialPlateForSlug(c.slug, c.sector);
         return {
           '@type': 'ListItem',
           position: idx + 1,
           url: `${SITE_URL}/case-studies/${c.slug}`,
           name: c.name,
-          ...(asset ? { image: `${SITE_URL}${asset.path}` } : {}),
+          image: `${SITE_URL}${plate.src}`,
         };
       }),
     },
   };
 }
-

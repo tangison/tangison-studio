@@ -36,7 +36,7 @@ export const OfflineBanner: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-4 left-4 right-4 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg z-50 rounded-2xl bg-[#140700] text-[#f8f8f7] border border-white/20 px-4 py-3 shadow-xl flex items-center gap-3 text-xs"
+      className="fixed bottom-4 left-4 right-4 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg z-50 rounded-2xl bg-ink text-white border border-white/20 px-4 py-3 shadow-xl flex items-center gap-3 text-xs"
     >
       <WifiOff className="w-4 h-4 text-amber-300 shrink-0" aria-hidden="true" />
       <p className="leading-relaxed">

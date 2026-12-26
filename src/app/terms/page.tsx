@@ -36,7 +36,7 @@ export default function TermsPage() {
       />
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-ink">
           1. Website usage and intellectual property
         </h2>
         <p>
@@ -45,19 +45,19 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
-          2. Quotes, pricing brackets, and joint venture contracting
+        <h2 className="font-editorial text-2xl font-normal text-ink">
+          2. Quotes, pricing brackets, and contracting entity
         </h2>
         <p>
           Published pricing guides cover {PRICING_TIERS.map((t) => `${t.name} ${t.priceLabel}`).join(', ')}. No fixed fee, delivery date, or intellectual property transfer takes effect until both parties sign a written Statement of Work.
         </p>
         <p>
-          Tangison Technologies CC is the principal contracting and invoicing Close Corporation for commercial design, web engineering, and software Statements of Work, unless a joint training or applied research addendum is co-executed with Oryx Institute.
+          Tangison Technologies CC (BIPA CC/2026/10147, Director Tangi Iigonda; NamRA Tax in good standing; SSC registered employer; not VAT-registered) is the principal contracting and invoicing Close Corporation for commercial design, web engineering, and software Statements of Work. Physical address: Cnr Dr Frans Indongo St &amp; John Meinert St, Windhoek West · PO Box 1662, Windhoek, Namibia. Oryx Institute collaborates on applied training only where separately agreed in writing.
         </p>
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-ink">
           3. Client duties and 14-day launch warranty
         </h2>
         <p>
@@ -66,7 +66,7 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-ink">
           4. Limitation of liability, indemnification, and governing law
         </h2>
         <p>

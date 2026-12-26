@@ -1,17 +1,40 @@
 import React from 'react';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
-import { WorkVisualGallery } from '@/components/WorkVisualGallery';
+import { WorkVisualGallery, type ExtraLiveClient } from '@/components/WorkVisualGallery';
 import { buildCaseStudiesCollectionJsonLd } from '@/content/cases';
 import { buildBreadcrumbJsonLd, buildPageMetadata, buildSchemaGraphJsonLd } from '@/lib/site';
 import { sortWorkByVisualStrength } from '@/lib/studioLogic';
 import { readWorkManifest } from '@/lib/workManifest';
 
+const EXTRA_LIVE_CLIENTS: ExtraLiveClient[] = [
+  {
+    slug: 'dr-hange',
+    name: 'Dr. R. Hange',
+    domain: 'dr-hange.com',
+    sourceUrl: 'https://dr-hange.com',
+    sector: 'Healthcare & Surgery',
+    location: 'Windhoek West, Namibia',
+  },
+  {
+    slug: 'emerald-spa',
+    name: 'Emerald Spa & Wellness',
+    domain: 'emeraldspacc.com',
+    sourceUrl: 'https://emeraldspacc.com',
+    sector: 'Wellness & Spa',
+    location: 'Windhoek North, Namibia',
+  },
+];
+
 export const metadata = buildPageMetadata({
-  title: 'Our Work & Case Studies | The Tangison Studio',
+  title: 'Case Studies | The Tangison Studio',
   description:
-    'Visual showcase of 29 live production websites, ecommerce builds, and digital platforms designed and engineered by The Tangison Studio in Namibia.',
+    'Selected websites, brand systems, document design, and digital platforms built by The Tangison Studio in Namibia.',
   path: '/case-studies',
+  imageUrl: '/og/case-studies.jpg',
+  imageWidth: 1200,
+  imageHeight: 630,
+  imageAlt: 'Selected brand systems and digital platform case studies by The Tangison Studio in Windhoek, Namibia.',
 });
 
 export default function CaseStudiesPage() {
@@ -19,46 +42,39 @@ export default function CaseStudiesPage() {
   const orderedClients = sortWorkByVisualStrength(manifest.clients);
 
   return (
-    <section className="bg-[#140700] text-[#f8f8f7] pt-24 pb-16 sm:pt-28 sm:pb-24 md:pt-32 md:pb-28 px-4 sm:px-6 md:px-12 min-h-[80vh]">
+    <section className="bg-ink text-white pt-24 pb-20 sm:pt-28 sm:pb-24 md:pt-32 md:pb-28 px-4 sm:px-6 md:px-10 min-h-[85vh]">
       <JsonLd
         data={buildSchemaGraphJsonLd([
           buildCaseStudiesCollectionJsonLd(orderedClients),
           buildBreadcrumbJsonLd([
             { name: 'Home', path: '/' },
-            { name: 'Our Work', path: '/case-studies' },
+            { name: 'Case Studies', path: '/case-studies' },
           ]),
         ])}
       />
 
-      <div className="max-w-[1200px] mx-auto">
-        <nav aria-label="Breadcrumb" className="mb-5 text-xs text-[#f8f8f7]/70 flex items-center gap-2">
-          <Link href="/" className="hover:text-white underline underline-offset-4">
-            Home
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page" className="text-white font-medium">
-            Our Work
-          </span>
-        </nav>
-
-        <div className="pb-6 sm:pb-8 border-b border-white/12 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="max-w-2xl">
-            <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.02] tracking-[-0.02em] font-normal text-white">
-              Client work in production.
+      <div className="max-w-[1380px] mx-auto">
+        <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <nav aria-label="Breadcrumb" className="text-xs text-muted-on-ink flex items-center gap-2 mb-3">
+              <Link href="/" className="hover:text-white underline underline-offset-4">
+                Home
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page" className="text-white">
+                Case Studies
+              </span>
+            </nav>
+            <h1 className="font-editorial text-3xl sm:text-4xl md:text-5xl leading-[1.06] tracking-[-0.025em] font-normal text-white max-w-xl">
+              Selected work.
             </h1>
-            <p className="text-sm sm:text-base font-light text-[#f8f8f7]/80 mt-3 leading-relaxed">
-              Real visual builds captured directly from {manifest.totalClients} live client websites hosted across Namibia.
+            <p className="text-sm font-light text-muted-on-ink mt-2 max-w-md">
+              A selection of brand systems, web platforms, and visual identities. Additional branding and private engagements are shared on request.
             </p>
           </div>
-          <Link
-            href="/contact"
-            className="collins-btn shrink-0 px-5 py-2.5 min-h-[44px] inline-flex items-center rounded-full bg-[#f8f8f7] text-[#140700] text-xs font-medium hover:bg-[#0f766e] hover:text-white self-start md:self-auto"
-          >
-            Start a project brief
-          </Link>
         </div>
 
-        <WorkVisualGallery clients={orderedClients} />
+        <WorkVisualGallery clients={orderedClients} extraClients={EXTRA_LIVE_CLIENTS} />
       </div>
     </section>
   );

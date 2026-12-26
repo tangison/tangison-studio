@@ -89,7 +89,7 @@ export const ScrollToTopButton: React.FC = () => {
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.94 }}
           transition={{ duration: reducedMotion ? 0.15 : 0.22, ease: STUDIO_EASE }}
           style={{ willChange: reducedMotion ? 'opacity' : 'transform, opacity' }}
-          className={`group fixed right-4 sm:right-6 z-40 w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-[#140700]/92 backdrop-blur-[10px] text-[#f8f8f7] border border-white/15 shadow-[0_8px_24px_rgba(20,7,0,0.22)] hover:bg-[#0f766e] hover:border-[#0f766e] transition-[background-color,border-color,transform] duration-200 active:scale-[0.97] flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0f766e] ${
+          className={`group fixed right-4 sm:right-6 z-40 w-11 h-11 min-h-[44px] min-w-[44px] rounded-full bg-ink/92 backdrop-blur-[10px] text-white border border-white/15 shadow-[0_8px_24px_rgba(20,7,0,0.22)] hover:bg-ink hover:border-ink transition-[background-color,border-color,transform] duration-200 active:scale-[0.97] flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
             bannerOpen ? 'bottom-[196px] sm:bottom-[190px]' : 'bottom-5 sm:bottom-6'
           }`}
         >

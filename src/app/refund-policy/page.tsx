@@ -36,7 +36,7 @@ export default function RefundPolicyPage() {
       />
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-ink">
           1. Scoping deposits and milestone billing
         </h2>
         <p>
@@ -45,7 +45,7 @@ export default function RefundPolicyPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-ink">
           2. Cancellations and scope changes
         </h2>
         <p>
@@ -54,7 +54,7 @@ export default function RefundPolicyPage() {
       </section>
 
       <section className="space-y-2.5">
-        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-ink">
           3. Defect warranty and refund timelines
         </h2>
         <p>
@@ -63,14 +63,14 @@ export default function RefundPolicyPage() {
       </section>
 
       <section id="disclaimer" className="space-y-2.5 pt-2">
-        <h2 className="font-editorial text-2xl font-normal text-[#140700]">
+        <h2 className="font-editorial text-2xl font-normal text-ink">
           4. Service disclaimer
         </h2>
         <p>
           Published pricing guides and case study summaries are general scoping references and do not constitute binding technical specifications or revenue guarantees. Case study metrics marked as withheld are kept confidential under client agreements and shared only during verified procurement checks. Questions can be sent to{' '}
           <a
             href={`mailto:${TANGISON_CONTACT.email}`}
-            className="underline decoration-[#0f766e]/70 underline-offset-4 text-[#0f766e] font-medium"
+            className="underline decoration-ink/70 underline-offset-4 text-ink font-medium"
           >
             {TANGISON_CONTACT.email}
           </a>

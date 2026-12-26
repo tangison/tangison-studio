@@ -4,7 +4,7 @@ export default function CaseStudiesLoading() {
   return (
     <section
       aria-label="Loading client work"
-      className="bg-[#140700] text-[#f8f8f7] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[80vh]"
+      className="bg-ink text-white pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[80vh]"
     >
       <div className="max-w-[1200px] mx-auto animate-pulse space-y-10">
         <div className="space-y-4 pb-8 border-b border-white/12">

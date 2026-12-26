@@ -17,7 +17,7 @@ export const LEGAL_POLICIES: Record<LegalPolicySlug, LegalPolicyMeta> = {
     title: 'Privacy Policy',
     pageTitle: 'Privacy Policy | The Tangison Studio',
     description:
-      'Data stewardship and privacy policy of Tangison Technologies CC and Oryx Institute for studio.tangison.com.',
+      'Privacy policy of Tangison Technologies CC and Oryx Institute covering contact forms, local storage, and cookie-free metrics on studio.tangison.com.',
     updatedAt: '2026-12-06',
     effectiveLabel: '6 December 2026',
   },

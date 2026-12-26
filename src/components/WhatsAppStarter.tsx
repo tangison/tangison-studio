@@ -41,7 +41,7 @@ export const WhatsAppStarter: React.FC<WhatsAppStarterProps> = ({ inputId, varia
       <label
         htmlFor={inputId}
         className={`block ${
-          isFooter ? 'text-xs font-light text-[#f8f8f7]/75 mb-1.5' : 'text-[13px] font-light text-[#f8f8f7]/80 mb-2'
+          isFooter ? 'text-xs font-light text-white/75 mb-1.5' : 'text-[13px] font-light text-white/80 mb-2'
         }`}
       >
         {isFooter ? `WhatsApp · ${TANGISON_CONTACT.whatsappDisplay}` : 'Chat on WhatsApp'}
@@ -56,7 +56,7 @@ export const WhatsAppStarter: React.FC<WhatsAppStarterProps> = ({ inputId, varia
         <div className="relative flex items-center w-full">
           <MessageCircle
             aria-hidden="true"
-            className={`text-[#f8f8f7]/70 absolute pointer-events-none ${
+            className={`text-white/70 absolute pointer-events-none ${
               isFooter ? 'w-3.5 h-3.5 left-3.5' : 'w-4 h-4 left-3.5'
             }`}
           />
@@ -71,7 +71,7 @@ export const WhatsAppStarter: React.FC<WhatsAppStarterProps> = ({ inputId, varia
             onKeyDown={handleEnterKey}
             aria-invalid={Boolean(waError)}
             placeholder={isFooter ? 'Start a WhatsApp note...' : 'Pre-fill your WhatsApp message...'}
-            className={`bg-transparent border rounded-full font-light text-[#f8f8f7] placeholder:text-[#f8f8f7]/55 focus:outline-none w-full transition-colors min-h-[46px] ${
+            className={`bg-transparent border rounded-full font-light text-white placeholder:text-white/55 focus:outline-none w-full transition-colors min-h-[46px] ${
               isFooter ? 'text-[13px] pl-9 pr-12 py-2.5' : 'text-sm pl-10 pr-12 py-2.5'
             } ${waError ? 'border-amber-400' : 'border-white/25 focus:border-white'}`}
           />
@@ -85,8 +85,8 @@ export const WhatsAppStarter: React.FC<WhatsAppStarterProps> = ({ inputId, varia
               onClick={() => trackStudioEvent('wa_click', { source: variant })}
               className={`group absolute right-0.5 inline-flex items-center justify-center rounded-full transition-colors ${
                 isFooter
-                  ? 'w-11 h-11 text-[#f8f8f7] hover:bg-[#0f766e] hover:text-white'
-                  : 'w-11 h-11 text-white hover:bg-[#0f766e]'
+                  ? 'w-11 h-11 text-white hover:bg-ink hover:text-white'
+                  : 'w-11 h-11 text-white hover:bg-ink'
               }`}
             >
               <CollinsArrow direction="right" className="w-3.5 h-3.5" />
@@ -99,7 +99,7 @@ export const WhatsAppStarter: React.FC<WhatsAppStarterProps> = ({ inputId, varia
                 setWaError(validation.error ?? 'Add a short note.');
                 setShakeKey((k) => k + 1);
               }}
-              className="group absolute right-0.5 inline-flex items-center justify-center rounded-full w-11 h-11 text-[#f8f8f7]/70 hover:text-white transition-colors cursor-pointer"
+              className="group absolute right-0.5 inline-flex items-center justify-center rounded-full w-11 h-11 text-white/70 hover:text-white transition-colors cursor-pointer"
             >
               <CollinsArrow direction="right" className="w-3.5 h-3.5" />
             </button>

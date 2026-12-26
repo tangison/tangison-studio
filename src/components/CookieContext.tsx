@@ -91,15 +91,15 @@ export function CookieProvider({ children }: { children: React.ReactNode }) {
         <aside
           role="region"
           aria-label="Cookie and storage preferences"
-          className="fixed bottom-0 left-0 right-0 sm:bottom-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-[45] sm:w-max sm:max-w-[calc(100vw-2rem)] rounded-t-2xl sm:rounded-full bg-[#f8f8f7]/95 backdrop-blur-md text-[#140700] border-t sm:border border-[#d0d0c8] shadow-[0_12px_32px_rgba(20,7,0,0.14)] px-4 py-3 sm:py-2 sm:pl-5 sm:pr-2.5"
+          className="fixed bottom-0 left-0 right-0 sm:bottom-4 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 z-[45] sm:w-max sm:max-w-[calc(100vw-2rem)] rounded-t-2xl sm:rounded-full bg-white/95 backdrop-blur-md text-ink border-t sm:border border-border shadow-[0_12px_32px_rgba(20,7,0,0.14)] px-4 py-3 sm:py-2 sm:pl-5 sm:pr-2.5"
         >
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 sm:gap-4">
-            <p className="text-xs leading-snug text-[#140700] whitespace-normal sm:whitespace-nowrap">
+            <p className="text-xs leading-snug text-ink whitespace-normal sm:whitespace-nowrap">
               Essential storage &amp; cookie-free telemetry only.{' '}
               <Link
                 href="/cookies"
                 onClick={() => setBannerOverride('closed')}
-                className="underline decoration-[#0f766e]/70 underline-offset-2 font-medium text-[#0f766e] hover:text-[#115e59]"
+                className="underline decoration-ink/70 underline-offset-2 font-medium text-ink hover:text-ink"
               >
                 Cookie Policy
               </Link>
@@ -110,14 +110,14 @@ export function CookieProvider({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => updateDecision('accepted')}
-                className="px-4 py-2 min-h-[44px] rounded-full bg-[#140700] text-[#f8f8f7] text-xs font-medium hover:bg-[#0f766e] transition-colors cursor-pointer whitespace-nowrap"
+                className="px-4 py-2 min-h-[44px] rounded-full bg-ink text-white text-xs font-medium hover:bg-ink transition-colors cursor-pointer whitespace-nowrap"
               >
                 Accept
               </button>
               <button
                 type="button"
                 onClick={() => updateDecision('declined')}
-                className="px-4 py-2 min-h-[44px] rounded-full border border-[#d0d0c8] bg-white text-[#140700] text-xs font-medium hover:border-[#140700] transition-colors cursor-pointer whitespace-nowrap"
+                className="px-4 py-2 min-h-[44px] rounded-full border border-border bg-white text-ink text-xs font-medium hover:border-ink transition-colors cursor-pointer whitespace-nowrap"
               >
                 Essential Only
               </button>
@@ -125,7 +125,7 @@ export function CookieProvider({ children }: { children: React.ReactNode }) {
                 <button
                   type="button"
                   onClick={() => setBannerOverride('closed')}
-                  className="ml-auto sm:ml-0 px-3 py-2 min-h-[44px] text-xs font-medium text-[#5e5855] hover:text-[#140700] cursor-pointer"
+                  className="ml-auto sm:ml-0 px-3 py-2 min-h-[44px] text-xs font-medium text-muted hover:text-ink cursor-pointer"
                 >
                   Dismiss
                 </button>

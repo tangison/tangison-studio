@@ -3,13 +3,15 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ExternalLink, MapPin } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { CASE_STUDIES, buildWorkClientJsonLd } from '@/content/cases';
-import { BrowserFrame } from '@/components/BrowserFrame';
 import { ClientLogoMark } from '@/components/ClientLogoMark';
 import { CollinsArrow } from '@/components/CollinsArrow';
 import { JsonLd } from '@/components/JsonLd';
-import { WorkAssetGalleryLightbox } from '@/components/WorkAssetGalleryLightbox';
+import {
+  getEditorialPlateForSlug,
+  getSecondaryEditorialPlate,
+} from '@/lib/editorialImagery';
 import {
   SITE_URL,
   buildBreadcrumbJsonLd,
@@ -18,7 +20,7 @@ import {
   buildWebPageJsonLd,
   formatMetaDescription,
 } from '@/lib/site';
-import { getRelatedWorkClients, getWorkHeroMedia, sortWorkByVisualStrength } from '@/lib/studioLogic';
+import { getRelatedWorkClients, sortWorkByVisualStrength } from '@/lib/studioLogic';
 import { readWorkManifest } from '@/lib/workManifest';
 
 export function generateStaticParams() {
@@ -45,24 +47,23 @@ export async function generateMetadata({
     });
   }
 
-  const rasterHero =
-    client.assets.find((a) => !a.path.endsWith('.svg')) ?? client.captures.fold;
+  const plate = getEditorialPlateForSlug(client.slug, client.sector);
   const description = formatMetaDescription(
     study?.summary ??
-      `${client.name} (${client.sector}) live website build in ${client.location} by The Tangison Studio.`,
+      `${client.name} (${client.sector}) in ${client.location} by The Tangison Studio.`,
     study
       ? `Built in Windhoek by The Tangison Studio for ${client.location} (${client.sector}).`
       : `Designed, engineered, and deployed in Namibia with mobile performance and direct inquiry flows.`
   );
 
   return buildPageMetadata({
-    title: `${client.name} | Our Work | The Tangison Studio`,
+    title: `${client.name} | Case Studies | The Tangison Studio`,
     description,
     path: `/case-studies/${client.slug}`,
-    imageUrl: rasterHero?.path,
-    imageWidth: rasterHero?.width,
-    imageHeight: rasterHero?.height,
-    imageAlt: `${client.name} live website in ${client.location} — ${client.sector}`,
+    imageUrl: plate.src,
+    imageWidth: plate.width,
+    imageHeight: plate.height,
+    imageAlt: `${client.name} — ${client.sector} in ${client.location}`,
   });
 }
 
@@ -81,33 +82,40 @@ export default async function CaseStudyDetailPage({
   }
 
   const editorialStudy = CASE_STUDIES.find((c) => c.slug === slug);
-  const heroMedia = getWorkHeroMedia(client);
-  const fullCapture = client.captures.full ?? client.captures.fold;
-  const relatedClients = getRelatedWorkClients(client.slug, orderedClients, 3);
-  const rasterHero =
-    client.assets.find((a) => !a.path.endsWith('.svg')) ?? client.captures.fold;
+  const primaryPlate = getEditorialPlateForSlug(client.slug, client.sector);
+  const fallbackSecondaryPlate = getSecondaryEditorialPlate(client.slug);
+  const relatedClients = getRelatedWorkClients(client.slug, orderedClients, 2);
 
-  const galleryAssets =
-    client.assets.length >= 2
-      ? client.assets
+  // Pair primary retouched OG image with real secondary project photos when available
+  const extraRealAssets = (client.assets ?? []).slice(1, 3).map((asset, i) => ({
+    src: asset.path,
+    width: asset.width,
+    height: asset.height,
+    alt: `${client.name} visual ${i + 2}`,
+  }));
+
+  const galleryStrip = [
+    {
+      src: primaryPlate.src,
+      width: primaryPlate.width,
+      height: primaryPlate.height,
+      alt: `${client.name} — ${primaryPlate.alt}`,
+    },
+    ...(extraRealAssets.length > 0
+      ? extraRealAssets
       : [
-          ...client.assets,
-          ...(client.captures.fold
-            ? [
-                {
-                  path: client.captures.fold.path,
-                  width: client.captures.fold.width,
-                  height: client.captures.fold.height,
-                  role: 'section' as const,
-                  below800: false,
-                },
-              ]
-            : []),
-        ];
+          {
+            src: fallbackSecondaryPlate.src,
+            width: fallbackSecondaryPlate.width,
+            height: fallbackSecondaryPlate.height,
+            alt: fallbackSecondaryPlate.alt,
+          },
+        ]),
+  ];
 
   const servicesList = editorialStudy?.services ?? [
     client.sector,
-    'Custom Web Architecture',
+    'Web Architecture',
     'Production Hosting',
   ];
 
@@ -116,25 +124,41 @@ export default async function CaseStudyDetailPage({
     { label: 'Client Reference', value: 'Withheld — reference on file' },
   ];
 
+  const leadStory =
+    editorialStudy?.challenge ??
+    `${client.name} needed a clear digital presence built for fast mobile browsing in ${client.location}.`;
+  const continuationStory =
+    editorialStudy?.transformation ??
+    `We engineered a minimalist, responsive platform tailored to ${client.sector.toLowerCase()} inquiries and direct contact.`;
+
   const pageDescription = formatMetaDescription(
     editorialStudy?.summary ??
-      `${client.name} (${client.sector}) live website build in ${client.location} by The Tangison Studio.`,
+      `${client.name} (${client.sector}) in ${client.location} by The Tangison Studio.`,
     editorialStudy
       ? `Built in Windhoek by The Tangison Studio for ${client.location} (${client.sector}).`
       : `Designed, engineered, and deployed in Namibia with mobile performance and direct inquiry flows.`
   );
 
+  const primaryRelated = relatedClients[0];
+  const primaryRelatedPlate = primaryRelated
+    ? getEditorialPlateForSlug(primaryRelated.slug, primaryRelated.sector)
+    : null;
+  const secondaryRelated = relatedClients[1];
+  const secondaryRelatedPlate = secondaryRelated
+    ? getEditorialPlateForSlug(secondaryRelated.slug, secondaryRelated.sector)
+    : null;
+
   return (
-    <article className="bg-[#140700] text-[#f8f8f7] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-32 md:pb-24 px-4 sm:px-6 md:px-12">
+    <article className="bg-white text-ink pt-24 pb-20 sm:pt-28 sm:pb-24 md:pt-32 md:pb-28">
       <JsonLd
         data={buildSchemaGraphJsonLd([
           buildWebPageJsonLd({
             path: `/case-studies/${client.slug}`,
-            name: `${client.name} | Our Work | The Tangison Studio`,
+            name: `${client.name} | Case Studies | The Tangison Studio`,
             description: pageDescription,
-            imagePath: rasterHero?.path,
-            imageWidth: rasterHero?.width,
-            imageHeight: rasterHero?.height,
+            imagePath: primaryPlate.src,
+            imageWidth: primaryPlate.width,
+            imageHeight: primaryPlate.height,
             includeBreadcrumb: true,
             mainEntity: { '@id': `${SITE_URL}/case-studies/${client.slug}#work` },
             dateModified: editorialStudy?.updatedAt ?? client.capturedAt,
@@ -142,305 +166,205 @@ export default async function CaseStudyDetailPage({
           buildWorkClientJsonLd(client, editorialStudy),
           buildBreadcrumbJsonLd([
             { name: 'Home', path: '/' },
-            { name: 'Our Work', path: '/case-studies' },
+            { name: 'Case Studies', path: '/case-studies' },
             { name: client.name, path: `/case-studies/${client.slug}` },
           ]),
         ])}
       />
 
-      <div className="max-w-[1180px] mx-auto space-y-12 sm:space-y-16">
-        {/* Navigation + 1. Full-width Hero Asset with Logo Overlay */}
-        <header className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <nav aria-label="Breadcrumb" className="text-xs text-[#f8f8f7]/70 flex flex-wrap items-center gap-2">
-              <Link href="/" className="hover:text-white underline underline-offset-4">
-                Home
-              </Link>
-              <span aria-hidden="true">/</span>
-              <Link href="/case-studies" className="hover:text-white underline underline-offset-4">
-                Our Work
-              </Link>
-              <span aria-hidden="true">/</span>
-              <span aria-current="page" className="text-white font-medium">
-                {client.name}
-              </span>
-            </nav>
-
+      {/* 1. Centered Editorial Title Header (Collins Match pattern) */}
+      <header className="max-w-[1180px] mx-auto px-5 sm:px-8 md:px-12 pb-10 sm:pb-14">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+          <div className="md:col-span-3">
             <Link
               href="/case-studies"
-              className="group inline-flex items-center gap-2 text-xs font-medium text-[#f8f8f7]/80 hover:text-white transition-colors py-2 min-h-[44px]"
+              className="group inline-flex items-center gap-2 text-xs font-light text-muted hover:text-ink transition-colors py-1"
             >
               <CollinsArrow direction="left" className="w-3.5 h-3.5" />
-              <span>All Client Work</span>
+              <span>Case Studies</span>
             </Link>
           </div>
 
-          <div className="relative aspect-[16/9] sm:aspect-[16/8] w-full rounded-[18px] overflow-hidden border border-white/12 bg-[#1a130e]">
-            {heroMedia ? (
+          <div className="md:col-span-6 space-y-3">
+            <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.02] tracking-[-0.025em] font-normal text-ink">
+              {client.name}
+            </h1>
+            <p className="text-sm sm:text-base font-light text-muted leading-relaxed max-w-md">
+              {editorialStudy?.summary ?? `${client.sector} in ${client.location}.`}
+            </p>
+          </div>
+        </div>
+      </header>
+
+      {/* 2. Full-bleed Horizontal Dual-Plate Gallery Strip */}
+      <section aria-label={`${client.name} visual showcase`} className="w-full">
+        <div className="flex gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory px-5 sm:px-8 md:px-12 pb-2 no-scrollbar">
+          {galleryStrip.map((item, idx) => (
+            <figure
+              key={`${item.src}-${idx}`}
+              className={`snap-start shrink-0 overflow-hidden rounded-[16px] bg-surface border border-border ${
+                idx === 0
+                  ? 'w-[86vw] sm:w-[68vw] lg:w-[62vw] max-w-[920px] aspect-[4/3] sm:aspect-[16/10]'
+                  : 'w-[78vw] sm:w-[54vw] lg:w-[46vw] max-w-[680px] aspect-[4/3] sm:aspect-[16/10]'
+              }`}
+            >
               <Image
-                src={heroMedia.path}
-                alt={`Home page of ${client.name}, ${client.location}`}
-                width={heroMedia.width}
-                height={heroMedia.height}
-                priority
-                sizes="(max-width: 768px) 100vw, 1180px"
-                className="w-full h-full object-cover"
+                src={item.src}
+                alt={item.alt}
+                width={item.width}
+                height={item.height}
+                priority={idx === 0}
+                loading={idx === 0 ? undefined : 'lazy'}
+                sizes={idx === 0 ? '(max-width: 768px) 86vw, 62vw' : '(max-width: 768px) 78vw, 46vw'}
+                className="w-full h-full object-cover object-center"
               />
-            ) : (
-              <div className="w-full h-full" style={{ backgroundColor: client.accentHex }} />
-            )}
+            </figure>
+          ))}
+        </div>
+      </section>
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/92 via-black/40 to-black/15"
-            />
-
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 md:p-10 flex flex-col md:flex-row md:items-end justify-between gap-5">
-              <div className="space-y-3 max-w-2xl">
-                <ClientLogoMark name={client.name} logo={client.logo} size="lg" decorative />
-                <div>
-                  <h1 className="font-editorial text-3xl sm:text-5xl md:text-6xl leading-[1.03] tracking-[-0.03em] font-normal text-white">
-                    {client.name}
-                  </h1>
-                  <p className="text-sm sm:text-base text-white/85 mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span>{client.sector}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                      {client.location}
-                    </span>
-                  </p>
-                </div>
+      {/* 3. Two-Column Narrative Block (Metadata + Two-Tone Radley Story) */}
+      <section className="max-w-[1060px] mx-auto px-5 sm:px-8 md:px-12 py-16 sm:py-24">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
+          <dl className="md:col-span-4 space-y-5 text-sm">
+            <div>
+              <dt className="text-xs font-light text-muted">Scope</dt>
+              <dd className="text-ink font-normal mt-1">{servicesList.join(', ')}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-light text-muted">Industry</dt>
+              <dd className="text-ink font-normal mt-1">{client.sector}</dd>
+            </div>
+            <div>
+              <dt className="text-xs font-light text-muted">Location</dt>
+              <dd className="text-ink font-normal mt-1">{client.location}</dd>
+            </div>
+            {editorialStudy?.year && (
+              <div>
+                <dt className="text-xs font-light text-muted">Year</dt>
+                <dd className="text-ink font-normal mt-1 tabular-nums">{editorialStudy.year}</dd>
               </div>
-
+            )}
+            <div className="pt-2">
               <a
                 href={client.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="collins-btn shrink-0 inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full bg-white text-[#140700] text-xs font-medium hover:bg-[#0f766e] hover:text-white self-start md:self-auto"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-ink underline underline-offset-4 hover:text-muted transition-colors"
+              >
+                <span>{client.domain}</span>
+                <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </dl>
+
+          <div className="md:col-span-8 space-y-8">
+            <p className="font-editorial text-2xl sm:text-3xl md:text-[34px] leading-[1.24] tracking-[-0.02em] font-normal">
+              <span className="text-ink">{leadStory} </span>
+              <span className="text-muted">{continuationStory}</span>
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href="/contact"
+                className="collins-btn inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-ink text-white text-xs font-medium"
+              >
+                <span>Start a similar brief</span>
+                <CollinsArrow direction="right" className="w-3.5 h-3.5" />
+              </Link>
+              <a
+                href={client.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full border border-border text-xs font-medium text-ink hover:border-ink transition-colors"
               >
                 <span>Visit live site</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
               </a>
             </div>
           </div>
-        </header>
+        </div>
+      </section>
 
-        {/* 2. Interactive Scrollable BrowserFrame */}
-        {fullCapture && (
-          <section aria-labelledby="live-preview-heading" className="space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2
-                id="live-preview-heading"
-                className="font-editorial text-2xl sm:text-3xl font-normal text-white"
-              >
-                Live site walkthrough
-              </h2>
-              <span className="text-xs text-[#f8f8f7]/70 tabular-nums">
-                Captured {client.capturedAt}
-              </span>
-            </div>
-
-            <BrowserFrame
-              clientName={client.name}
-              domain={client.domain}
-              liveUrl={client.sourceUrl}
-              desktopCapture={fullCapture}
-              mobileCapture={client.captures.mobileFull ?? null}
-              accentHex={client.accentHex}
-            />
-          </section>
-        )}
-
-        {/* 3. Harvested Client Asset Gallery + Lightbox */}
-        {galleryAssets.length > 0 && (
-          <section aria-labelledby="asset-gallery-heading" className="space-y-4">
-            <h2
-              id="asset-gallery-heading"
-              className="font-editorial text-2xl sm:text-3xl font-normal text-white"
-            >
-              Production visuals
+      {/* 4. Minimalist Identity & Outcomes Card */}
+      <section className="max-w-[1060px] mx-auto px-5 sm:px-8 md:px-12 pb-16 sm:pb-24">
+        <div className="rounded-[20px] bg-surface-soft border border-border p-8 sm:p-14 text-center space-y-8">
+          <div className="flex flex-col items-center gap-4 max-w-md mx-auto">
+            <ClientLogoMark name={client.name} logo={client.logo} size="lg" decorative />
+            <h2 className="font-editorial text-2xl sm:text-3xl font-normal text-ink">
+              Deliverables
             </h2>
-            <WorkAssetGalleryLightbox clientName={client.name} assets={galleryAssets} />
-          </section>
-        )}
-
-        {/* 4. Short Facts + Outcomes ("Withheld — reference on file") */}
-        <section
-          aria-labelledby="project-facts-heading"
-          className="rounded-2xl border border-white/12 bg-[#1a130e] p-6 sm:p-8 space-y-8"
-        >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <div className="lg:col-span-5 space-y-5">
-              <h2
-                id="project-facts-heading"
-                className="font-editorial text-2xl sm:text-3xl font-normal text-white"
-              >
-                Project facts
-              </h2>
-
-              <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 text-sm">
-                <div>
-                  <dt className="text-xs uppercase tracking-[0.12em] text-white/60">Client</dt>
-                  <dd className="text-white font-medium mt-1">
-                    {editorialStudy?.client ?? client.name}
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-[0.12em] text-white/60">Location</dt>
-                  <dd className="text-white/90 mt-1">{client.location}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-[0.12em] text-white/60">
-                    Services delivered
-                  </dt>
-                  <dd className="text-white/90 mt-1">{servicesList.join(' · ')}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs uppercase tracking-[0.12em] text-white/60">Live URL</dt>
-                  <dd className="mt-1">
-                    <a
-                      href={client.sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[#5eead4] hover:text-white underline underline-offset-4"
-                    >
-                      <span>{client.domain}</span>
-                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            <div className="lg:col-span-7 space-y-6">
-              {editorialStudy && (
-                <div className="space-y-4">
-                  <p className="text-base sm:text-lg text-white/95 leading-relaxed">
-                    {editorialStudy.summary}
-                  </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                    <div>
-                      <h3 className="text-xs uppercase tracking-[0.12em] text-white/60 mb-1.5">
-                        Challenge
-                      </h3>
-                      <p className="text-sm text-white/80 leading-relaxed">
-                        {editorialStudy.challenge}
-                      </p>
-                    </div>
-                    <div>
-                      <h3 className="text-xs uppercase tracking-[0.12em] text-white/60 mb-1.5">
-                        Solution
-                      </h3>
-                      <p className="text-sm text-white/80 leading-relaxed">
-                        {editorialStudy.transformation}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              <div className="pt-5 border-t border-white/12 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {outcomesList.map((outcome) => (
-                  <div key={outcome.label}>
-                    <p className="text-sm font-medium text-white">{outcome.value}</p>
-                    <p className="text-xs text-white/65 mt-1">{outcome.label}</p>
-                  </div>
-                ))}
-              </div>
-
-              {client.notes.length > 0 && (
-                <div className="pt-4 border-t border-white/10 text-xs text-white/60 space-y-1">
-                  {client.notes.map((note) => (
-                    <p key={note}>Note: {note}</p>
-                  ))}
-                </div>
-              )}
-
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/contact"
-                  className="collins-btn px-6 py-3 min-h-[44px] inline-flex items-center rounded-full bg-[#f8f8f7] text-[#140700] text-xs font-medium hover:bg-[#0f766e] hover:text-white"
-                >
-                  Start a similar project
-                </Link>
-                <a
-                  href={client.sourceUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 min-h-[44px] rounded-full border border-white/25 text-xs font-medium text-white hover:bg-white hover:text-[#140700] transition-colors"
-                >
-                  <span>Visit {client.domain}</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            </div>
+            <p className="text-sm font-light text-muted leading-relaxed">
+              {servicesList.join(' · ')}
+            </p>
           </div>
-        </section>
 
-        {/* 5. Related Case Studies as Visual Image Tiles */}
-        <section aria-labelledby="related-work-heading" className="pt-4 border-t border-white/12 space-y-6">
-          <div className="flex items-center justify-between gap-4">
-            <h2
-              id="related-work-heading"
-              className="font-editorial text-2xl sm:text-3xl font-normal text-white"
-            >
-              Related client work
-            </h2>
+          <div className="pt-8 border-t border-border grid grid-cols-1 sm:grid-cols-3 gap-6 text-left max-w-3xl mx-auto">
+            {outcomesList.map((outcome) => (
+              <div key={outcome.label} className="space-y-1">
+                <p className="text-xs font-light text-muted">{outcome.label}</p>
+                <p className="text-sm font-normal text-ink">{outcome.value}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Next / Related Case Studies Stacked Deck (Collins Match pattern) */}
+      {primaryRelated && primaryRelatedPlate && (
+        <section
+          aria-labelledby="related-work-heading"
+          className="max-w-[1060px] mx-auto px-5 sm:px-8 md:px-12 pt-8 border-t border-border text-center"
+        >
+          <p className="text-xs font-light text-muted mt-10">Case Studies</p>
+          <h2
+            id="related-work-heading"
+            className="font-editorial text-3xl sm:text-4xl font-normal text-ink mt-2"
+          >
+            More selected work.
+          </h2>
+
+          <div className="relative mt-10 flex items-center justify-center">
+            {secondaryRelated && secondaryRelatedPlate && (
+              <div
+                aria-hidden="true"
+                className="hidden sm:block absolute w-[260px] h-[320px] rounded-[16px] overflow-hidden border border-border bg-surface translate-x-10 rotate-3 opacity-80"
+              >
+                <Image
+                  src={secondaryRelatedPlate.src}
+                  alt=""
+                  width={secondaryRelatedPlate.width}
+                  height={secondaryRelatedPlate.height}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center"
+                />
+              </div>
+            )}
+
             <Link
-              href="/case-studies"
-              className="group inline-flex items-center gap-1.5 text-xs font-medium text-white/80 hover:text-white min-h-[44px]"
+              href={`/case-studies/${primaryRelated.slug}`}
+              className="group relative z-10 block w-[270px] sm:w-[300px] focus-visible:outline-2 focus-visible:outline-ink"
             >
-              <span>All {manifest.totalClients} builds</span>
-              <CollinsArrow direction="right" className="w-3.5 h-3.5" />
+              <div className="aspect-[4/5] w-full rounded-[16px] overflow-hidden border border-border bg-surface">
+                <Image
+                  src={primaryRelatedPlate.src}
+                  alt={`${primaryRelated.name} — ${primaryRelatedPlate.alt}`}
+                  width={primaryRelatedPlate.width}
+                  height={primaryRelatedPlate.height}
+                  loading="lazy"
+                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-[var(--ease-studio)] group-hover:scale-[1.03]"
+                />
+              </div>
+              <p className="font-editorial text-xl font-normal text-ink mt-4">
+                {primaryRelated.name}
+              </p>
+              <p className="text-xs font-light text-muted mt-0.5">
+                {primaryRelated.sector}
+              </p>
             </Link>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
-            {relatedClients.map((related) => {
-              const relMedia = getWorkHeroMedia(related);
-              return (
-                <Link
-                  key={related.slug}
-                  href={`/case-studies/${related.slug}`}
-                  className="group relative aspect-[4/3] rounded-[16px] overflow-hidden bg-[#1a130e] border border-white/12 transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-white"
-                >
-                  {relMedia ? (
-                    <Image
-                      src={relMedia.path}
-                      alt={`Home page of ${related.name}, ${related.location}`}
-                      width={relMedia.width}
-                      height={relMedia.height}
-                      loading="lazy"
-                      sizes="(max-width: 768px) 100vw, 370px"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  ) : (
-                    <div
-                      className="w-full h-full"
-                      style={{ backgroundColor: related.accentHex }}
-                    />
-                  )}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-4 flex items-end justify-between gap-3">
-                    <div className="min-w-0 space-y-1.5">
-                      <ClientLogoMark name={related.name} logo={related.logo} size="sm" decorative />
-                      <h3 className="font-editorial text-base sm:text-lg font-normal text-white truncate">
-                        {related.name}
-                      </h3>
-                      <p className="text-xs text-white/80 truncate">{related.sector}</p>
-                    </div>
-                    <CollinsArrow direction="up-right" className="w-4 h-4 text-white shrink-0" />
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
         </section>
-      </div>
+      )}
     </article>
   );
 }

@@ -11,13 +11,16 @@ import { STUDIO_EASE } from './MotionReveal';
 interface PricingTiersGridProps {
   tiers: PricingTier[];
   compact?: boolean;
+  variant?: 'light' | 'ink';
 }
 
 export const PricingTiersGrid: React.FC<PricingTiersGridProps> = ({
   tiers,
   compact = false,
+  variant = 'light',
 }) => {
   const reducedMotion = useReducedMotion();
+  const isInk = variant === 'ink';
 
   const containerVariants: Variants = {
     hidden: {},
@@ -49,6 +52,18 @@ export const PricingTiersGrid: React.FC<PricingTiersGridProps> = ({
     return 'lg:col-span-2';
   };
 
+  const cardSurface = isInk
+    ? 'bg-ink border-white/15 hover:border-white/45 text-white'
+    : 'bg-surface-soft border-border hover:border-ink text-ink';
+  const mutedText = isInk ? 'text-muted-on-ink' : 'text-muted';
+  const dividerClass = isInk ? 'border-white/15' : 'border-border';
+  const primaryBtn = isInk
+    ? 'bg-white text-ink hover:opacity-88'
+    : 'bg-ink text-white hover:opacity-88';
+  const secondaryBtn = isInk
+    ? 'bg-transparent text-white border border-white/25 hover:border-white'
+    : 'bg-surface text-ink border border-border hover:border-ink';
+
   return (
     <motion.div
       data-testid="pricing-tiers-grid"
@@ -69,42 +84,38 @@ export const PricingTiersGrid: React.FC<PricingTiersGridProps> = ({
             className={`${getSpanClass(
               idx,
               tiers.length
-            )} rounded-2xl bg-white p-6 flex flex-col justify-between gap-6 border transition-[transform,border-color,box-shadow] duration-200 ease-[var(--ease-out)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-1 [@media(hover:hover)_and_(pointer:fine)]:hover:shadow-[0_14px_30px_rgba(20,7,0,0.06)] ${
-              isStarter
-                ? 'border-[#0f766e]/40 border-t-2 border-t-[#0f766e] hover:border-[#0f766e]'
-                : 'border-[#e3e3dc] hover:border-[#0f766e]/50'
-            }`}
+            )} rounded-md p-6 flex flex-col justify-between gap-6 border transition-colors duration-250 ease-[var(--ease-studio)] ${cardSurface}`}
           >
             <div className="space-y-4">
               <div>
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   {tier.badge && (
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0f766e]">
+                    <span className={`text-[11px] font-mono uppercase tracking-[0.12em] ${isInk ? 'text-white' : 'text-ink'}`}>
                       {tier.badge}
                     </span>
                   )}
-                  <p className="text-xs font-medium uppercase tracking-[0.08em] text-[#5e5855]">
+                  <p className={`text-xs font-mono uppercase tracking-[0.06em] ${mutedText}`}>
                     {tier.cadence}
                   </p>
                 </div>
 
-                <h2 className="font-editorial text-xl font-normal text-[#140700] mt-2">
+                <h2 className="font-editorial text-xl font-normal mt-2">
                   {tier.name}
                 </h2>
 
-                <p className="font-editorial text-2xl sm:text-[26px] font-normal text-[#0f766e] mt-3 tabular-nums">
+                <p className="font-editorial text-2xl sm:text-[26px] font-normal mt-3 tabular-nums">
                   {tier.priceLabel}
                 </p>
 
-                <p className="text-sm text-[#5e5855] mt-2 leading-relaxed">{tier.summary}</p>
+                <p className={`text-sm font-light mt-2 leading-relaxed ${mutedText}`}>{tier.summary}</p>
               </div>
 
               {!compact && (
-                <ul className="space-y-2 pt-3 border-t border-[#e3e3dc] text-xs text-[#140700]/90">
+                <ul className={`space-y-2 pt-3 border-t ${dividerClass} text-xs font-light`}>
                   {tier.deliverablesIncluded.map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <Check
-                        className="w-3.5 h-3.5 text-[#0f766e] shrink-0 mt-0.5"
+                        className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${isInk ? 'text-white' : 'text-ink'}`}
                         aria-hidden="true"
                       />
                       <span>{item}</span>
@@ -113,21 +124,21 @@ export const PricingTiersGrid: React.FC<PricingTiersGridProps> = ({
                 </ul>
               )}
 
-              <p className="text-xs text-[#5e5855] pt-2 border-t border-[#e3e3dc]/70">
-                <span className="font-medium text-[#140700]">For:</span> {tier.idealFor}
+              <p className={`text-xs font-light pt-2 border-t ${dividerClass} ${mutedText}`}>
+                <span className={`font-medium ${isInk ? 'text-white' : 'text-ink'}`}>For:</span> {tier.idealFor}
               </p>
             </div>
 
-            <div className="space-y-4 pt-4 border-t border-[#e3e3dc]">
+            <div className={`space-y-4 pt-4 border-t ${dividerClass}`}>
               {!compact && (
                 <dl className="space-y-1 text-xs">
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#5e5855]">Warranty</dt>
-                    <dd className="font-medium text-[#140700] text-right">{tier.supportSla}</dd>
+                    <dt className={mutedText}>Warranty</dt>
+                    <dd className="font-medium text-right">{tier.supportSla}</dd>
                   </div>
                   <div className="flex justify-between gap-2">
-                    <dt className="text-[#5e5855]">Reviews</dt>
-                    <dd className="font-medium text-[#140700] text-right">{tier.revisionRounds}</dd>
+                    <dt className={mutedText}>Reviews</dt>
+                    <dd className="font-medium text-right">{tier.revisionRounds}</dd>
                   </div>
                 </dl>
               )}
@@ -135,9 +146,7 @@ export const PricingTiersGrid: React.FC<PricingTiersGridProps> = ({
               <Link
                 href={`/contact?tier=${tier.id}`}
                 className={`collins-btn w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-full text-xs font-medium ${
-                  isStarter
-                    ? 'bg-[#0f766e] text-white hover:bg-[#115e59]'
-                    : 'bg-[#140700] text-white hover:bg-[#0f766e]'
+                  isStarter ? primaryBtn : secondaryBtn
                 }`}
               >
                 <span>{tier.ctaLabel ?? 'Scope this tier'}</span>

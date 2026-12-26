@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 
-export const STUDIO_EASE: [number, number, number, number] = [0.5, 0.3, 0, 1];
+export const STUDIO_EASE: [number, number, number, number] = [0.19, 1, 0.22, 1];
 
 interface MotionRevealProps {
   children: React.ReactNode;

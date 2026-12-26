@@ -14,22 +14,22 @@ import {
 export const metadata = buildPageMetadata({
   title: 'Accessibility statement | The Tangison Studio',
   description:
-    'WCAG 2.1 Level AA accessibility statement covering color contrast ratios, keyboard support, reduced motion, and barrier reporting.',
+    'WCAG 2.2 Level AA accessibility statement covering color contrast ratios, keyboard support, reduced motion, and barrier reporting.',
   path: '/accessibility',
 });
 
 export default function AccessibilityPage() {
   return (
-    <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
+    <section className="bg-white text-ink pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
       <JsonLd
         data={buildSchemaGraphJsonLd([
           buildWebPageJsonLd({
             path: '/accessibility',
             name: 'Accessibility statement | The Tangison Studio',
             description:
-              'WCAG 2.1 Level AA accessibility statement covering color contrast ratios, keyboard support, reduced motion, and barrier reporting.',
+              'WCAG 2.2 Level AA accessibility statement covering color contrast ratios, keyboard support, reduced motion, and barrier reporting.',
             includeBreadcrumb: true,
-            dateModified: '2026-12-08',
+            dateModified: '2026-12-26',
           }),
           buildBreadcrumbJsonLd([
             { name: 'Home', path: '/' },
@@ -39,48 +39,48 @@ export default function AccessibilityPage() {
       />
 
       <div className="max-w-[960px] mx-auto">
-        <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#5e5855] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#140700] underline underline-offset-4">
+        <nav aria-label="Breadcrumb" className="mb-6 text-xs text-muted flex items-center gap-2">
+          <Link href="/" className="hover:text-ink underline underline-offset-4">
             Home
           </Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="text-[#140700] font-medium">
+          <span aria-current="page" className="text-ink font-medium">
             Accessibility statement
           </span>
         </nav>
 
         <Link
           href="/"
-          className="group inline-flex items-center gap-2 text-xs font-medium text-[#5e5855] hover:text-[#140700] transition-colors mb-8 sm:mb-10 py-2"
+          className="group inline-flex items-center gap-2 text-xs font-medium text-muted hover:text-ink transition-colors mb-8 sm:mb-10 py-2"
         >
           <CollinsArrow direction="left" className="w-3.5 h-3.5" />
           <span>Back to Studio Home</span>
         </Link>
 
-        <div className="pb-8 border-b border-[#d0d0c8]">
-          <p className="text-xs font-medium uppercase tracking-[0.12em] text-[#0f766e]">
+        <div className="pb-8 border-b border-border">
+          <p className="text-xs font-medium uppercase tracking-[0.12em] text-ink">
             Accessibility and standards
           </p>
           <h1 className="font-editorial text-3xl sm:text-5xl leading-[1.06] tracking-[-0.03em] font-normal mt-2">
             Accessibility statement
           </h1>
-          <p className="text-[13px] text-[#5e5855] mt-3 tabular-nums">
-            Last reviewed <time dateTime="2026-12-08">8 December 2026</time> · Target conformance: WCAG 2.1 Level AA
+          <p className="text-[13px] text-muted mt-3 tabular-nums">
+            Last reviewed <time dateTime="2026-12-26">26 December 2026</time> · Target conformance: WCAG 2.2 Level AA
           </p>
         </div>
 
-        <article className="mt-10 space-y-8 text-[15px] leading-[1.75] text-[#140700]/85">
+        <article className="mt-10 space-y-8 text-[15px] leading-[1.75] text-ink/85">
           <section className="space-y-2.5">
-            <h2 className="font-editorial text-2xl font-normal text-[#140700]">
+            <h2 className="font-editorial text-2xl font-normal text-ink">
               1. Design and contrast benchmarks
             </h2>
             <p>
-              The Tangison Studio designs and builds against the Web Content Accessibility Guidelines 2.1 Level AA at <strong>studio.tangison.com</strong>. Interactive accents use Studio Teal {DESIGN_TOKENS.studioTeal} at 5.15:1 against Warm Paper and 5.4:1 with white text, Muted Ink {DESIGN_TOKENS.mutedInk} at 6.58:1 on Warm Paper, and Espresso Ink {DESIGN_TOKENS.espressoInk} at 18.7:1 on Warm Paper.
+              The Tangison Studio designs and builds against the Web Content Accessibility Guidelines 2.2 Level AA at <strong>studio.tangison.com</strong>. Primary surfaces pair Ink {DESIGN_TOKENS.ink} and White {DESIGN_TOKENS.white} at 16.0:1 (AAA). Secondary metadata uses Muted {DESIGN_TOKENS.muted} at 6.0:1 on White and 5.4:1 on Surface {DESIGN_TOKENS.surface}, and Muted on Ink {DESIGN_TOKENS.mutedOnInk} at 5.6:1 on Ink (AA).
             </p>
           </section>
 
           <section className="space-y-2.5">
-            <h2 className="font-editorial text-2xl font-normal text-[#140700]">
+            <h2 className="font-editorial text-2xl font-normal text-ink">
               2. Keyboard navigation and assistive technologies
             </h2>
             <ul className="list-disc pl-5 space-y-2">
@@ -97,14 +97,14 @@ export default function AccessibilityPage() {
           </section>
 
           <section className="space-y-2.5">
-            <h2 className="font-editorial text-2xl font-normal text-[#140700]">
+            <h2 className="font-editorial text-2xl font-normal text-ink">
               3. Known limitations and feedback channel
             </h2>
             <p>
               External client websites linked from Our Work operate under their respective owners&apos; release cycles. If you encounter any barrier accessing content or submitting a brief, write directly to{' '}
               <a
                 href={`mailto:${TANGISON_CONTACT.email}`}
-                className="underline text-[#0f766e] font-medium"
+                className="underline text-ink font-medium"
               >
                 {TANGISON_CONTACT.email}
               </a>{' '}

@@ -14,45 +14,66 @@ import {
 } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
-  title: 'Brand System & Joint Venture | The Tangison Studio',
+  title: 'Brand System | The Tangison Studio',
   description:
-    'Live WCAG AA design tokens (#0f766e Teal, #5e5855 Muted Ink), Radley serif display typography paired with Plus Jakarta Sans, and Tangison × Oryx JV guidelines.',
+    'Strict monochrome design tokens (Ink, White, Surface, Border, Muted) and Radley serif display typography paired with Plus Jakarta Sans for The Tangison Studio.',
   path: '/brand',
 });
 
 const SWATCHES = [
   {
-    name: 'Warm Paper',
-    hex: DESIGN_TOKENS.warmPaper,
-    contrastNote: 'Surface background',
+    name: 'Ink',
+    token: '--color-ink',
+    hex: DESIGN_TOKENS.ink,
+    contrastNote: '16.0:1 on White (AAA)',
+    textDark: false,
+    border: false,
+  },
+  {
+    name: 'White',
+    token: '--color-white',
+    hex: DESIGN_TOKENS.white,
+    contrastNote: 'Main light canvas',
     textDark: true,
     border: true,
   },
   {
-    name: 'Espresso Ink',
-    hex: DESIGN_TOKENS.espressoInk,
-    contrastNote: '18.7:1 on Paper (AAA)',
-    textDark: false,
-    border: false,
+    name: 'Surface',
+    token: '--color-surface',
+    hex: DESIGN_TOKENS.surface,
+    contrastNote: 'Panels & secondary buttons',
+    textDark: true,
+    border: true,
   },
   {
-    name: 'Studio Teal (AA)',
-    hex: DESIGN_TOKENS.studioTeal,
-    contrastNote: '5.15:1 on Paper · 5.4:1 white text (AA)',
-    textDark: false,
-    border: false,
+    name: 'Surface Soft',
+    token: '--color-surface-soft',
+    hex: DESIGN_TOKENS.surfaceSoft,
+    contrastNote: 'Quiet editorial cards',
+    textDark: true,
+    border: true,
   },
   {
-    name: 'Muted Ink (AA)',
-    hex: DESIGN_TOKENS.mutedInk,
-    contrastNote: '6.58:1 on Paper (AA+)',
-    textDark: false,
-    border: false,
-  },
-  {
-    name: 'Stone Rule',
-    hex: DESIGN_TOKENS.stoneRule,
+    name: 'Border',
+    token: '--color-border',
+    hex: DESIGN_TOKENS.border,
     contrastNote: 'Hairline dividers',
+    textDark: true,
+    border: false,
+  },
+  {
+    name: 'Muted',
+    token: '--color-muted',
+    hex: DESIGN_TOKENS.muted,
+    contrastNote: '6.0:1 on White (AA)',
+    textDark: false,
+    border: false,
+  },
+  {
+    name: 'Muted on Ink',
+    token: '--color-muted-on-ink',
+    hex: DESIGN_TOKENS.mutedOnInk,
+    contrastNote: '5.6:1 on Ink (AA)',
     textDark: true,
     border: false,
   },
@@ -60,16 +81,16 @@ const SWATCHES = [
 
 export default function BrandPage() {
   return (
-    <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
+    <section className="bg-white text-ink pt-28 pb-20 sm:pt-32 sm:pb-24 md:pt-40 px-5 sm:px-8 md:px-12 min-h-[80vh]">
       <JsonLd
         data={buildSchemaGraphJsonLd([
           buildWebPageJsonLd({
             path: '/brand',
-            name: 'Brand System & Joint Venture | The Tangison Studio',
+            name: 'Brand System | The Tangison Studio',
             description:
-              'Live WCAG AA design tokens (#0f766e Teal, #5e5855 Muted Ink), Radley serif display typography paired with Plus Jakarta Sans, and Tangison × Oryx JV guidelines.',
+              'Monochrome design tokens and Radley serif display typography paired with Plus Jakarta Sans for The Tangison Studio.',
             includeBreadcrumb: true,
-            dateModified: '2026-12-17',
+            dateModified: '2026-12-25',
           }),
           buildBreadcrumbJsonLd([
             { name: 'Home', path: '/' },
@@ -78,87 +99,84 @@ export default function BrandPage() {
         ])}
       />
 
-      <div className="max-w-[1040px] mx-auto space-y-10">
+      <div className="max-w-[1160px] mx-auto space-y-12">
         <div>
-          <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#5e5855] flex items-center gap-2">
-            <Link href="/" className="hover:text-[#140700] underline underline-offset-4">
+          <nav aria-label="Breadcrumb" className="mb-8 text-xs text-muted flex items-center gap-2">
+            <Link href="/" className="hover:text-ink underline underline-offset-4">
               Home
             </Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page" className="text-[#140700] font-medium">
+            <span aria-current="page" className="text-ink font-medium">
               Brand System
             </span>
           </nav>
 
-          <p className="text-sm text-[#5e5855]">
-            Design tokens and typography
+          <p className="text-xs font-mono uppercase tracking-[0.12em] text-muted">
+            Design tokens &amp; typography
           </p>
-          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.02em] font-normal mt-2">
+          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.025em] font-normal mt-2">
             Brand System
           </h1>
-          <p className="text-base font-light text-[#5e5855] mt-3 max-w-2xl">
-            Living WCAG AA tokens across{' '}
-            <strong className="font-normal text-[#140700]">studio.tangison.com</strong>.
+          <p className="text-base font-light text-muted mt-3 max-w-2xl">
+            Strict monochrome tokens documented in <code className="font-mono text-ink">DESIGN.md</code>. Colour lives inside imagery only.
           </p>
         </div>
 
-        {/* Contrast-Compliant Palette Swatches (ST-005) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {SWATCHES.map((swatch) => (
             <div
-              key={swatch.name}
-              className={`p-4 rounded-xl ${swatch.border ? 'border border-[#d0d0c8]' : ''}`}
+              key={swatch.token}
+              className={`p-5 ${swatch.border ? 'border border-border' : ''}`}
               style={{
                 backgroundColor: swatch.hex,
-                color: swatch.textDark ? '#140700' : '#f8f8f7',
+                color: swatch.textDark ? DESIGN_TOKENS.ink : DESIGN_TOKENS.white,
               }}
             >
               <p className="text-sm font-medium">{swatch.name}</p>
-              <p className="text-xs font-mono opacity-90 mt-1">{swatch.hex}</p>
-              <p className="text-xs opacity-85 mt-3">{swatch.contrastNote}</p>
+              <p className="text-xs font-mono mt-1">{swatch.token}</p>
+              <p className="text-xs font-mono">{swatch.hex}</p>
+              <p className="text-xs mt-4">{swatch.contrastNote}</p>
             </div>
           ))}
         </div>
 
-        {/* Studio Manifesto Wallpaper (preserved from homepage H1 per ST-008) */}
-        <div className="p-6 sm:p-10 rounded-2xl bg-[#140700] text-[#f8f8f7] border border-[#140700]">
-          <p className="text-xs text-[#f8f8f7]/70">
-            Studio wallpaper lockup
+        <div className="p-8 sm:p-12 bg-ink text-white">
+          <p className="text-xs font-mono uppercase tracking-[0.12em] text-muted-on-ink">
+            Type &amp; Motion
           </p>
-          <p className="font-editorial text-[clamp(28px,5vw,64px)] leading-[1.02] tracking-[-0.02em] font-normal mt-3">
+          <p className="font-editorial text-[clamp(28px,5vw,64px)] leading-[1.02] tracking-[-0.025em] font-normal mt-3">
             Brand systems that ship.
           </p>
-          <p className="text-sm font-light text-[#f8f8f7]/80 mt-4 max-w-xl">
-            Editorial display headings resolve through <code className="text-[#f8f8f7]">Radley</code> (<code className="text-[#f8f8f7]">--font-radley</code>, weight 400), body prose uses <code className="text-[#f8f8f7]">Plus Jakarta Sans</code> (<code className="text-[#f8f8f7]">--font-jakarta</code>, weights 300–500), and tabular figures resolve through <code className="text-[#f8f8f7]">JetBrains Mono</code> via <code className="text-[#f8f8f7]">next/font</code>.
+          <p className="text-sm font-light text-muted-on-ink mt-4 max-w-xl leading-relaxed">
+            Display headings resolve through <code className="text-white">Radley</code> (weight 400), body prose uses <code className="text-white">Plus Jakarta Sans</code> (300–500), and data uses <code className="text-white">JetBrains Mono</code>. All transitions use <code className="text-white">cubic-bezier(0.19, 1, 0.22, 1)</code>.
           </p>
         </div>
 
-        {/* JV Partner Logos */}
-        <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#e3e3dc] space-y-5">
+        <div className="p-6 sm:p-8 bg-surface-soft border border-border space-y-5">
           <div>
-            <p className="text-xs text-[#5e5855]">
-              Joint venture governance
+            <p className="text-xs font-mono uppercase tracking-[0.12em] text-muted">
+              Parent &amp; partner entities
             </p>
-            <p className="text-sm text-[#140700]/85 mt-2 leading-relaxed">
-              The Tangison Studio operates as an official joint venture between{' '}
+            <p className="text-sm font-light text-muted mt-2 leading-relaxed">
+              Commercial practice of{' '}
               <a
                 href={JOINT_VENTURE_PARTNERS[0].url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline text-[#0f766e] font-medium"
+                className="underline text-ink font-normal"
               >
                 {TANGISON_CONTACT.parentName}
               </a>{' '}
-              and{' '}
+              (CC/2026/10147), collaborating on applied training with{' '}
               <a
                 href={JOINT_VENTURE_PARTNERS[1].url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="underline text-[#0f766e] font-medium"
+                className="underline text-ink font-normal"
               >
                 {TANGISON_CONTACT.oryxName}
-              </a>{' '}
-              at <span className="font-medium text-[#140700]">studio.tangison.com</span>.
+              </a>
+              .
             </p>
           </div>
 
@@ -169,7 +187,7 @@ export default function BrandPage() {
                 href={partner.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between p-4 rounded-xl bg-[#f8f8f7] border border-[#e3e3dc] hover:border-[#0f766e] transition-colors"
+                className="group flex flex-col justify-between p-4 bg-white border border-border hover:border-ink transition-colors"
               >
                 <div className="h-11 flex items-center">
                   <Image
@@ -180,12 +198,12 @@ export default function BrandPage() {
                     className="h-9 w-auto max-w-[180px] object-contain"
                   />
                 </div>
-                <div className="mt-4 pt-3 border-t border-[#e3e3dc] flex items-center justify-between gap-2">
+                <div className="mt-4 pt-3 border-t border-border flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-sm font-medium text-[#140700] truncate">{partner.name}</p>
-                    <p className="text-xs text-[#5e5855] truncate">{partner.role}</p>
+                    <p className="text-sm font-medium text-ink truncate">{partner.name}</p>
+                    <p className="text-xs font-light text-muted truncate">{partner.role}</p>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-xs font-medium text-[#0f766e] shrink-0">
+                  <span className="inline-flex items-center gap-1 text-xs font-mono text-ink shrink-0">
                     <span>{partner.displayUrl}</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </span>
@@ -193,6 +211,26 @@ export default function BrandPage() {
               </a>
             ))}
           </div>
+        </div>
+
+        <div className="p-6 sm:p-8 bg-white border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+          <div className="space-y-1.5 max-w-xl">
+            <p className="text-xs font-mono uppercase tracking-[0.12em] text-muted">
+              Social campaign assets
+            </p>
+            <h2 className="font-editorial text-2xl sm:text-3xl font-normal leading-tight text-ink">
+              Social Media Kit
+            </h2>
+            <p className="text-sm font-light text-muted leading-relaxed">
+              Interactive 1:1, 4:5 carousel, and 16:9 card builder using archival studio collage plates with PNG export.
+            </p>
+          </div>
+          <Link
+            href="/brand/social"
+            className="collins-btn min-h-[44px] px-6 rounded-full bg-ink text-white text-sm font-medium inline-flex items-center justify-center whitespace-nowrap shrink-0"
+          >
+            Open social kit
+          </Link>
         </div>
       </div>
     </section>

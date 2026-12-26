@@ -1,65 +1,186 @@
 @import "tailwindcss";
 
 :root {
-  --color-background: #f8f8f7;
-  --color-foreground: #140700;
-  --color-mid-white: #d0d0c8;
-  --color-mid-black: #5e5855;
-  --color-grey-10: #1d1d1d;
-  --color-grey-30: #4c4c4c;
-  --color-teal: #0f766e;
-  --color-teal-deep: #115e59;
-  --grounding-border: #dcdbd3;
+  /* Core Colour Tokens — Strict Monochrome System (colour lives inside images only) */
+  --color-ink: #1E2124;
+  --color-white: #FFFFFF;
+  --color-surface: #F3F3F3;
+  --color-surface-soft: #F9F9F9;
+  --color-border: #E5E5E5;
+  --color-muted: #636363;
+  --color-muted-on-ink: #9B9B9B;
+  --color-border-on-ink: color-mix(in srgb, var(--color-white) 16%, transparent);
+  --color-focus-ring: var(--color-ink);
+  --color-focus-ring-on-ink: var(--color-white);
+  --color-danger: var(--color-ink);
 
-  --view-transition-easing: cubic-bezier(0.5, 0.3, 0, 1);
-  --ease-out: cubic-bezier(0.5, 0.3, 0, 1);
-  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
-  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-quad-out: cubic-bezier(0.215, 0.61, 0.355, 1);
-  --ease-sine-inout: cubic-bezier(0.445, 0.05, 0.55, 0.95);
+  /* Typography Families */
+  --font-family-display: var(--font-radley), Georgia, serif;
+  --font-family-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-family-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-display-xl: clamp(2.75rem, 6vw, 4.75rem);
+  --text-display-lg: clamp(2.25rem, 4.5vw, 3.75rem);
+  --text-display-md: clamp(1.75rem, 3vw, 2.5rem);
+  --text-display-sm: clamp(1.375rem, 2vw, 1.75rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-micro: 0.6875rem;
+
+  /* Font Weights */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Line Heights */
+  --leading-display: 1.04;
+  --leading-heading: 1.15;
+  --leading-snug: 1.35;
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+
+  /* Letter Spacing */
+  --tracking-display: -0.025em;
+  --tracking-heading: -0.02em;
+  --tracking-body: 0em;
+  --tracking-label: 0.08em;
+  --tracking-wide: 0.14em;
+
+  /* Spacing Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-section-y: clamp(4rem, 7vw, 6.5rem);
+  --space-page-x: clamp(1rem, 4vw, 3rem);
+  --space-header-offset: 6.5rem;
+
+  /* Grid & Container Widths */
+  --container-max: 72.5rem; /* 1160px */
+  --container-wide: 80rem; /* 1280px */
+  --container-prose: 48rem; /* 768px */
+  --container-narrow: 40rem; /* 640px */
+  --grid-gap: 1.5rem;
+  --grid-gap-lg: 2.5rem;
+
+  /* Borders */
+  --border-width: 1px;
+  --border-rule: 1px solid var(--color-border);
+  --border-rule-ink: 1px solid var(--color-border-on-ink);
+
+  /* Corner Radii */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Buttons */
+  --btn-min-h: 44px;
+  --btn-px-sm: 1rem;
+  --btn-px-md: 1.5rem;
+  --btn-px-lg: 2rem;
+  --btn-py: 0.75rem;
+  --btn-font-size: 0.875rem;
+
+  /* Image Ratios */
+  --ratio-film: 16 / 9;
+  --ratio-wide: 21 / 9;
+  --ratio-editorial: 16 / 10;
+  --ratio-card: 4 / 3;
+  --ratio-portrait: 4 / 5;
+  --ratio-square: 1 / 1;
+
+  /* Breakpoints (reference; Tailwind CSS v4 uses matching rem values) */
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+
+  /* Motion Timing & Easing */
+  --ease-studio: cubic-bezier(0.19, 1, 0.22, 1);
+  --view-transition-easing: var(--ease-studio);
+  --ease-out: var(--ease-studio);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 600ms;
+  --duration-reveal: 720ms;
+  --stagger-step: 70ms;
+
+  /* Z-index layers */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-skip: 100;
 }
 
 @theme {
+  /* Fonts */
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: var(--font-radley), Georgia, serif;
   --font-serif: var(--font-radley), Georgia, serif;
   --font-mono: var(--font-mono-code), ui-monospace, SFMono-Regular, monospace;
 
-  --color-espresso: #140700;
-  --color-espresso-soft: #1d1d1d;
-  --color-parchment: #f8f8f7;
-  --color-stone-warm: #d0d0c8;
-  --color-mid-black: #5e5855;
-  --color-teal: #0f766e;
-  --color-teal-deep: #115e59;
+  /* Exact Monochrome Palette Tokens */
+  --color-ink: #1E2124;
+  --color-white: #FFFFFF;
+  --color-surface: #F3F3F3;
+  --color-surface-soft: #F9F9F9;
+  --color-border: #E5E5E5;
+  --color-muted: #636363;
+  --color-muted-on-ink: #9B9B9B;
+
+  /* Motion Easing */
+  --ease-studio: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 @layer base {
   html,
   body {
-    font-family: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
-    font-weight: 300;
+    font-family: var(--font-family-sans);
+    font-weight: var(--weight-light);
     scroll-behavior: smooth;
-    background-color: #f8f8f7;
-    color: #140700;
+    background-color: var(--color-white);
+    color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   ::selection {
-    background-color: rgba(15, 118, 110, 0.22);
-    color: #140700;
+    background-color: var(--color-ink);
+    color: var(--color-white);
   }
 
   h1,
   h2,
   h3,
   .font-editorial {
-    font-family: var(--font-radley), Georgia, serif;
-    font-weight: 400;
+    font-family: var(--font-family-display);
+    font-weight: var(--weight-regular);
     font-synthesis-weight: none;
     text-wrap: balance;
-    letter-spacing: -0.025em;
+    letter-spacing: var(--tracking-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
   }
 }
 
@@ -136,58 +257,58 @@
 }
 
 .animate-collins-shake {
-  animation: collinsShake 0.2s var(--view-transition-easing) 0s 1 normal none;
+  animation: collinsShake var(--duration-fast) var(--ease-studio) 0s 1 normal none;
 }
 
 .collins-sibling-dim > * {
-  transition: color 0.35s var(--view-transition-easing), opacity 0.35s var(--view-transition-easing);
+  transition: color var(--duration-base) var(--ease-studio), opacity var(--duration-base) var(--ease-studio);
 }
 
 .collins-nav-dim > * {
-  transition: color 0.35s var(--view-transition-easing), opacity 0.35s var(--view-transition-easing);
+  transition: color var(--duration-base) var(--ease-studio), opacity var(--duration-base) var(--ease-studio);
 }
 
 .collins-btn {
   transition:
-    transform 0.2s var(--view-transition-easing),
-    background-color 0.2s var(--view-transition-easing),
-    color 0.2s var(--view-transition-easing),
-    border-color 0.2s var(--view-transition-easing);
+    transform var(--duration-fast) var(--ease-studio),
+    background-color var(--duration-fast) var(--ease-studio),
+    color var(--duration-fast) var(--ease-studio),
+    border-color var(--duration-fast) var(--ease-studio);
 }
 
 .collins-btn:active {
-  transform: scale(0.97);
+  transform: scale(0.98);
 }
 
 /* Gate pointer-hover motion behind fine pointers to avoid sticky touch hovers */
 @media (hover: hover) and (pointer: fine) {
   .group:hover .collins-arrow-head {
-    animation: arrowExpandA 0.45s var(--view-transition-easing);
+    animation: arrowExpandA var(--duration-base) var(--ease-studio);
   }
 
   .group:hover .collins-arrow-shaft {
-    animation: arrowExpandB 0.45s var(--view-transition-easing);
+    animation: arrowExpandB var(--duration-base) var(--ease-studio);
   }
 
   .group:hover .collins-forward-shaft {
     stroke-dasharray: 18px 18px;
-    animation: arrowA 0.55s var(--view-transition-easing);
+    animation: arrowA 0.5s var(--ease-studio);
   }
 
   .group:hover .collins-forward-head {
-    animation: arrowB 0.4s var(--view-transition-easing) 0.06s;
+    animation: arrowB 0.36s var(--ease-studio) 0.06s;
   }
 
   .collins-sibling-dim:has(> *:hover) > *:not(:hover) {
-    opacity: 0.42;
+    opacity: 0.48;
   }
 
   .collins-nav-dim:has(> *:hover) > *:not(:hover) {
-    opacity: 0.42;
+    opacity: 0.48;
   }
 
   .collins-btn:hover {
-    transform: scale(1.02);
+    opacity: 0.88;
   }
 }
 
@@ -200,6 +321,7 @@
   .collins-btn:hover,
   .collins-btn:active {
     transform: none;
+    opacity: 1;
   }
 
   .group:hover .collins-arrow-head,

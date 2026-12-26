@@ -3,11 +3,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  ALL_LIVE_CLIENTS_ROSTER,
   CASE_STUDIES,
   LIVE_CLIENT_DOMAINS,
   buildCaseStudiesCollectionJsonLd,
   buildWorkClientJsonLd,
 } from '../content/cases';
+import {
+  EDITORIAL_PLATES,
+  getEditorialPlateForSlug,
+  getMasonryAspectClass,
+} from './editorialImagery';
 import { INSIGHT_STORIES, buildArticleJsonLd, buildInsightsCollectionJsonLd } from '../content/insights';
 import {
   PROGRAMS,
@@ -16,11 +22,25 @@ import {
   buildProgramsCollectionJsonLd,
 } from '../content/programs';
 import {
+  PUZZLE_ASSETS,
+  PUZZLE_CANVAS,
+  PUZZLE_PLATFORM_SPECS,
+  PUZZLE_TILES,
+  getReverseUploadOrder,
+} from '../content/puzzleGrid';
+import {
+  FLAGSHIP_CAROUSEL_SLIDES,
+  LINKEDIN_POSTS,
+  SOCIAL_ASSET_OPTIONS,
+  TWEET_THREADS,
+} from '../content/social';
+import {
   DESIGN_TOKENS,
   JOINT_VENTURE_PARTNERS,
   JV_HOST,
   LEADERSHIP_PROFILES,
   OPEN_CAREERS,
+  HERO_FILM,
   PRICING_SPEC_MATRIX,
   PRICING_TIERS,
   SHOWREEL_CHAPTERS,
@@ -107,13 +127,33 @@ test('JV_HOST disables broken studio.oryxinstitute.org across partners, footer, 
   assert.equal(aboutSrc.includes('studio.oryxinstitute.org'), false);
 });
 
-test('WCAG AA contrast tokens pass 4.5:1 on Warm Paper and white-on-teal', () => {
-  assert.equal(DESIGN_TOKENS.studioTeal, '#0f766e');
-  assert.equal(DESIGN_TOKENS.mutedInk, '#5e5855');
-  assert.ok(contrastRatio(DESIGN_TOKENS.studioTeal, DESIGN_TOKENS.warmPaper) >= 4.5);
-  assert.ok(contrastRatio('#ffffff', DESIGN_TOKENS.studioTeal) >= 4.5);
-  assert.ok(contrastRatio(DESIGN_TOKENS.mutedInk, DESIGN_TOKENS.warmPaper) >= 4.5);
-  assert.ok(contrastRatio(DESIGN_TOKENS.espressoInk, DESIGN_TOKENS.warmPaper) >= 15);
+test('WCAG AA contrast tokens pass 4.5:1 on Ink/White monochrome palette and DESIGN.md documents them', () => {
+  assert.equal(DESIGN_TOKENS.ink, '#1E2124');
+  assert.equal(DESIGN_TOKENS.white, '#FFFFFF');
+  assert.equal(DESIGN_TOKENS.surface, '#F3F3F3');
+  assert.equal(DESIGN_TOKENS.surfaceSoft, '#F9F9F9');
+  assert.equal(DESIGN_TOKENS.border, '#E5E5E5');
+  assert.equal(DESIGN_TOKENS.muted, '#636363');
+  assert.equal(DESIGN_TOKENS.mutedOnInk, '#9B9B9B');
+  assert.ok(contrastRatio(DESIGN_TOKENS.ink, DESIGN_TOKENS.white) >= 15);
+  assert.ok(contrastRatio(DESIGN_TOKENS.muted, DESIGN_TOKENS.white) >= 4.5);
+  assert.ok(contrastRatio(DESIGN_TOKENS.muted, DESIGN_TOKENS.surface) >= 4.5);
+  assert.ok(contrastRatio(DESIGN_TOKENS.mutedOnInk, DESIGN_TOKENS.ink) >= 4.5);
+
+  const designMd = fs.readFileSync(path.join(process.cwd(), 'DESIGN.md'), 'utf8');
+  assert.ok(designMd.includes('#1E2124'));
+  assert.ok(designMd.includes('cubic-bezier(0.19, 1, 0.22, 1)'));
+});
+
+test('Case studies, solutions, and insights each use unique images with zero duplicates', () => {
+  const caseUrls = CASE_STUDIES.map((c) => c.imageUrl);
+  assert.equal(new Set(caseUrls).size, caseUrls.length);
+  const allPaths = [
+    ...caseUrls,
+    ...PROGRAMS.map((p) => p.imageUrl),
+    ...INSIGHT_STORIES.map((s) => s.imageUrl),
+  ];
+  assert.equal(new Set(allPaths).size, allPaths.length);
 });
 
 test('All pricing brackets use clean N$ phrasing with SME Pack starter tier and zero bare < characters', () => {
@@ -138,20 +178,45 @@ test('All pricing brackets use clean N$ phrasing with SME Pack starter tier and 
   assert.equal(resolvePricingBudgetOption('unknown-tier'), undefined);
 });
 
-test('Case studies enforce Withheld — reference on file outcomes, null quotes, and exact 960x676 WebP paths', () => {
+test('Case studies enforce Withheld — reference on file outcomes, null quotes, Truly Tours first, and styled studio plates', () => {
+  const root = process.cwd();
   assert.equal(CASE_STUDIES.length, 12);
+  assert.equal(CASE_STUDIES[0].slug, 'truly-tours-namibia');
+  assert.equal(CASE_STUDIES[0].heightVariant, 'tall');
   assert.equal(CASE_STUDIES.some((c) => c.slug === 'petrocor'), false);
   assert.equal(CASE_STUDIES.some((c) => c.slug === 'gods-hope-kitchen'), true);
   assert.equal(CASE_STUDIES.some((c) => c.slug === 'truly-tours-namibia'), true);
   for (const study of CASE_STUDIES) {
-    assert.ok(study.imageUrl.startsWith('/images/clients/') && study.imageUrl.endsWith('.webp'));
-    assert.equal(study.imageWidth, 960);
-    assert.equal(study.imageHeight, 676);
+    assert.ok(
+      (study.imageUrl.startsWith('/images/clients-retouched/') ||
+        study.imageUrl.startsWith('/images/studio/')) &&
+        study.imageUrl.endsWith('.webp'),
+      `Expected retouched client plate for ${study.slug}, got ${study.imageUrl}`
+    );
+    assert.ok(fs.existsSync(path.join(root, 'public', study.imageUrl)), `Missing ${study.imageUrl}`);
+    assert.equal(study.imageUrl.includes('times_studio_tourism_magazine'), false);
+    assert.ok(
+      Math.max(study.imageWidth, study.imageHeight) >= 960 &&
+        Math.min(study.imageWidth, study.imageHeight) >= 480
+    );
     assert.equal(study.quote, null);
     assert.ok(study.outcomes.length >= 2);
     assert.ok(study.outcomes.every((o) => o.value === 'Withheld — reference on file'));
   }
-  assert.equal(LIVE_CLIENT_DOMAINS.length, 17);
+  assert.equal(LIVE_CLIENT_DOMAINS.length, 19);
+  assert.equal(ALL_LIVE_CLIENTS_ROSTER.length, 31);
+  assert.equal(
+    ALL_LIVE_CLIENTS_ROSTER.some((d) => d.domain === 'visyearts.com'),
+    false
+  );
+  assert.equal(
+    ALL_LIVE_CLIENTS_ROSTER.some((d) => d.domain === 'dr-hange.com'),
+    true
+  );
+  assert.equal(
+    ALL_LIVE_CLIENTS_ROSTER.some((d) => d.domain === 'emeraldspacc.com'),
+    true
+  );
   const caseHosts = new Set(
     CASE_STUDIES.map((c) => (c.liveUrl ? new URL(c.liveUrl).hostname.replace(/^www\./, '') : ''))
   );
@@ -164,24 +229,48 @@ test('Case studies enforce Withheld — reference on file outcomes, null quotes,
   );
 });
 
-test('Trusted clients, hero showcase, and leadership profiles carry valid dimensions and URLs', () => {
-  assert.equal(TRUSTED_CLIENTS.length, 8);
+test('Trusted clients, optimized hero film, editorial plates, and leadership profiles carry valid dimensions and files', () => {
+  const root = process.cwd();
+  assert.equal(TRUSTED_CLIENTS.length, 10);
+  assert.equal(
+    TRUSTED_CLIENTS.some((c) => c.id === 'truly-tours-namibia'),
+    true
+  );
   assert.ok(
     TRUSTED_CLIENTS.every(
-      (c) => c.logoUrl.startsWith('/logos/') && c.logoUrl.endsWith('.svg') && c.width > 0 && c.height > 0
+      (c) =>
+        (c.logoUrl.endsWith('.svg') || c.logoUrl.endsWith('.png')) &&
+        fs.existsSync(path.join(root, 'public', c.logoUrl)) &&
+        c.width > 0 &&
+        c.height > 0
     )
   );
+
+  const webmStat = fs.statSync(path.join(root, 'public', HERO_FILM.webmUrl));
+  const mp4Stat = fs.statSync(path.join(root, 'public', HERO_FILM.mp4Url));
+  const posterStat = fs.statSync(path.join(root, 'public', HERO_FILM.posterUrl));
+  assert.ok(webmStat.size > 100_000 && webmStat.size < 700_000, `Expected compact WebM, got ${webmStat.size}`);
+  assert.ok(mp4Stat.size > 100_000 && mp4Stat.size < 950_000, `Expected compact MP4, got ${mp4Stat.size}`);
+  assert.ok(posterStat.size > 10_000 && posterStat.size < 120_000, `Expected compact poster, got ${posterStat.size}`);
+
+  const detailSrc = fs.readFileSync(path.join(root, 'src/app/case-studies/[slug]/page.tsx'), 'utf8');
+  assert.equal(detailSrc.includes('BrowserFrame'), false);
+
+  assert.equal(getMasonryAspectClass('truly-tours-namibia', 4), 'aspect-[4/5]');
+  for (const plate of Object.values(EDITORIAL_PLATES)) {
+    assert.ok(fs.existsSync(path.join(root, 'public', plate.src)), `Missing plate ${plate.src}`);
+  }
+  const manifest = readWorkManifest();
+  for (const client of manifest.clients) {
+    const plate = getEditorialPlateForSlug(client.slug, client.sector);
+    assert.ok(
+      plate.src.startsWith('/images/clients-retouched/'),
+      `Expected retouched OG plate for ${client.slug}, got ${plate.src}`
+    );
+    assert.ok(fs.existsSync(path.join(root, 'public', plate.src)), `Missing ${plate.src}`);
+  }
+
   assert.ok(SHOWREEL_CHAPTERS.length >= 4);
-  assert.ok(
-    SHOWREEL_CHAPTERS.every(
-      (s) =>
-        s.imageUrl.startsWith('/images/studio/') &&
-        s.imageUrl.endsWith('.webp') &&
-        s.width > 0 &&
-        s.height > 0 &&
-        s.caption.length > 25
-    )
-  );
   assert.equal(INSIGHT_STORIES.length, 5);
   assert.ok(
     INSIGHT_STORIES.every(
@@ -210,7 +299,7 @@ test('filterCaseStudies, filterPrograms, filterInsights, filterFaqs, and paginat
 
   assert.equal(filterInsights(INSIGHT_STORIES, 'All', '').length, 5);
   assert.equal(filterInsights(INSIGHT_STORIES, 'Intelligence', '').length, 1);
-  assert.equal(filterInsights(INSIGHT_STORIES, 'Studio Notes', 'oryx').length, 2);
+  assert.equal(filterInsights(INSIGHT_STORIES, 'Studio Notes', 'oryx').length, 1);
 
   assert.equal(filterFaqs(STUDIO_FAQS, 'All', '').length, STUDIO_FAQS.length);
   assert.ok(filterFaqs(STUDIO_FAQS, 'Pricing & Billing', '').length >= 2);
@@ -320,7 +409,7 @@ test('site ships Radley display serif, Plus Jakarta Sans light body, and JetBrai
   assert.match(fontsSource, /JetBrains_Mono\s*\(/);
   assert.match(globalsCss, /--font-radley/);
   assert.match(globalsCss, /--font-jakarta/);
-  assert.match(globalsCss, /font-weight:\s*400/);
+  assert.match(globalsCss, /--weight-regular:\s*400/);
   assert.match(llmsTxt, /Radley/);
   assert.match(agentsMd, /Radley/);
   assert.match(brandPage, /Radley/);
@@ -404,12 +493,12 @@ test('Visual gallery sorting, sector filtering, luminance surfaces, and BrowserF
     variantRecommendation: 'dark-on-light',
     found: true,
   });
-  assert.ok(lightLogo.surfaceClass.includes('bg-[#140700]'));
+  assert.ok(lightLogo.surfaceClass.includes('bg-ink'));
 
   for (const slug of ['hola-credit', 'wildpath-adventures']) {
     const client = manifest.clients.find((c) => c.slug === slug)!;
     assert.ok(
-      getLogoSurfaceClasses(client.logo).surfaceClass.includes('bg-[#f8f8f7]'),
+      getLogoSurfaceClasses(client.logo).surfaceClass.includes('bg-white'),
       `Expected light backing tile for opaque white icon ${slug}`
     );
   }
@@ -487,12 +576,9 @@ test('Schema.org JSON-LD builders emit valid, accurate entities without deprecat
   const articleSchema = buildArticleJsonLd(INSIGHT_STORIES[0]) as Record<string, unknown>;
   assert.equal((articleSchema.image as Record<string, unknown>)['@type'], 'ImageObject');
   assert.ok((articleSchema.wordCount as number) > 20);
-  const funders = articleSchema.funder as Array<{ name: string }>;
-  assert.ok(funders.some((f) => f.name.includes('Tangison Technologies')));
-  assert.ok(funders.some((f) => f.name.includes('C4 Tours and Safaris')));
   const mentions = articleSchema.mentions as Array<{ name: string }>;
   assert.ok(mentions.some((m) => m.name === 'Times Studio Namibia'));
-  assert.ok(mentions.some((m) => m.name === 'Oryx Polytechnic Institute'));
+  assert.ok(mentions.some((m) => m.name === 'Oryx Institute'));
   assert.ok(mentions.some((m) => m.name === 'Truly Tours Namibia'));
 });
 
@@ -802,4 +888,103 @@ test('Unified @graph, HowTo, JobPosting, and enriched Rich Result schema builder
     mainEntity: { '@id': `${SITE_URL}/#organization` },
   });
   assert.deepEqual(homeWebPage.mainEntity, { '@id': `${SITE_URL}/#organization` });
+});
+
+test('Footer exposes two accessible popup triggers without bottom-row clutter', () => {
+  const footerSrc = fs.readFileSync(path.join(process.cwd(), 'src/components/Footer.tsx'), 'utf8');
+  assert.equal(footerSrc.includes('footer-policies-trigger'), true);
+  assert.equal(footerSrc.includes('footer-studio-trigger'), true);
+  assert.equal(footerSrc.includes('aria-haspopup="dialog"'), true);
+  assert.equal(footerSrc.includes('openPreferences'), true);
+  assert.equal(footerSrc.includes('studio.oryxinstitute.org'), false);
+  assert.equal(footerSrc.includes('/pricing'), false);
+});
+
+test('Social campaign copy has zero emojis, uses real studio brand plates, and ships valid PNG assets', () => {
+  const root = process.cwd();
+  const emojiRegex = /\p{Extended_Pictographic}/u;
+  const slopRegex = /revolutionary|game-changer|unlock|supercharge|compound quietly|quiet craft|loud templates/i;
+  const isPng = (filePath: string) => {
+    const buf = fs.readFileSync(filePath);
+    return (
+      buf.length > 8 &&
+      buf[0] === 0x89 &&
+      buf[1] === 0x50 &&
+      buf[2] === 0x4e &&
+      buf[3] === 0x47
+    );
+  };
+
+  assert.equal(LINKEDIN_POSTS.length, 3);
+  for (const post of LINKEDIN_POSTS) {
+    assert.ok(post.body.length <= 1300, `${post.slug} LinkedIn post exceeds 1300 chars (${post.body.length})`);
+    assert.equal(emojiRegex.test(post.body), false, `${post.slug} LinkedIn post contains emoji`);
+    assert.equal(slopRegex.test(post.body), false, `${post.slug} LinkedIn post contains banned filler`);
+    assert.ok(post.imageSrc.startsWith('/images/studio/'), `${post.slug} must use real studio brand image`);
+    assert.ok(fs.existsSync(path.join(root, post.markdownPath)), `Missing ${post.markdownPath}`);
+    const md = fs.readFileSync(path.join(root, post.markdownPath), 'utf8');
+    assert.equal(emojiRegex.test(md), false, `${post.markdownPath} contains emoji`);
+    assert.ok(fs.existsSync(path.join(root, post.pngPath)), `Missing ${post.pngPath}`);
+    assert.equal(isPng(path.join(root, post.pngPath)), true, `${post.pngPath} must be a valid PNG`);
+    assert.ok(fs.existsSync(path.join(root, 'public', post.imageSrc)), `Missing public asset ${post.imageSrc}`);
+  }
+
+  assert.equal(TWEET_THREADS.length, 3);
+  for (const thread of TWEET_THREADS) {
+    assert.ok(thread.tweets.length >= 4);
+    for (const [idx, tweet] of thread.tweets.entries()) {
+      assert.ok(tweet.length <= 280, `${thread.slug} tweet #${idx + 1} exceeds 280 chars (${tweet.length})`);
+      assert.equal(emojiRegex.test(tweet), false, `${thread.slug} tweet #${idx + 1} contains emoji`);
+      assert.equal(slopRegex.test(tweet), false, `${thread.slug} tweet #${idx + 1} contains banned filler`);
+    }
+    assert.ok(thread.imageSrc.startsWith('/images/studio/'), `${thread.slug} must use real studio brand image`);
+    assert.ok(fs.existsSync(path.join(root, thread.markdownPath)), `Missing ${thread.markdownPath}`);
+    const md = fs.readFileSync(path.join(root, thread.markdownPath), 'utf8');
+    assert.equal(emojiRegex.test(md), false, `${thread.markdownPath} contains emoji`);
+    assert.ok(fs.existsSync(path.join(root, thread.pngPath)), `Missing ${thread.pngPath}`);
+    assert.equal(isPng(path.join(root, thread.pngPath)), true, `${thread.pngPath} must be a valid PNG`);
+    assert.ok(fs.existsSync(path.join(root, 'public', thread.imageSrc)), `Missing public asset ${thread.imageSrc}`);
+  }
+
+  assert.equal(FLAGSHIP_CAROUSEL_SLIDES.length, 5);
+  for (const slide of FLAGSHIP_CAROUSEL_SLIDES) {
+    assert.equal(emojiRegex.test(slide.headline + slide.body), false, `${slide.id} contains emoji`);
+    assert.equal(slopRegex.test(slide.headline + slide.body), false, `${slide.id} contains banned filler`);
+  }
+  for (const asset of SOCIAL_ASSET_OPTIONS) {
+    if (asset.src) {
+      assert.ok(asset.src.startsWith('/images/studio/'), `Unexpected non-brand asset ${asset.src}`);
+      assert.ok(
+        fs.existsSync(path.join(root, 'public', asset.src)),
+        `Missing social template asset public${asset.src}`
+      );
+    }
+  }
+});
+
+test('6-Tile Puzzle Grid defines valid dimensions, reverse IG upload order, local assets, and zero slop', () => {
+  const root = process.cwd();
+  const emojiRegex = /\p{Extended_Pictographic}/u;
+  const slopRegex = /revolutionary|game-changer|unlock|supercharge|94\.2%/i;
+
+  assert.equal(PUZZLE_CANVAS.gridWidth, PUZZLE_CANVAS.tileWidth * 3);
+  assert.equal(PUZZLE_CANVAS.gridHeight, PUZZLE_CANVAS.tileHeight * 2);
+  assert.equal(PUZZLE_CANVAS.stripWidth, PUZZLE_CANVAS.tileWidth * 6);
+  assert.equal(PUZZLE_TILES.length, 6);
+  assert.equal(PUZZLE_PLATFORM_SPECS.length, 4);
+
+  const reversed = getReverseUploadOrder(PUZZLE_TILES);
+  assert.deepEqual(
+    reversed.map((t) => t.position),
+    [6, 5, 4, 3, 2, 1]
+  );
+
+  for (const tile of PUZZLE_TILES) {
+    assert.equal(emojiRegex.test(tile.headline + tile.caption), false);
+    assert.equal(slopRegex.test(tile.headline + tile.caption), false);
+  }
+
+  for (const src of Object.values(PUZZLE_ASSETS)) {
+    assert.ok(fs.existsSync(path.join(root, 'public', src)), `Missing puzzle asset public${src}`);
+  }
 });

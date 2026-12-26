@@ -11,11 +11,15 @@ export const metadata = buildPageMetadata({
   description:
     'Engineering field notes from Windhoek covering .na domain architecture, custom web portals, and applied AI training with Oryx Institute.',
   path: '/insights',
+  imageUrl: '/og/insights.jpg',
+  imageWidth: 1200,
+  imageHeight: 630,
+  imageAlt: 'Field notes and insights from The Tangison Studio in Windhoek, Namibia.',
 });
 
 export default function InsightsPage() {
   return (
-    <section className="bg-[#f8f8f7] text-[#140700] pt-24 pb-16 sm:pt-28 sm:pb-20 md:pt-36 md:pb-24 px-4 sm:px-6 md:px-12 min-h-[75vh]">
+    <section className="bg-white text-ink pt-28 pb-20 sm:pt-32 sm:pb-24 md:pt-40 md:pb-28 px-5 sm:px-8 md:px-12 min-h-[80vh]">
       <JsonLd
         data={buildSchemaGraphJsonLd([
           buildInsightsCollectionJsonLd(),
@@ -27,22 +31,22 @@ export default function InsightsPage() {
       />
 
       <div className="max-w-[1160px] mx-auto">
-        <nav aria-label="Breadcrumb" className="mb-6 text-xs text-[#5e5855] flex items-center gap-2">
-          <Link href="/" className="hover:text-[#140700] underline underline-offset-4">
+        <nav aria-label="Breadcrumb" className="mb-8 text-xs text-muted flex items-center gap-2">
+          <Link href="/" className="hover:text-ink underline underline-offset-4">
             Home
           </Link>
           <span aria-hidden="true">/</span>
-          <span aria-current="page" className="text-[#140700] font-medium">
+          <span aria-current="page" className="text-ink font-medium">
             Insights
           </span>
         </nav>
 
-        <div className="max-w-xl">
-          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.03] tracking-[-0.02em] font-normal">
-            Notes from the studio.
+        <div className="max-w-3xl">
+          <h1 className="font-editorial text-4xl sm:text-5xl md:text-7xl leading-[1.02] tracking-[-0.025em] font-normal text-ink">
+            Insights
           </h1>
-          <p className="text-base font-light text-[#5e5855] mt-4 leading-relaxed">
-            {INSIGHT_STORIES.length} practical field notes covering our Times Studio Namibia tourism and hunting consulting launch, .na domains, and applied AI work with Oryx Institute.
+          <p className="text-base sm:text-lg font-light text-muted mt-4 leading-relaxed">
+            {INSIGHT_STORIES.length} field notes on tourism publishing, .na domain architecture, and applied AI systems built in Windhoek.
           </p>
         </div>
 
