@@ -30,6 +30,7 @@ import {
   PUZZLE_TYPE_SCALE,
 } from '@/content/puzzleGrid';
 import { EDITORIAL_WALL_POSTERS, EDITORIAL_WALL_SHEET_SRC } from '@/content/editorialWall';
+import { ORYX_EDITORIAL_POSTERS, ORYX_EDITORIAL_SHEET_SRC } from '@/content/oryxSocial';
 
 type StudioTab = 'wall' | 'clients' | 'puzzle' | 'carousel' | 'linkedin' | 'threads';
 type ClientAssetView = 'card' | 'plate' | 'thumbnail' | 'logo';
@@ -573,10 +574,88 @@ export const SocialTemplateStudio: React.FC = () => {
               );
             })}
           </div>
+        
+          {/* Featured client editorial system: Oryx Institute */}
+          <section aria-labelledby="oryx-series-heading" className="space-y-8 pt-10 border-t border-border">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div className="space-y-1.5">
+                <p className="text-xs font-mono text-muted">Featured client series</p>
+                <h2 id="oryx-series-heading" className="font-editorial text-3xl sm:text-4xl font-normal text-ink">
+                  Oryx Institute posters
+                </h2>
+              </div>
+              <a
+                href={ORYX_EDITORIAL_SHEET_SRC}
+                download="oryx-institute-posters-grid.jpg"
+                className="min-h-[44px] px-5 rounded-full bg-ink text-white hover:opacity-88 text-xs font-normal inline-flex items-center justify-center gap-2 transition-opacity shrink-0"
+              >
+                <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Download Oryx sheet</span>
+              </a>
+            </div>
+            <div
+              data-testid="oryx-editorial-grid"
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            >
+              {ORYX_EDITORIAL_POSTERS.map((poster) => {
+                const copyKey = `oryx-${poster.id}`;
+                const copied = copiedKey === copyKey;
+                return (
+                  <article key={poster.id} className="border border-border bg-white flex flex-col">
+                    <div className="aspect-[4/5] w-full overflow-hidden border-b border-border bg-surface-soft">
+                      <img
+                        src={poster.src}
+                        alt={poster.alt}
+                        loading="lazy"
+                        className="w-full h-full object-cover block"
+                      />
+                    </div>
+                    <div className="p-5 flex-1 flex flex-col justify-between gap-4">
+                      <div className="space-y-2">
+                        <div className="flex items-baseline justify-between gap-2 text-[11px] font-mono text-muted">
+                          <span>{poster.index} / 06</span>
+                          <span className="truncate">{poster.style}</span>
+                        </div>
+                        <h3 className="font-editorial text-2xl font-normal text-ink leading-tight">
+                          {poster.title}
+                        </h3>
+                        <p className="text-[11px] font-mono text-muted">{poster.palette}</p>
+                        <p className="text-xs font-light text-muted leading-relaxed whitespace-pre-line pt-2 border-t border-border">
+                          {poster.caption}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-2 pt-3 border-t border-border">
+                        <a
+                          href={poster.src}
+                          download={`${poster.id}.jpg`}
+                          className="flex-1 min-h-[44px] px-3 rounded-full bg-ink text-white hover:opacity-88 text-xs font-normal inline-flex items-center justify-center gap-1.5"
+                        >
+                          <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                          <span>Download</span>
+                        </a>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(copyKey, poster.caption)}
+                          className="min-h-[44px] px-4 rounded-full border border-border hover:border-ink text-xs text-ink inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          {copied ? (
+                            <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                          )}
+                          <span>{copied ? 'Copied' : 'Copy'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </section>
         </div>
       )}
 
-      {/* CLIENT CASE STUDIES PACK */}
+            {/* CLIENT CASE STUDIES PACK */}
       {activeTab === 'clients' && (
         <div className="space-y-6">
           <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3">

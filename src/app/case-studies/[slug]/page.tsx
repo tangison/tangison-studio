@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ExternalLink } from 'lucide-react';
 import { CASE_STUDIES, buildWorkClientJsonLd } from '@/content/cases';
+import { ORYX_EDITORIAL_POSTERS, ORYX_EDITORIAL_SHEET_SRC } from '@/content/oryxSocial';
 import { ClientLogoMark } from '@/components/ClientLogoMark';
 import { CollinsArrow } from '@/components/CollinsArrow';
 import { JsonLd } from '@/components/JsonLd';
@@ -309,6 +310,55 @@ export default async function CaseStudyDetailPage({
           </div>
         </div>
       </section>
+
+      {slug === 'oryx-institute' && (
+        <section
+          aria-labelledby="oryx-case-posters-heading"
+          className="max-w-[1060px] mx-auto px-5 sm:px-8 md:px-12 pt-14 pb-16 border-t border-border"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-mono text-muted">Editorial poster series</p>
+              <h2
+                id="oryx-case-posters-heading"
+                className="font-editorial text-3xl sm:text-4xl font-normal text-ink mt-1.5"
+              >
+                Oryx Institute campaign set
+              </h2>
+            </div>
+            <a
+              href={ORYX_EDITORIAL_SHEET_SRC}
+              download="oryx-institute-posters-grid.jpg"
+              className="min-h-[44px] px-5 rounded-full bg-ink text-white hover:opacity-88 text-xs font-normal inline-flex items-center justify-center shrink-0"
+            >
+              Download overview sheet
+            </a>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-8">
+            {ORYX_EDITORIAL_POSTERS.map((poster) => (
+              <a
+                key={poster.id}
+                href={poster.src}
+                download={`${poster.id}.jpg`}
+                className="group block border border-border bg-white overflow-hidden"
+              >
+                <div className="aspect-[4/5] w-full overflow-hidden bg-surface-soft">
+                  <img
+                    src={poster.src}
+                    alt={poster.alt}
+                    loading="lazy"
+                    className="w-full h-full object-cover block transition-transform duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+                <div className="p-4 flex items-baseline justify-between gap-2">
+                  <p className="font-editorial text-lg font-normal text-ink">{poster.title}</p>
+                  <span className="text-[11px] font-mono text-muted">{poster.index} / 06</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 5. Next / Related Case Studies Stacked Deck (Collins Match pattern) */}
       {primaryRelated && primaryRelatedPlate && (

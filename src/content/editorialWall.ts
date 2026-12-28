@@ -115,12 +115,16 @@ export const EDITORIAL_WALL_POSTERS: EditorialWallPoster[] = [
   {
     id: 'wall-11',
     index: '11',
-    title: 'Oryx Institute plate',
-    style: 'Oxblood archival poster',
-    palette: 'Oxblood crimson, #3D0B12 and #F3F2EC',
+    title: 'Oryx Institute spotlight',
+    style: 'Crimson portrait frame',
+    palette: 'Crimson and ivory, #71111F and #FFF8EE',
     src: '/social/wall/wall-11.jpg',
-    alt: 'Deep oxblood poster that frames an archival oryx illustration for Oryx Institute.',
-    caption: `Oryx Institute is our applied research and training partner.\n\nThe website presents pre-registration status and program details in plain language.\n\noryxinstitute.org`,
+    alt: 'Deep crimson Oryx Institute poster framing a circular monochrome portrait with the line Written records for real decisions.',
+    caption: `Oryx Institute is our applied research and training partner.
+
+The website presents pre-registration status and research notes in plain language.
+
+oryxinstitute.org`,
   },
   {
     id: 'wall-12',
