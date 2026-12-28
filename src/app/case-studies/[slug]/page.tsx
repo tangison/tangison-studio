@@ -352,7 +352,7 @@ export default async function CaseStudyDetailPage({
                 </div>
                 <div className="p-4 flex items-baseline justify-between gap-2">
                   <p className="font-editorial text-lg font-normal text-ink">{poster.title}</p>
-                  <span className="text-[11px] font-mono text-muted">{poster.index} / 06</span>
+                  <span className="text-[11px] font-mono text-muted">{poster.index} / 09</span>
                 </div>
               </a>
             ))}

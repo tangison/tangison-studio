@@ -115,11 +115,11 @@ export const EDITORIAL_WALL_POSTERS: EditorialWallPoster[] = [
   {
     id: 'wall-11',
     index: '11',
-    title: 'Oryx Institute spotlight',
-    style: 'Crimson portrait frame',
-    palette: 'Crimson and ivory, #71111F and #FFF8EE',
+    title: 'Oryx Institute data plate',
+    style: 'Oxblood data chart',
+    palette: 'Oxblood and ivory, #750014 and #FFFFFF',
     src: '/social/wall/wall-11.jpg',
-    alt: 'Deep crimson Oryx Institute poster framing a circular monochrome portrait with the line Written records for real decisions.',
+    alt: 'Oxblood poster with a ring chart showing 38.05 percent youth unemployment in Namibia in 2025 alongside 45,000 target and 13,500 admitted trainee figures.',
     caption: `Oryx Institute is our applied research and training partner.
 
 The website presents pre-registration status and research notes in plain language.

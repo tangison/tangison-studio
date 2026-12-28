@@ -613,7 +613,7 @@ export const SocialTemplateStudio: React.FC = () => {
                     <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                       <div className="space-y-2">
                         <div className="flex items-baseline justify-between gap-2 text-[11px] font-mono text-muted">
-                          <span>{poster.index} / 06</span>
+                          <span>{poster.index} / 09</span>
                           <span className="truncate">{poster.style}</span>
                         </div>
                         <h3 className="font-editorial text-2xl font-normal text-ink leading-tight">
