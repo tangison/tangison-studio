@@ -1,7 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
-import { PuzzleGridStudio } from '@/components/PuzzleGridStudio';
 import { SocialTemplateStudio } from '@/components/SocialTemplateStudio';
 import {
   buildBreadcrumbJsonLd,
@@ -11,9 +10,9 @@ import {
 } from '@/lib/site';
 
 export const metadata = buildPageMetadata({
-  title: 'Social Media Kit & 6-Tile Puzzle Grid | The Tangison Studio',
+  title: 'Social Media Kit & Template Studio | The Tangison Studio',
   description:
-    'Seamless 6-tile Instagram puzzle grid, LinkedIn 6-slide horizontal carousel, branded post templates, LinkedIn posts, X threads, and downloadable PNG exports from The Tangison Studio.',
+    'Client case study cards, a 12-poster editorial wall, a 6-tile seamless grid, a LinkedIn PDF carousel, logos, captions, and PNG exports.',
   path: '/brand/social',
 });
 
@@ -24,11 +23,11 @@ export default function BrandSocialPage() {
         data={buildSchemaGraphJsonLd([
           buildWebPageJsonLd({
             path: '/brand/social',
-            name: 'Social Media Kit & 6-Tile Puzzle Grid | The Tangison Studio',
+            name: 'Social Media Kit & Template Studio | The Tangison Studio',
             description:
-              'Seamless 6-tile Instagram puzzle grid, LinkedIn 6-slide horizontal carousel, branded post templates, LinkedIn posts, X threads, and downloadable PNG exports from The Tangison Studio.',
+              'Client case study cards, a 12-poster editorial wall, a 6-tile seamless grid, a LinkedIn PDF carousel, logos, captions, and PNG exports.',
             includeBreadcrumb: true,
-            dateModified: '2026-12-26',
+            dateModified: '2026-12-27',
           }),
           buildBreadcrumbJsonLd([
             { name: 'Home', path: '/' },
@@ -37,7 +36,8 @@ export default function BrandSocialPage() {
           ]),
         ])}
       />
-      <div className="max-w-[1180px] mx-auto space-y-12">
+
+      <div className="max-w-[1180px] mx-auto space-y-10">
         <div>
           <nav aria-label="Breadcrumb" className="mb-6 text-xs text-muted flex items-center gap-2">
             <Link href="/" className="hover:text-ink underline underline-offset-4">
@@ -52,20 +52,19 @@ export default function BrandSocialPage() {
               Social Media Kit
             </span>
           </nav>
-          <p className="text-sm text-muted">
-            Campaign assets and exportable templates
+
+          <p className="text-xs font-mono uppercase tracking-[0.12em] text-muted">
+            Campaign assets and client library
           </p>
-          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.02em] font-normal mt-2">
+          <h1 className="font-editorial text-4xl sm:text-5xl md:text-6xl leading-[1.04] tracking-[-0.025em] font-normal mt-2">
             Social Media Kit
           </h1>
           <p className="text-base font-light text-muted mt-3 max-w-2xl leading-relaxed">
-            Seamless 6-tile puzzle grid, horizontal LinkedIn carousel, and editorial post templates built on our live client captures, archival plates,{' '}
-            <span className="text-ink">Radley</span> display type,{' '}
-            <span className="text-ink">Plus Jakarta Sans</span> body text, and Windhoek color tokens. Export print-ready PNG files directly in the browser.
+            This page holds the 12-poster editorial wall, 4:5 client case study cards, and the 6-tile seamless grid. Each asset uses studio plates, client logos,{' '}
+            <span className="text-ink">Radley</span> display type, and{' '}
+            <span className="text-ink">Plus Jakarta Sans</span>. Use the tabs below to download posters, individual grid tiles, the LinkedIn PDF carousel, the Facebook cover, the Google Business Profile hero, and plain captions.
           </p>
         </div>
-
-        <PuzzleGridStudio />
 
         <SocialTemplateStudio />
       </div>

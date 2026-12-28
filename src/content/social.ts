@@ -65,7 +65,7 @@ export const SOCIAL_ASSET_OPTIONS: SocialAssetOption[] = [
     label: 'Oryx Showreel Plate',
     category: 'Brand Plate',
     src: '/images/studio/oryx_studio_showreel_1796483711978.webp',
-    alt: 'Torn blue archival paper and graph grid collage featuring an etched oryx with terracotta and teal geometry',
+    alt: 'Torn blue archival paper and graph grid collage with an etched oryx and geometric overlays',
   },
   {
     id: 'oryx-linen',
@@ -79,7 +79,7 @@ export const SOCIAL_ASSET_OPTIONS: SocialAssetOption[] = [
     label: 'Compute and Oryx Wireframe',
     category: 'Brand Plate',
     src: '/images/studio/intelligence_compute_collage_1796483712439.webp',
-    alt: 'Archival analog compute racks paired with drafted gears and a wireframe oryx diagram',
+    alt: 'Archival analog compute racks beside drafted gears and a wireframe oryx diagram',
   },
   {
     id: 'desert-lodge',
@@ -107,7 +107,7 @@ export const SOCIAL_ASSET_OPTIONS: SocialAssetOption[] = [
     label: 'Skeleton Coast Elevation',
     category: 'Brand Plate',
     src: '/images/studio/skeleton_coast_shipwreck_1796560411236.webp',
-    alt: 'Skeleton Coast shipwreck paired with a Namibian architectural elevation drawing on graph paper',
+    alt: 'Skeleton Coast shipwreck beside a Namibian architectural elevation drawing on graph paper',
   },
   {
     id: 'mind-blueprint',
@@ -143,7 +143,7 @@ export const LINKEDIN_POSTS: LinkedInPostItem[] = [
 
 Most identities are signed off as static slides before anyone checks how the type sets with real copy, how the contrast holds in daylight, or how the assets load over mobile data.
 
-At The Tangison Studio in Windhoek, we treat the identity and the codebase as the same file. Headings use Radley at regular weight 400, body text uses Plus Jakarta Sans, and Studio Teal (#0f766e) sits at a 5.15:1 contrast ratio on Warm Paper (#f8f8f7). Every rule lives in CSS tokens and shared components before launch day.
+At The Tangison Studio in Windhoek, we treat the identity and the codebase as the same file. Headings use Radley at regular weight 400, body text uses Plus Jakarta Sans, and Ink (#1E2124) sits at a 16.0:1 contrast ratio on White (#FFFFFF). Colour belongs inside client photography and artwork, never UI chrome.
 
 You can inspect the live tokens and typography rules at studio.tangison.com/brand.
 
@@ -156,19 +156,19 @@ You can inspect the live tokens and typography rules at studio.tangison.com/bran
     aspect: '1:1',
     kicker: 'Local Commerce',
     headline: 'Match how local buyers reply.',
-    excerpt: 'Observations from 29 live websites across Windhoek, hospitality, and service firms.',
+    excerpt: 'Observations from client websites built across Windhoek, hospitality, and service firms.',
     imageSrc: '/images/studio/desert_lodge_monograph_1796560411038.webp',
     assetId: 'desert-lodge',
     hashtags: ['#NamibiaBusiness', '#WebDesign', '#UX'],
     markdownPath: 'linkedin/whatsapp-first-conversion/post.md',
     pngPath: 'linkedin/whatsapp-first-conversion/image.png',
-    body: `In Namibia, most real customer inquiries start in WhatsApp rather than an email inbox.
+    body: `In Namibia, most real customer inquiries start in WhatsApp instead of an email inbox.
 
-Building 29 live websites across Windhoek, including Big Brother Guesthouse, C4 Restaurant & Bar, Truly Tours Namibia, and Smart H2O, made the pattern clear. Long five-field forms create friction and delay replies. A short page that states scope clearly and opens a pre-filled WhatsApp message gets answered by a person the same day.
+Across builds such as Big Brother Guesthouse, C4 Restaurant & Bar, Truly Tours Namibia, and Smart H2O, the pattern stays consistent. Long multi-field forms create friction and delay replies. A short page that states scope clearly and opens a pre-filled WhatsApp message gets answered by a person the same day.
 
 Email forms remain useful for formal tenders and procurement packs. For everyday bookings and project inquiries, matching how local buyers already talk removes an unnecessary step.
 
-Browse the full archive of live builds at studio.tangison.com/case-studies.
+Browse selected live work at studio.tangison.com/case-studies.
 
 #NamibiaBusiness #WebDesign #UX`,
   },
@@ -182,18 +182,18 @@ Browse the full archive of live builds at studio.tangison.com/case-studies.
     excerpt: 'Keeping repositories, DNS records, and structured data under direct client control.',
     imageSrc: '/images/studio/intelligence_compute_collage_1796483712439.webp',
     assetId: 'compute-wireframe',
-    hashtags: ['#SoftwareOwnership', '#AppliedAI', '#SouthernAfrica'],
+    hashtags: ['#SoftwareOwnership', '#WebEngineering', '#SouthernAfrica'],
     markdownPath: 'linkedin/sovereign-ai-ownership/post.md',
     pngPath: 'linkedin/sovereign-ai-ownership/image.png',
     body: `Before hiring an agency to build a website or internal tool, ask one plain question: if the relationship ends next month, can your team still move the site, domain, and data?
 
-Too many regional businesses operate on locked templates, proprietary plugins, or third-party chatbots they cannot inspect or export.
+Too many regional businesses operate on locked templates, proprietary plugins, or third-party tools they cannot inspect or export.
 
-Every engagement under Tangison Technologies CC (CC/2026/10147) closes with handover ownership, collaborating with Oryx Institute on applied training. Clients receive the source repository, deployment documentation, clean DNS control, and structured JSON-LD metadata readable by search engines directly.
+Every engagement under Tangison Technologies CC, registration CC/2026/10147, closes with handover ownership. We work with Oryx Institute on applied training. Clients receive the source repository, deployment documentation, clean DNS control, and structured JSON-LD metadata readable by search engines directly.
 
 Read more about our engineering approach at studio.tangison.com/about.
 
-#SoftwareOwnership #AppliedAI #SouthernAfrica`,
+#SoftwareOwnership #WebEngineering #SouthernAfrica`,
   },
 ];
 
@@ -204,17 +204,17 @@ export const TWEET_THREADS: TweetThreadItem[] = [
     theme: 'paper',
     aspect: '16:9',
     kicker: 'Design System',
-    headline: 'Warm paper, espresso ink, one teal.',
-    excerpt: 'Notes on typography, archival collages, and pacing from Windhoek.',
+    headline: 'Ink, white, and quiet rules.',
+    excerpt: 'Notes on monochrome chrome, Radley type, and pacing from Windhoek.',
     imageSrc: '/images/studio/oryx_institute_plate_1796483713387.webp',
     assetId: 'oryx-linen',
     markdownPath: 'tweets/times-studio-namibia-direction/thread.md',
     pngPath: 'tweets/times-studio-namibia-direction/image.png',
     tweets: [
-      '1/5 Why we stripped our own studio site back to warm paper, espresso ink, and one teal accent.\n\nNotes on typography, photography, and pacing from Windhoek.',
-      '2/5 Every heading on studio.tangison.com uses Radley at weight 400. Paired with Plus Jakarta Sans for body text and JetBrains Mono for technical specs, the layout reads cleanly on both wide monitors and small phones.',
-      '3/5 Instead of stock 3D renders or dark gradients, our visual system relies on archival paper collages, architectural line drawings, and real Namibian photography.',
-      '4/5 Contrast is checked in production: #140700 Espresso Ink sits at 18.7:1 on #f8f8f7 Warm Paper, and #0f766e Studio Teal meets WCAG AA at 5.15:1.',
+      '1/5 Why we stripped our own studio site back to Ink, White, and thin hairline dividers.\n\nNotes on typography, photography, and pacing from Windhoek.',
+      '2/5 Every heading on studio.tangison.com uses Radley at weight 400. With Plus Jakarta Sans for body text and JetBrains Mono for technical specs, the layout reads cleanly on both wide monitors and small phones.',
+      '3/5 Colour belongs strictly inside client photography, studio plates, and real logos. Zero gradients on buttons, cards, or overlays.',
+      '4/5 Contrast is checked in production: #1E2124 Ink sits at 16.0:1 on #FFFFFF White, and #636363 Muted sits at 6.0:1 on White for readable metadata.',
       '5/5 All live design tokens, spacing rules, and typography specs are public at studio.tangison.com/brand.',
     ],
   },
@@ -235,27 +235,27 @@ export const TWEET_THREADS: TweetThreadItem[] = [
       '2/5 Register .na or .com.na when your customers are primarily local or tied to Namibian geography: hospitality, education, legal services, and institutional work.',
       '3/5 Register .com when you sell regionally or internationally from day one. Set up SPF, DKIM, and DMARC records properly so domain mail lands in inboxes instead of spam folders.',
       '4/5 If you can afford both, keep one canonical domain live and redirect the second cleanly. Running duplicate copies of the same site splits search equity.',
-      '5/5 Most importantly, hold the registrar account in your company\'s own name with two-factor authentication turned on. More notes at studio.tangison.com/insights.',
+      "5/5 Most importantly, hold the registrar account in your company's own name with two-factor authentication turned on. More notes at studio.tangison.com/insights.",
     ],
   },
   {
     slug: 'twenty-nine-live-sites',
-    title: 'Lessons from 29 live sites',
+    title: 'Lessons from live client builds',
     theme: 'teal',
     aspect: '4:5',
     kicker: 'Case Archive',
-    headline: 'Notes from 29 live client builds.',
+    headline: 'Notes from live client builds.',
     excerpt: 'Logo legibility, mobile footers, and structured schema maintenance.',
     imageSrc: '/images/studio/namibian_architecture_staff_1796560410333.webp',
     assetId: 'architecture-staff',
     markdownPath: 'tweets/twenty-nine-live-sites/thread.md',
     pngPath: 'tweets/twenty-nine-live-sites/image.png',
     tweets: [
-      '1/5 Practical lessons from maintaining 29 live websites across Namibia, from Big Brother Guesthouse and Smart H2O to Oryx Institute and Hola Credit.',
+      '1/5 Practical lessons from maintaining client websites across Namibia, from Big Brother Guesthouse and Smart H2O to Oryx Institute and Hola Credit.',
       '2/5 Client logos break more often than hero images. Thin SVG strokes disappear on dark backgrounds unless you verify optical padding, contrast, and eager loading across every breakpoint.',
       '3/5 Footers get crowded quickly on 390px screens. Grouping legal policies and studio details behind two accessible popups keeps every link reachable without cluttering the bottom of the page.',
       '4/5 Structured JSON-LD schema for Organization, LocalBusiness, LodgingBusiness, Restaurant, and BreadcrumbList takes steady maintenance, but gives search engines accurate facts directly from the page.',
-      '5/5 All 29 live builds are documented with current links and sector categories at studio.tangison.com/case-studies.',
+      '5/5 Selected builds are documented with current links and sector categories at studio.tangison.com/case-studies.',
     ],
   },
 ];
@@ -277,9 +277,9 @@ export const FLAGSHIP_CAROUSEL_SLIDES: CarouselSlideTemplate[] = [
     theme: 'paper',
     kicker: 'Typography',
     headline: 'Regular weight holds better.',
-    body: 'Radley at weight 400 paired with Plus Jakarta Sans stays legible at 390px without crowding headings or prose.',
+    body: 'Radley at weight 400 with Plus Jakarta Sans stays legible at 390px without crowding headings or prose.',
     assetId: 'oryx-showreel',
-    footnote: 'WCAG AA 5.15:1',
+    footnote: 'WCAG AAA 16.0:1',
   },
   {
     id: 'slide-3',
@@ -289,7 +289,7 @@ export const FLAGSHIP_CAROUSEL_SLIDES: CarouselSlideTemplate[] = [
     headline: 'Start the reply on WhatsApp.',
     body: 'Across Big Brother Guesthouse, Smart H2O, and C4 Restaurant, clear pages with pre-filled WhatsApp links remove friction.',
     assetId: 'desert-lodge',
-    footnote: '29 live sites',
+    footnote: 'Direct Inquiry UX',
   },
   {
     id: 'slide-4',
@@ -299,7 +299,7 @@ export const FLAGSHIP_CAROUSEL_SLIDES: CarouselSlideTemplate[] = [
     headline: 'Repositories stay with the client.',
     body: 'Source code, DNS records, deployment docs, and JSON-LD schema are handed over directly at launch.',
     assetId: 'compute-wireframe',
-    footnote: 'Tangison and Oryx Institute',
+    footnote: 'Tangison Technologies CC',
   },
   {
     id: 'slide-5',
@@ -325,28 +325,28 @@ export const SOCIAL_THEME_STYLES: Record<
   }
 > = {
   paper: {
-    label: 'Warm Paper',
-    bg: '#f8f8f7',
-    fg: '#140700',
-    muted: '#5e5855',
-    rule: '#d0d0c8',
-    accent: '#0f766e',
+    label: 'White',
+    bg: '#FFFFFF',
+    fg: '#1E2124',
+    muted: '#636363',
+    rule: '#E5E5E5',
+    accent: '#1E2124',
   },
   espresso: {
-    label: 'Espresso Ink',
-    bg: '#140700',
-    fg: '#f8f8f7',
-    muted: '#c9bfb8',
-    rule: '#3a2619',
-    accent: '#5eead4',
+    label: 'Ink',
+    bg: '#1E2124',
+    fg: '#FFFFFF',
+    muted: '#9B9B9B',
+    rule: 'rgba(255, 255, 255, 0.16)',
+    accent: '#FFFFFF',
   },
   teal: {
-    label: 'Studio Teal',
-    bg: '#0f766e',
-    fg: '#f8f8f7',
-    muted: '#d8efec',
-    rule: '#2d968e',
-    accent: '#f8f8f7',
+    label: 'Surface',
+    bg: '#F3F3F3',
+    fg: '#1E2124',
+    muted: '#636363',
+    rule: '#E5E5E5',
+    accent: '#1E2124',
   },
 };
 

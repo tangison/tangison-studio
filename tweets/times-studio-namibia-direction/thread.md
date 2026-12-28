@@ -1,18 +1,18 @@
-1/5 Why we stripped our own studio site back to warm paper, espresso ink, and one teal accent.
+1/5 Why we stripped our own studio site back to Ink, White, and thin hairline dividers.
 
 Notes on typography, photography, and pacing from Windhoek.
 
 ---
 
-2/5 Every heading on studio.tangison.com uses Radley at weight 400. Paired with Plus Jakarta Sans for body text and JetBrains Mono for technical specs, the layout reads cleanly on both wide monitors and small phones.
+2/5 Every heading on studio.tangison.com uses Radley at weight 400. With Plus Jakarta Sans for body text and JetBrains Mono for technical specs, the layout reads cleanly on both wide monitors and small phones.
 
 ---
 
-3/5 Instead of stock 3D renders or dark gradients, our visual system relies on archival paper collages, architectural line drawings, and real Namibian photography.
+3/5 Colour belongs strictly inside client photography, studio plates, and real logos. Zero gradients on buttons, cards, or overlays.
 
 ---
 
-4/5 Contrast is checked in production: #140700 Espresso Ink sits at 18.7:1 on #f8f8f7 Warm Paper, and #0f766e Studio Teal meets WCAG AA at 5.15:1.
+4/5 Contrast is checked in production: #1E2124 Ink sits at 16.0:1 on #FFFFFF White, and #636363 Muted sits at 6.0:1 on White for readable metadata.
 
 ---
 

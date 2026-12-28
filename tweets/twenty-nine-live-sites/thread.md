@@ -1,4 +1,4 @@
-1/5 Practical lessons from maintaining 29 live websites across Namibia, from Big Brother Guesthouse and Smart H2O to Oryx Institute and Hola Credit.
+1/5 Practical lessons from maintaining client websites across Namibia, from Big Brother Guesthouse and Smart H2O to Oryx Institute and Hola Credit.
 
 ---
 
@@ -14,4 +14,4 @@
 
 ---
 
-5/5 All 29 live builds are documented with current links and sector categories at studio.tangison.com/case-studies.
+5/5 Selected builds are documented with current links and sector categories at studio.tangison.com/case-studies.

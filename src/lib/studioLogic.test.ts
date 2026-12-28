@@ -22,18 +22,21 @@ import {
   buildProgramsCollectionJsonLd,
 } from '../content/programs';
 import {
-  PUZZLE_ASSETS,
-  PUZZLE_CANVAS,
-  PUZZLE_PLATFORM_SPECS,
-  PUZZLE_TILES,
-  getReverseUploadOrder,
-} from '../content/puzzleGrid';
-import {
   FLAGSHIP_CAROUSEL_SLIDES,
   LINKEDIN_POSTS,
   SOCIAL_ASSET_OPTIONS,
   TWEET_THREADS,
 } from '../content/social';
+import { CLIENT_SOCIAL_POSTS } from '../content/clientSocial';
+import {
+  PUZZLE_ASSETS,
+  PUZZLE_MASTER_SPECS,
+  PUZZLE_PLATFORM_COPY,
+  PUZZLE_QA_CHECKLIST,
+  PUZZLE_TILES,
+  PUZZLE_TYPE_SCALE,
+} from '../content/puzzleGrid';
+import { EDITORIAL_WALL_POSTERS, EDITORIAL_WALL_SHEET_SRC } from '../content/editorialWall';
 import {
   DESIGN_TOKENS,
   JOINT_VENTURE_PARTNERS,
@@ -962,29 +965,131 @@ test('Social campaign copy has zero emojis, uses real studio brand plates, and s
   }
 });
 
-test('6-Tile Puzzle Grid defines valid dimensions, reverse IG upload order, local assets, and zero slop', () => {
+test('All client social case study cards, thumbnails, logos, and captions are valid and on disk', () => {
+  const root = process.cwd();
+  const manifest = readWorkManifest();
+  const emojiRegex = /\p{Extended_Pictographic}/u;
+  const slopRegex = /revolutionary|game-changer|unlock|supercharge|official joint venture|Oryx Polytechnic/i;
+  const isJpeg = (filePath: string) => {
+    const buf = fs.readFileSync(filePath);
+    return buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  };
+
+  assert.equal(CLIENT_SOCIAL_POSTS.length, manifest.clients.length);
+  for (const post of CLIENT_SOCIAL_POSTS) {
+    assert.equal(emojiRegex.test(post.caption + post.xPost + post.summary), false, `${post.slug} contains emoji`);
+    assert.equal(slopRegex.test(post.caption + post.xPost + post.summary), false, `${post.slug} contains banned text`);
+    assert.ok(post.xPost.length <= 280, `${post.slug} X post exceeds 280 chars (${post.xPost.length})`);
+    const cardPath = path.join(root, 'public', post.cardSrc);
+    assert.ok(fs.existsSync(cardPath), `Missing card ${post.cardSrc}`);
+    assert.equal(isJpeg(cardPath), true, `${post.cardSrc} must be a valid JPEG`);
+    assert.ok(fs.existsSync(path.join(root, 'public', post.plateSrc)), `Missing plate ${post.plateSrc}`);
+    assert.ok(fs.existsSync(path.join(root, 'public', post.thumbnailSrc)), `Missing thumbnail ${post.thumbnailSrc}`);
+    assert.ok(fs.existsSync(path.join(root, 'public', post.logo.path)), `Missing logo ${post.logo.path}`);
+  }
+  assert.ok(fs.existsSync(path.join(root, 'social/clients/captions.md')), 'Missing social/clients/captions.md');
+});
+
+test('Seamless 6-tile puzzle grid assets, LinkedIn 6-page PDF, upload order, and copy hygiene pass validation', () => {
   const root = process.cwd();
   const emojiRegex = /\p{Extended_Pictographic}/u;
-  const slopRegex = /revolutionary|game-changer|unlock|supercharge|94\.2%/i;
+  const bannedRegex =
+    /revolutionary|game-changer|unlock|supercharge|official joint venture|Oryx Polytechnic|94\.2%|29 live|31 live/i;
+  const isJpeg = (filePath: string) => {
+    const buf = fs.readFileSync(filePath);
+    return buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  };
 
-  assert.equal(PUZZLE_CANVAS.gridWidth, PUZZLE_CANVAS.tileWidth * 3);
-  assert.equal(PUZZLE_CANVAS.gridHeight, PUZZLE_CANVAS.tileHeight * 2);
-  assert.equal(PUZZLE_CANVAS.stripWidth, PUZZLE_CANVAS.tileWidth * 6);
+  assert.equal(PUZZLE_MASTER_SPECS.length, 5);
+  assert.equal(PUZZLE_TYPE_SCALE.length, 4);
   assert.equal(PUZZLE_TILES.length, 6);
-  assert.equal(PUZZLE_PLATFORM_SPECS.length, 4);
+  assert.equal(PUZZLE_QA_CHECKLIST.length, 6);
 
-  const reversed = getReverseUploadOrder(PUZZLE_TILES);
   assert.deepEqual(
-    reversed.map((t) => t.position),
+    PUZZLE_TILES.map((t) => t.tileNumber),
+    [1, 2, 3, 4, 5, 6]
+  );
+  assert.deepEqual(
+    PUZZLE_TILES.map((t) => t.uploadOrder),
     [6, 5, 4, 3, 2, 1]
   );
 
-  for (const tile of PUZZLE_TILES) {
-    assert.equal(emojiRegex.test(tile.headline + tile.caption), false);
-    assert.equal(slopRegex.test(tile.headline + tile.caption), false);
+  for (const rel of [
+    PUZZLE_ASSETS.igMaster,
+    PUZZLE_ASSETS.linkedinBanner,
+    PUZZLE_ASSETS.fbCover,
+    PUZZLE_ASSETS.gbpHero,
+  ]) {
+    const abs = path.join(root, 'public', rel);
+    assert.ok(fs.existsSync(abs), `Missing puzzle asset ${rel}`);
+    assert.equal(isJpeg(abs), true, `${rel} must be a valid JPEG`);
   }
 
-  for (const src of Object.values(PUZZLE_ASSETS)) {
-    assert.ok(fs.existsSync(path.join(root, 'public', src)), `Missing puzzle asset public${src}`);
+  const pdfAbs = path.join(root, 'public', PUZZLE_ASSETS.linkedinPdf);
+  assert.ok(fs.existsSync(pdfAbs), `Missing LinkedIn PDF ${PUZZLE_ASSETS.linkedinPdf}`);
+  const pdfBuf = fs.readFileSync(pdfAbs);
+  const pdfText = pdfBuf.toString('latin1');
+  assert.equal(pdfText.slice(0, 5), '%PDF-', 'LinkedIn PDF must start with %PDF- header');
+  const pageCount = (pdfText.match(/\/Type\s*\/Page\b(?!s)/g) || []).length;
+  assert.equal(pageCount, 6, `Expected 6 PDF pages, got ${pageCount}`);
+
+  for (const tile of PUZZLE_TILES) {
+    const igAbs = path.join(root, 'public', tile.igTileSrc);
+    const liAbs = path.join(root, 'public', tile.linkedinSlideSrc);
+    assert.ok(fs.existsSync(igAbs), `Missing ${tile.igTileSrc}`);
+    assert.equal(isJpeg(igAbs), true, `${tile.igTileSrc} must be a valid JPEG`);
+    assert.ok(fs.existsSync(liAbs), `Missing ${tile.linkedinSlideSrc}`);
+    assert.equal(isJpeg(liAbs), true, `${tile.linkedinSlideSrc} must be a valid JPEG`);
+
+    const combined = `${tile.headline} ${tile.subcopy} ${tile.microCaption} ${tile.altText}`;
+    assert.equal(emojiRegex.test(combined), false, `${tile.id} contains emoji`);
+    assert.equal(bannedRegex.test(combined), false, `${tile.id} contains banned copy`);
+  }
+
+  const platformText = [
+    PUZZLE_PLATFORM_COPY.instagram.schedule,
+    PUZZLE_PLATFORM_COPY.instagram.gridProtection,
+    PUZZLE_PLATFORM_COPY.linkedin.hook,
+    PUZZLE_PLATFORM_COPY.linkedin.caption,
+    PUZZLE_PLATFORM_COPY.facebook.instructions,
+    PUZZLE_PLATFORM_COPY.facebook.caption,
+    PUZZLE_PLATFORM_COPY.gbp.updateText,
+  ].join('\n');
+  assert.equal(emojiRegex.test(platformText), false, 'Platform copy contains emoji');
+  assert.equal(bannedRegex.test(platformText), false, 'Platform copy contains banned text');
+
+  const blueprintAbs = path.join(root, PUZZLE_ASSETS.blueprintMd);
+  assert.ok(fs.existsSync(blueprintAbs), `Missing ${PUZZLE_ASSETS.blueprintMd}`);
+  assert.equal(
+    bannedRegex.test(fs.readFileSync(blueprintAbs, 'utf8')),
+    false,
+    'blueprint.md contains banned text'
+  );
+});
+
+test('Editorial wall posters and gallery sheet exist as valid JPEGs with clean copy', () => {
+  const root = process.cwd();
+  const emojiRegex = /\p{Extended_Pictographic}/u;
+  const bannedRegex = /revolutionary|game-changer|unlock|supercharge|official joint venture|Oryx Polytechnic/i;
+  const isJpeg = (filePath: string) => {
+    const buf = fs.readFileSync(filePath);
+    return buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  };
+
+  assert.equal(EDITORIAL_WALL_POSTERS.length, 12);
+  const sheetAbs = path.join(root, 'public', EDITORIAL_WALL_SHEET_SRC);
+  assert.ok(fs.existsSync(sheetAbs), `Missing ${EDITORIAL_WALL_SHEET_SRC}`);
+  assert.equal(isJpeg(sheetAbs), true, `${EDITORIAL_WALL_SHEET_SRC} must be a valid JPEG`);
+
+  for (const poster of EDITORIAL_WALL_POSTERS) {
+    const abs = path.join(root, 'public', poster.src);
+    assert.ok(fs.existsSync(abs), `Missing ${poster.src}`);
+    assert.equal(isJpeg(abs), true, `${poster.src} must be a valid JPEG`);
+    const combined = `${poster.title} ${poster.caption} ${poster.alt}`;
+    assert.equal(emojiRegex.test(combined), false, `${poster.id} contains emoji`);
+    assert.equal(bannedRegex.test(combined), false, `${poster.id} contains banned text`);
   }
 });
+
+
+
